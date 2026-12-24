@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "mapdove": {
-      "type": "http",
-      "url": "https://api.mapdove.com/mcp"
-    }
-  }
-}

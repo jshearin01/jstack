@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "gestaoclick": {
-      "type": "http",
-      "url": "https://app.api.click.app/api/mcp"
-    }
-  }
-}

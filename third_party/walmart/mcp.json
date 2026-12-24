@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "walmart": {
-      "type": "http",
-      "url": "https://sparky-mcp.walmart.com",
-      "placement": "server"
-    }
-  }
-}

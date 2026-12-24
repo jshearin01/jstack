@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "growpulse": {
-      "type": "http",
-      "url": "https://api.growpulse.mx/grok_mcp.php"
-    }
-  }
-}

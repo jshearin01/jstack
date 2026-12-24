@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "perfectweek": {
-      "type": "http",
-      "url": "https://app.perfectweek.com/mcp"
-    }
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "instafill": {
-      "type": "http",
-      "url": "https://api.instafill.ai/mcp"
-    }
-  }
-}

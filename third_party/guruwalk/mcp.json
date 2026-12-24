@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "guruwalk": {
-      "type": "http",
-      "url": "https://back.guruwalk.com/mcp"
-    }
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "freee": {
-      "type": "http",
-      "url": "https://mcp.freee.co.jp/mcp"
-    }
-  }
-}

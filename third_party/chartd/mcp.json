@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "chartd": {
-      "type": "http",
-      "url": "https://mcp.chartdapp.com/mcp"
-    }
-  }
-}

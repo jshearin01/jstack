@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "glassnode": {
-      "type": "http",
-      "url": "https://mcp.glassnode.com/",
-      "placement": "server"
-    }
-  }
-}

@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "pinata": {
-      "type": "http",
-      "url": "https://mcp.pinata.cloud",
-      "placement": "server"
-    }
-  }
-}

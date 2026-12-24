@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "leapio": {
-      "type": "http",
-      "url": "https://api.leapio.com/mcp"
-    }
-  }
-}

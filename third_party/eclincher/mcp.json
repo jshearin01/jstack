@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "eclincher": {
-      "type": "http",
-      "url": "https://app.eclincher.com/mcp"
-    }
-  }
-}

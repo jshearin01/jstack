@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "suncani-hvar": {
-      "type": "http",
-      "url": "https://mcp.suncanihvar.com/mcp"
-    }
-  }
-}

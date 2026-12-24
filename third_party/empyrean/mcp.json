@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "empyrean": {
-      "type": "http",
-      "url": "https://app.empyreandynamics.ca/api/mcp"
-    }
-  }
-}

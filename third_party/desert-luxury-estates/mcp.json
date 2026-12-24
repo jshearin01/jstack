@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "desert-luxury-estates": {
-      "type": "http",
-      "url": "https://api.desertluxuryestates.com/mcp"
-    }
-  }
-}

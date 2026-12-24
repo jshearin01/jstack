@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "reachkit": {
-      "type": "http",
-      "url": "https://reachkit.ai/mcp",
-      "placement": "server"
-    }
-  }
-}

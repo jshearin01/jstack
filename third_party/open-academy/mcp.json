@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "open-academy": {
-      "type": "http",
-      "url": "https://app.openacademy.dev/api/mcp/study"
-    }
-  }
-}

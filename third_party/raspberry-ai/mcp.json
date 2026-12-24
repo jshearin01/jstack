@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "raspberry-ai": {
-      "type": "http",
-      "url": "https://api.useraspberry.com/mcp"
-    }
-  }
-}

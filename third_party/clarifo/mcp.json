@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "clarifo": {
-      "type": "http",
-      "url": "https://mcp.clarifo.com/mcp"
-    }
-  }
-}

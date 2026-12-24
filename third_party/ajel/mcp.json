@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "ajel": {
-      "type": "http",
-      "url": "https://mcp.ajel.sa/mcp"
-    }
-  }
-}

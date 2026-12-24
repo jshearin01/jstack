@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "wren": {
-      "type": "http",
-      "url": "https://mcp.wrenapp.ai/mcp"
-    }
-  }
-}

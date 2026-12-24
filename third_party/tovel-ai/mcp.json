@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "tovel-ai": {
-      "type": "http",
-      "url": "https://web.tovel.ai/mcp"
-    }
-  }
-}

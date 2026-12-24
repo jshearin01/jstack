@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "quickbooks-desktop-via-conductor": {
-      "type": "http",
-      "url": "https://mcp.conductor.is/"
-    }
-  }
-}

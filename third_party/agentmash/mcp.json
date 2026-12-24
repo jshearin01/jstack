@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "agentmash": {
-      "type": "http",
-      "url": "https://agentmash.ai/mcp"
-    }
-  }
-}

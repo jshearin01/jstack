@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "redirhub": {
-      "type": "http",
-      "url": "https://mcp.redirhub.com",
-      "placement": "server"
-    }
-  }
-}

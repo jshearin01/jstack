@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "everyn": {
-      "type": "http",
-      "url": "https://mcp.everyn.ai/mcp"
-    }
-  }
-}

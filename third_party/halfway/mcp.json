@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "halfway": {
-      "type": "http",
-      "url": "https://halfwaydate.com/mcp"
-    }
-  }
-}

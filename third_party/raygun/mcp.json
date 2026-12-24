@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "raygun": {
-      "type": "http",
-      "url": "https://api.raygun.com/v3/mcp",
-      "placement": "server"
-    }
-  }
-}

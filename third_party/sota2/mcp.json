@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "sota2": {
-      "type": "http",
-      "url": "https://www.sota2.com/mcp"
-    }
-  }
-}

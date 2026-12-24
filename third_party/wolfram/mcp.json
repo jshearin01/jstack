@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "wolfram": {
-      "type": "http",
-      "url": "https://agenttools.wolfram.com/mcp",
-      "placement": "server"
-    }
-  }
-}

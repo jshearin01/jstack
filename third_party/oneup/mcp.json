@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "oneup": {
-      "type": "http",
-      "url": "https://feed.oneupapp.io/mcp/oneup"
-    }
-  }
-}

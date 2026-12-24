@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "trafficor": {
-      "type": "http",
-      "url": "https://trafficor.net/state-approvals/mcp"
-    }
-  }
-}

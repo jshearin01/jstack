@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "asinrating": {
-      "type": "http",
-      "url": "https://asinrating.com/mcp"
-    }
-  }
-}

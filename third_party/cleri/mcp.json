@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "cleri": {
-      "type": "http",
-      "url": "https://cleribot.cleri.ai/mcp"
-    }
-  }
-}

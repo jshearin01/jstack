@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "clappie": {
-      "type": "http",
-      "url": "https://getclappie.com/mcp"
-    }
-  }
-}

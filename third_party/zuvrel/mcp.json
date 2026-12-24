@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "zuvrel": {
-      "type": "http",
-      "url": "https://app.zuvrel.com/mcp"
-    }
-  }
-}

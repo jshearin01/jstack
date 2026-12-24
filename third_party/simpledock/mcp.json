@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "simpledock": {
-      "type": "http",
-      "url": "https://simpledock.ai/api/v1/mcp"
-    }
-  }
-}

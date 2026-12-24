@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "nonito": {
-      "type": "http",
-      "url": "https://mcp.nonito.io/mcp"
-    }
-  }
-}

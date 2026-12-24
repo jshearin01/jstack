@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "admoji": {
-      "type": "http",
-      "url": "https://connect.admoji.com/mcp"
-    }
-  }
-}

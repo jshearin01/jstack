@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "jakssem": {
-      "type": "http",
-      "url": "https://www.jakssem.com/mcp",
-      "placement": "server"
-    }
-  }
-}

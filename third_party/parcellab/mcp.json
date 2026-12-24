@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "parcellab": {
-      "type": "http",
-      "url": "https://agents.parcellab.com/admin/mcp/",
-      "placement": "server"
-    }
-  }
-}

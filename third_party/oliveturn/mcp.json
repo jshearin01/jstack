@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "oliveturn": {
-      "type": "http",
-      "url": "https://research-connect.oliveturn.com/mcp"
-    }
-  }
-}

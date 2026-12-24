@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "realanalytica": {
-      "type": "http",
-      "url": "https://www.realanalytica.com/mcp"
-    }
-  }
-}

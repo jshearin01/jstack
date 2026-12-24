@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "dadan": {
-      "type": "http",
-      "url": "https://mcp.dadan.io/mcp",
-      "placement": "server"
-    }
-  }
-}

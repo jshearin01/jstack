@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "postcue": {
-      "type": "http",
-      "url": "https://getpostcue.com/mcp"
-    }
-  }
-}

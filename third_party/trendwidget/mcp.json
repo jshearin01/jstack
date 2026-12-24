@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "trendwidget": {
-      "type": "http",
-      "url": "https://api.trendwidget.app/mcp"
-    }
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "morel": {
-      "type": "http",
-      "url": "https://morel.app/api/mcp"
-    }
-  }
-}

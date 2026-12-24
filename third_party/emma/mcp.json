@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "emma": {
-      "type": "http",
-      "url": "https://mcp.emma-app.com/mcp"
-    }
-  }
-}

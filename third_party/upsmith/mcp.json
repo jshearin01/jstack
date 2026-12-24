@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "upsmith": {
-      "type": "http",
-      "url": "https://mcp.upsmith.ai/mcp"
-    }
-  }
-}

@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "the-drive-ai": {
-      "type": "http",
-      "url": "https://mcp.thedrive.ai/mcp",
-      "placement": "server"
-    }
-  }
-}

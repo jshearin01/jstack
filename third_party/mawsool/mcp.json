@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "mawsool": {
-      "type": "http",
-      "url": "https://mcp.mawsool.tech/mcp"
-    }
-  }
-}

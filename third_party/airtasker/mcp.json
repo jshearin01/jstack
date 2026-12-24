@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "airtasker": {
-      "type": "http",
-      "url": "https://mcp.airtasker.com/mcp",
-      "placement": "server"
-    }
-  }
-}

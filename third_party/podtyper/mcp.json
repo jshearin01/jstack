@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "podtyper": {
-      "type": "http",
-      "url": "https://worker.podtyper.com/mcp"
-    }
-  }
-}

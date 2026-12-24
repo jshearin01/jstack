@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "find-your-great": {
-      "type": "http",
-      "url": "https://findyourgreat.com/mcp/v1"
-    }
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "salsmart": {
-      "type": "http",
-      "url": "https://salsmart.com/mcp"
-    }
-  }
-}

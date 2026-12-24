@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "owlixi": {
-      "type": "http",
-      "url": "https://owlixi.com/mcp"
-    }
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "secondinbox": {
-      "type": "http",
-      "url": "https://secondinbox.com/mcp"
-    }
-  }
-}

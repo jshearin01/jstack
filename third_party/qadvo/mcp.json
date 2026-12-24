@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "qadvo": {
-      "type": "http",
-      "url": "https://api.qadvo.com/mcp"
-    }
-  }
-}

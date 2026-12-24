@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "campfire": {
-      "type": "http",
-      "url": "https://api.meetcampfire.com/mcp"
-    }
-  }
-}

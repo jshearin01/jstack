@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "domoai": {
-      "type": "http",
-      "url": "https://api.domoai.app/mcp"
-    }
-  }
-}

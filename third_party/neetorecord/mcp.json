@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "neetorecord": {
-      "type": "http",
-      "url": "https://connect.neetorecord.com/mcp/messages"
-    }
-  }
-}

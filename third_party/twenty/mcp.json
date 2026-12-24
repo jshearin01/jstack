@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "twenty": {
-      "type": "http",
-      "url": "https://api.twenty.com/mcp"
-    }
-  }
-}

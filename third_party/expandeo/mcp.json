@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "expandeo": {
-      "type": "http",
-      "url": "https://mcp.expandeo.com"
-    }
-  }
-}

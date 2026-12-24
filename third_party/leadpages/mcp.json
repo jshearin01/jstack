@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "leadpages": {
-      "type": "http",
-      "url": "https://mcp.leadpages.com/mcp",
-      "placement": "server"
-    }
-  }
-}

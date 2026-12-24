@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "supered": {
-      "type": "http",
-      "url": "https://app.supered.io/mcp"
-    }
-  }
-}

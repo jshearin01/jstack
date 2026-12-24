@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "everything-marketplaces": {
-      "type": "http",
-      "url": "https://www.everythingmarketplaces.com/api/mcp",
-      "placement": "server"
-    }
-  }
-}

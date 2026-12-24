@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "blogr": {
-      "type": "http",
-      "url": "https://blogr.ai/mcp"
-    }
-  }
-}

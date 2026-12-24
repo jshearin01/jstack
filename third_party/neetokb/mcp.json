@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "neetokb": {
-      "type": "http",
-      "url": "https://connect.neetokb.com/mcp/messages"
-    }
-  }
-}

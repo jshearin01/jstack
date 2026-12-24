@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "easypdf": {
-      "type": "http",
-      "url": "https://www.easypdf.fr/mcp/",
-      "placement": "server"
-    }
-  }
-}

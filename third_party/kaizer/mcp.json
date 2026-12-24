@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "kaizer": {
-      "type": "http",
-      "url": "https://mcp.kaizer.app/api/mcp"
-    }
-  }
-}

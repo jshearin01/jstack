@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "hotelprice": {
-      "type": "http",
-      "url": "https://www.hotelprice.com/openai/mcp"
-    }
-  }
-}

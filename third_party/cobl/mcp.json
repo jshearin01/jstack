@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "cobl": {
-      "type": "http",
-      "url": "https://app.cobl.ai/mcp",
-      "placement": "server"
-    }
-  }
-}

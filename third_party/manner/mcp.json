@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "manner": {
-      "type": "http",
-      "url": "https://www.usemanner.com/mcp"
-    }
-  }
-}

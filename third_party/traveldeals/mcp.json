@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "traveldeals": {
-      "type": "http",
-      "url": "https://traveldeals.com/mcp?connector=grok"
-    }
-  }
-}

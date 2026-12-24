@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "gloriads": {
-      "type": "http",
-      "url": "https://gloriads.com/api/mcp"
-    }
-  }
-}

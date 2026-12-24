@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "jet": {
-      "type": "http",
-      "url": "https://jet-mcp.jetml.farm/mcp"
-    }
-  }
-}

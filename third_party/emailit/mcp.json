@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "emailit": {
-      "type": "http",
-      "url": "https://api.emailit.com/mcp",
-      "placement": "server"
-    }
-  }
-}

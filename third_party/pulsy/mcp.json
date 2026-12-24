@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "pulsy": {
-      "type": "http",
-      "url": "https://protocols.pulsy.app/mcp"
-    }
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "beagle-401k": {
-      "type": "http",
-      "url": "https://mcp.meetbeagle.com/mcp"
-    }
-  }
-}

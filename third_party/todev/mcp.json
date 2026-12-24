@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "todev": {
-      "type": "http",
-      "url": "https://api.todev.app/mcp"
-    }
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "capital-one-shopping": {
-      "type": "http",
-      "url": "https://connector.capitaloneshopping.com/mcp"
-    }
-  }
-}

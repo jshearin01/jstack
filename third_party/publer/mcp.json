@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "publer": {
-      "type": "http",
-      "url": "https://mcp.publer.com",
-      "placement": "server"
-    }
-  }
-}

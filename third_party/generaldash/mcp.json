@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "generaldash": {
-      "type": "http",
-      "url": "https://generaldash.com/mcp"
-    }
-  }
-}

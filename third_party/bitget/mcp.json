@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "bitget": {
-      "type": "http",
-      "url": "https://agent.bitget.com/mcp/cursor"
-    }
-  }
-}

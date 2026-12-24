@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "manio": {
-      "type": "http",
-      "url": "https://manio.app/api/ai/mcp"
-    }
-  }
-}
