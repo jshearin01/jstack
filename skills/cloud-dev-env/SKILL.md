@@ -157,6 +157,10 @@ Read [`references/security-and-egress.md`](references/security-and-egress.md) be
    - Never open `0.0.0.0/0` on SSH (22), DB ports, or dev UI ports. Access exclusively via Tailscale, AWS SSM Session Manager, GCP IAP tunnel, or private bastion/WireGuard.
 4. **Hard TTL Auto-Destroy:**
    - Tag every resource with `cde_task_id`, `cde_owner`, and `cde_expires_at`, and pair with a cloud-native scheduled reaper (EventBridge/Cloud Scheduler/CronJob) that destroys expired workspaces automatically so abandoned sandboxes never leak spend.
+5. **Delegated Agent Identity, Write-Only OTel Tracing & Kill Switches:**
+   - Issue each agent run its own **scoped, delegated agent identity** (short-lived branch-scoped forge token / per-run workload identity) — never share personal developer credentials or broad On-Behalf-Of (OBO) tokens.
+   - Stream all tool invocations, shell commands, and egress requests to a **write-only OpenTelemetry collector** outside the sandbox (so a compromised agent cannot tamper with its own audit log).
+   - Wire automated **kill switches** with cost/turn/egress ceilings tuned to distinguish legitimate bounded test retries from runaway loops or data-exfiltration anomalies.
 
 ---
 

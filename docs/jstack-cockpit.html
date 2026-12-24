@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>jstack Operator Cockpit — AI-Native Software Factory</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --surface-2: #f3f3f0; --text: #1b1b18; --muted: #5e5e58; --faint: #878780;
+  --border: #e1e1db; --border-strong: #c9c9c0; --accent: #1d5bbf; --accent-soft: #e8f0fc;
+  --good: #1b6b3a; --good-soft: #e7f4ec; --warn: #945d00; --warn-soft: #fcf3db;
+  --bad: #9c2f19; --bad-soft: #fceae6; --code-bg: #f4f4f0;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #111110; --surface: #1a1a18; --surface-2: #242421; --text: #ededeb; --muted: #a6a69e; --faint: #7d7d76;
+  --border: #2e2e2a; --border-strong: #46463f; --accent: #7cb0ff; --accent-soft: #1a2942;
+  --good: #7bd49a; --good-soft: #162e1f; --warn: #f0c05a; --warn-soft: #332a14;
+  --bad: #f28b78; --bad-soft: #3b1c17; --code-bg: #1f1f1c;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111110; --surface: #1a1a18; --surface-2: #242421; --text: #ededeb; --muted: #a6a69e; --faint: #7d7d76;
+    --border: #2e2e2a; --border-strong: #46463f; --accent: #7cb0ff; --accent-soft: #1a2942;
+    --good: #7bd49a; --good-soft: #162e1f; --warn: #f0c05a; --warn-soft: #332a14;
+    --bad: #f28b78; --bad-soft: #3b1c17; --code-bg: #1f1f1c;
+    color-scheme: dark;
+  }
+}
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15.5px; line-height: 1.58;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 26px 22px 84px; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.top h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.015em; line-height: 1.2; }
+.summary { color: var(--muted); max-width: 780px; margin: 0; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+button, .btn {
+  min-height: 38px; padding: 7px 13px; border-radius: 9px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  font: inherit; font-size: 14px; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+.btn-danger { color: var(--bad); border-color: var(--bad); }
+.nav {
+  position: sticky; top: 0; z-index: 20; background: var(--bg);
+  border-bottom: 1px solid var(--border); padding: 10px 0; margin: 16px 0 22px;
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.tab { border-radius: 999px; border: 1px solid var(--border); padding: 7px 14px; background: var(--surface); }
+.tab[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.panel[hidden] { display: none; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.metric { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.metric-v { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.metric-l { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+.card h2 { margin: 0 0 8px; font-size: 20px; }
+.card h3 { margin: 0 0 8px; font-size: 16.5px; }
+.muted { color: var(--muted); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip-btn { border-radius: 999px; padding: 6px 13px; font-size: 14px; }
+.chip-btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+input[type="search"], input[type="text"], input[type="number"], select {
+  width: 100%; min-height: 40px; padding: 8px 11px; border-radius: 9px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 14.5px;
+}
+.pb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+.pb-card {
+  border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--surface-2);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.pb-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.pill {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+}
+.pill.good { background: var(--good-soft); color: var(--good); border-color: transparent; }
+.pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.pill.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.pill.info { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.prompt-preview {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px;
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+  color: var(--text);
+}
+.callout { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 13px 15px; margin-bottom: 14px; }
+.callout.good { border-left-color: var(--good); background: var(--good-soft); }
+.callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12.5px; color: var(--muted); background: var(--surface-2); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
+pre { margin: 0; background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 13px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+.tier { border: 1px solid var(--border-strong); border-radius: 10px; padding: 11px 13px; background: var(--surface-2); margin-bottom: 8px; }
+.tier strong { display: block; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.audit-item { display: flex; gap: 11px; align-items: flex-start; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface-2); cursor: pointer; }
+.audit-item input { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--accent); }
+.foot { margin-top: 36px; border-top: 1px solid var(--border); padding-top: 14px; font-size: 13.5px; color: var(--faint); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <h1>jstack Operator Cockpit</h1>
+      <p class="summary">Zero-server control panel for running an ADE-agnostic Product Management + Engineering Software Factory. Route tasks to 20 playbooks &amp; 21 skills, defeat cognitive debt, track repo evals &amp; Tech Credit, and drill top-0.1% verification habits.</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="theme-toggle">Toggle theme</button>
+      <button type="button" id="export-state">Export JSON</button>
+      <button type="button" id="import-state-btn">Import JSON</button>
+      <input type="file" id="import-state-file" accept=".json" hidden>
+      <button type="button" class="btn-danger" id="reset-state">Reset / Clear State</button>
+    </div>
+  </header>
+
+  <nav class="nav" role="tablist" aria-label="Cockpit sections">
+    <button type="button" class="tab" role="tab" data-tab="router" aria-selected="true">1. Playbook &amp; Skill Router</button>
+    <button type="button" class="tab" role="tab" data-tab="stack" aria-selected="false">2. Verification &amp; Topology</button>
+    <button type="button" class="tab" role="tab" data-tab="atlas" aria-selected="false">3. 3-Layer Understanding</button>
+    <button type="button" class="tab" role="tab" data-tab="trackers" aria-selected="false">4. Evals, Tech Credit &amp; Shift Left</button>
+    <button type="button" class="tab" role="tab" data-tab="audit" aria-selected="false">5. Top-0.1% Readiness (12)</button>
+  </nav>
+
+  <section class="metrics" id="top-metrics"></section>
+
+  <!-- TAB 1: ROUTER -->
+  <section class="panel" data-panel="router">
+    <div class="card">
+      <h2>Quick-Copy Playbook &amp; Skill Router</h2>
+      <p class="muted">Filter by phase or keyword and copy a ready-to-paste kickoff prompt for any ADE (Antigravity, Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Windsurf).</p>
+      <div class="chips" id="router-chips">
+        <button type="button" class="chip-btn" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" class="chip-btn" data-cat="pm" aria-pressed="false">PM &amp; Strategy</button>
+        <button type="button" class="chip-btn" data-cat="eng" aria-pressed="false">Engineering &amp; Architecture</button>
+        <button type="button" class="chip-btn" data-cat="factory" aria-pressed="false">Delivery, Factory &amp; Atlas</button>
+        <button type="button" class="chip-btn" data-cat="specialist" aria-pressed="false">Domain Specialists</button>
+      </div>
+      <input type="search" id="router-search" placeholder="Search playbooks or skills (e.g. prototype, repo-hardening, atlas, terraform, shift left, triage)...">
+    </div>
+    <div class="pb-grid" id="router-grid"></div>
+  </section>
+
+  <!-- TAB 2: VERIFICATION & TOPOLOGY -->
+  <section class="panel" data-panel="stack" hidden>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Inverted Pyramid of Constraints</h2>
+        <p class="muted">Push every recurring correction as high up this pyramid as possible. Delete prose once a mechanical check enforces it.</p>
+        <div class="tier"><strong>Tier 1 · Codebase Architecture &amp; APIs (Strongest)</strong><span class="muted">Make illegal states unrepresentable; single state owner; delete legacy patterns agents copy.</span></div>
+        <div class="tier"><strong>Tier 2 · Static Analysis, Types, Custom Lints &amp; CI</strong><span class="muted">Milliseconds feedback; ban lint/type suppressions repo-wide via AST codemods.</span></div>
+        <div class="tier"><strong>Tier 3 · Behavioral, Property, Formal &amp; Runtime Proofs</strong><span class="muted">Holdout scenarios, property tests, TLA+/statecharts, Swarm QA, shadow traffic / DST.</span></div>
+        <div class="tier"><strong>Tier 4 · Eval-Gated Prose &amp; Human Review (Last Resort)</strong><span class="muted">Tiny AGENTS.md (~80–120 lines) strictly for judgment calls; ablate anything unmeasured.</span></div>
+      </div>
+      <div class="card">
+        <h2>4-Rule Repo Audit Prompt</h2>
+        <p class="muted">Paste before any non-trivial engineering or repo-hardening run.</p>
+        <pre id="audit-prompt-code">1. Specify the evidence before the fix: state the exact proof artifact before modifying code, then produce it.
+2. Eliminate anti-patterns completely: when adding a lint or static check, clean all existing violations with AST codemods and enforce in CI (zero suppressions).
+3. Never add prose when a mechanical check works: do not add an AGENTS.md rule if a type, API, or linter can enforce it — and delete duplicate prose once enforced.
+4. Cold-start test verification tooling: run every new script or verify-* check from scratch to confirm it hits the exact changed behavior.</pre>
+        <div style="margin-top:10px"><button type="button" class="btn-primary" id="copy-audit-prompt">Copy 4-Rule Prompt</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Orchestration Topology Selector (Match Coupling to Parallelism)</h2>
+      <table>
+        <thead><tr><th>Topology</th><th>jstack Tool</th><th>Best Fit</th><th>Avoid / Failure Mode</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Single High-Context Driver</strong></td><td><code>jstack-mode</code> direct</td><td>Coupled architecture, legacy repo hardening, initial guardrails</td><td>Context rot — discard branch and restart clean on divergence</td></tr>
+          <tr><td><strong>2. Parallel Worktrees (2–5)</strong></td><td><code>orchestrate</code> <code>SWARM</code></td><td>Disjoint vertical slices, frontend/backend split with frozen contracts</td><td>Overlapping file ownership &amp; merge conflicts</td></tr>
+          <tr><td><strong>3. Best-of-N Exploration</strong></td><td><code>orchestrate</code> <code>ARENA</code> / <code>prototype.md</code></td><td>Ambiguous UX (≥3 HTML variants), tricky algorithms, key rewrites</td><td>Fuzzy rubric; keep winner &amp; graft cleanly</td></tr>
+          <tr><td><strong>4. Headless Swarm QA</strong></td><td><code>verify</code> <code>SWARM-QA</code></td><td>State machines, auth, billing, checkout concurrency fuzzing</td><td>Noisy reports without minimal deterministic replay scripts</td></tr>
+          <tr><td><strong>5. Ephemeral Cloud Factory</strong></td><td><code>cloud-dev-env</code> + <code>factory-run.md</code></td><td>Full-stack async PRs with Digital Twins, OIDC, write-only OTel, kill switches</td><td>Enabling async runs before deterministic checks are fast &amp; green</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: 3-LAYER UNDERSTANDING -->
+  <section class="panel" data-panel="atlas" hidden>
+    <div class="callout">
+      <strong>Core Defense Against Cognitive Debt:</strong> Separate <em>reading every boilerplate line</em> from <em>owning the mental model</em>. Never merge a subsystem you cannot explain during a 2 AM incident in 60 seconds.
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Visual Understanding</h3>
+        <p class="muted">See and click the real UI before and after code is written.</p>
+        <ul>
+          <li><strong>Before code:</strong> Run <code>playbooks/prototype.md</code> — always ≥3 genuinely distinct variants in one <code>.html</code> file with <code>localStorage</code> state + Reset.</li>
+          <li><strong>After code:</strong> Require Playwright screenshots of <code>populated</code>, <code>empty</code>, <code>loading</code>, and <code>error</code> states in the PR Review Surface.</li>
+          <li><strong>Ongoing:</strong> Browse Tab 3 (<em>Visual Gallery</em>) of your repo's Living System Atlas.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. Functional Understanding</h3>
+        <p class="muted">Own the user journeys, holdout scenarios, and state machines.</p>
+        <ul>
+          <li>Co-author <code>scenarios/</code> (Holdout Scenarios) &amp; <code>feature_list.json</code> via <code>spec-prd</code> before building.</li>
+          <li>Maintain <code>verify-&lt;app&gt;/features/</code> as your living User-POV Feature Map.</li>
+          <li>Model complex workflows with <code>formal-verification</code> statecharts so every transition is visible.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3. Architectural Understanding</h3>
+        <p class="muted">Verify generated truth — never trust stale hand-written diagrams.</p>
+        <ul>
+          <li>Regenerate <code>docs/atlas/index.html</code> from live imports/AST via <code>system-atlas</code>.</li>
+          <li>Review <code>.audit/pr-review.html</code> (Architecture Delta + Safety Fact + Assumptions Triage) instead of 2,000-line diffs.</li>
+          <li>Run <code>investigate</code> (<code>TEACH</code> + <code>BLAST-RADIUS</code>) on any opaque subsystem before merge.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Generate Your Comprehension Surfaces (Zero-Server CLI)</h2>
+      <pre># 1. Build or refresh the 5-tab Living System Atlas for any repository
+python3 skills/system-atlas/scripts/generate_atlas.py --repo . --out docs/atlas/index.html
+
+# 2. Build a Per-PR Interactive Review Surface before merging
+python3 skills/system-atlas/scripts/generate_pr_review.py --repo . --base main --out .audit/pr-review.html \
+  --safety-fact "Executed proof of the single load-bearing safety fact" \
+  --proof-file .audit/verification.log</pre>
+    </div>
+  </section>
+
+  <!-- TAB 4: TRACKERS -->
+  <section class="panel" data-panel="trackers" hidden>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Shift-Left Habit Log</h2>
+        <p class="muted">Every time you correct an agent, convert the fix into a type, lint, AST codemod, or property test and log it here.</p>
+        <div class="form-row">
+          <input type="text" id="sl-mistake" placeholder="Recurring mistake caught...">
+          <select id="sl-tier">
+            <option value="Tier 1: Architecture">Tier 1: Architecture</option>
+            <option value="Tier 2: Type / Custom Lint" selected>Tier 2: Type / Custom Lint</option>
+            <option value="Tier 3: Property / E2E Test">Tier 3: Property / E2E Test</option>
+            <option value="Tier 4: Eval-Gated Prose">Tier 4: Eval-Gated Prose</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="text" id="sl-enforcer" placeholder="Exact check added (e.g. eslint rule / Hypothesis test)">
+          <button type="button" class="btn-primary" id="sl-add">+1 Shift Left</button>
+        </div>
+        <div id="sl-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Tech Credit Ledger</h2>
+        <p class="muted">Track complex low-urgency capabilities intentionally deferred 1–2 months so next quarter's models clear them cheaply.</p>
+        <div class="form-row">
+          <input type="text" id="tc-item" placeholder="Deferred capability / edge work...">
+          <input type="text" id="tc-trigger" placeholder="Revisit trigger (e.g. Q2 frontier drop)">
+        </div>
+        <div class="form-row">
+          <input type="text" id="tc-reason" placeholder="Why human opportunity cost is better spent elsewhere">
+          <button type="button" class="btn-primary" id="tc-add">Log Tech Credit</button>
+        </div>
+        <div id="tc-list"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Personal &amp; Repo Eval Leaderboard</h2>
+      <p class="muted">Stop trusting public leaderboards. Log real pass rates, latency, and cost across frontier models on your own 5–10 ticket <code>REPO-EVAL</code> suite.</p>
+      <div class="form-row">
+        <input type="text" id="ev-repo" placeholder="Repo / Suite name">
+        <input type="text" id="ev-model" placeholder="Model + Harness (e.g. Claude / Codex / Gemini)">
+        <input type="number" id="ev-pass" placeholder="Pass %" min="0" max="100">
+        <input type="text" id="ev-cost" placeholder="Cost / Time (e.g. $1.40 · 4m)">
+        <button type="button" class="btn-primary" id="ev-add">Add Eval Run</button>
+      </div>
+      <div id="ev-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: READINESS AUDIT -->
+  <section class="panel" data-panel="audit" hidden>
+    <div class="card">
+      <h2>Top 0.1% AI-Native Engineer Self-Audit (12 Competencies)</h2>
+      <p class="muted">Tick only the competencies backed by concrete repos, checks, or war stories. Persisted in <code>localStorage</code>.</p>
+      <div class="callout" id="audit-callout"><strong id="audit-score">0 of 12 competencies verified</strong></div>
+      <div id="audit-list"></div>
+    </div>
+  </section>
+
+  <footer class="foot">jstack Operator Cockpit · Zero-server single HTML · All interactive state saved locally in <code>localStorage</code> under <code>jstack-cockpit:v1</code>.</footer>
+</main>
+
+<script>
+const STORAGE_KEY = "jstack-cockpit:v1";
+
+const CATALOG = [
+  { cat: "pm", name: "product-strategy", kind: "Playbook", desc: "Create, evolve, or stress-test a Product Strategy Philosophy (docs/psp/ or PSP.md).", prompt: "Use jstack-mode (playbooks/product-strategy.md) to create a Product Strategy Philosophy for this repo with Anti-Goals, Even-Over trade-offs, and UX Smell Tests." },
+  { cat: "pm", name: "product-triage", kind: "Playbook", desc: "Triage feature requests (L0->L3, 5-way Verdict + Tech Credit lens) or double-repro bug intake.", prompt: "Use jstack-mode (playbooks/product-triage.md) to triage this request against our PSP, climbing L0->L3 and evaluating Tech Credit." },
+  { cat: "pm", name: "product-discovery", kind: "Playbook", desc: "Proactive opportunity discovery, domain REFRAME, hypothesis tests, and prototype bakeoffs.", prompt: "Use jstack-mode (playbooks/product-discovery.md) to explore this opportunity space and filter bets through our PSP." },
+  { cat: "pm", name: "spec-and-scenarios", kind: "Playbook", desc: "Model interview -> vertical-slice SDD PRD, feature_list.json, ADR, UX contract, and Holdout Scenarios.", prompt: "Use jstack-mode (playbooks/spec-and-scenarios.md) to interview me on edge cases, then produce a vertical-slice PRD, feature_list.json, and holdout scenarios." },
+  { cat: "pm", name: "product-drift-audit", kind: "Playbook", desc: "Audit PSP vs. shipped codebase, UI, backlog, and agent rules for silent strategy drift.", prompt: "Use jstack-mode (playbooks/product-drift-audit.md) to audit this codebase and backlog for silent drift against docs/psp/." },
+  { cat: "eng", name: "repo-hardening", kind: "Playbook", desc: "Trace-driven First 2 Weeks legacy repo hardening: delete dead code, ban suppressions, build verify-<app>.", prompt: "Use jstack-mode (playbooks/repo-hardening.md) to harden this repo: inspect agent stumbles, inventory lint/type suppressions, and design our fast hermetic check." },
+  { cat: "eng", name: "prototype", kind: "Playbook", desc: "Single self-contained HTML mockup (zero local server, CDNs allowed, >=3 distinct variants, localStorage + Reset).", prompt: "Use jstack-mode (playbooks/prototype.md) to build a single self-contained HTML prototype with at least 3 genuinely distinct variants, persistent state, and a Reset button." },
+  { cat: "eng", name: "feature", kind: "Playbook", desc: "PSP-gated feature delivery with Evidence-Before-Edit, Restart-on-Divergence, Shift-Left, and live proof.", prompt: "Use jstack-mode (playbooks/feature.md) to build this slice: state the proof artifact before editing, verify on the real surface, and open a PR with an interactive review surface." },
+  { cat: "eng", name: "bug-fix", kind: "Playbook", desc: "Reproduce on the real surface, prove Root cause: X because Y, fix with property/behavior TDD.", prompt: "Use jstack-mode (playbooks/bug-fix.md) to reproduce this bug on the real surface, prove the root cause, and fix it with a regression test." },
+  { cat: "eng", name: "investigation", kind: "Playbook", desc: "Read-only HOW, WHY, TEACH (progressive diagrams), BLAST-RADIUS (executed proof), and RECALL.", prompt: "Use jstack-mode (playbooks/investigation.md) in TEACH + BLAST-RADIUS mode so I can explain this subsystem in 60 seconds during a 2 AM incident." },
+  { cat: "eng", name: "refactoring", kind: "Playbook", desc: "Behavior-preserving structural cleanup that lowers reader load and eliminates legacy copies.", prompt: "Use jstack-mode (playbooks/refactoring.md) to simplify this module's boundaries without changing observable behavior." },
+  { cat: "eng", name: "performance", kind: "Playbook", desc: "Profiled runtime forensics and 7-question scientifically vetted benchmarks.", prompt: "Use jstack-mode (playbooks/performance.md) to profile the real bottleneck and vet any speedup with all 7 benchmark questions." },
+  { cat: "eng", name: "visual-parity", kind: "Playbook", desc: "Pixel-exact UI migration verified against frozen screenshot baselines.", prompt: "Use jstack-mode (playbooks/visual-parity.md) to migrate this UI with frozen baseline visual diff verification." },
+  { cat: "eng", name: "multi-phase-plan", kind: "Playbook", desc: "Turn specs into an ordered PR dependency graph with disjoint ownership and verification boxes.", prompt: "Use jstack-mode (playbooks/multi-phase-plan.md) to decompose this spec into disjoint, independently verifiable PR slices." },
+  { cat: "factory", name: "system-atlas", kind: "Skill", desc: "Generate Living System Atlas (docs/atlas/index.html) & Per-PR Interactive Review Surface (.audit/pr-review.html).", prompt: "Use system-atlas to generate our Living System Atlas at docs/atlas/index.html and a Per-PR Review Surface for the current branch." },
+  { cat: "factory", name: "factory-run", kind: "Playbook", desc: "Graduated autonomous delivery in parallel worktrees or Terraform cloud-dev-env sandboxes + Holdouts + Catch-Up.", prompt: "Use jstack-mode (playbooks/factory-run.md) in factory-stack mode to build and independently verify the approved queue, then deliver a Catch-Up brief + PR Review Surfaces." },
+  { cat: "factory", name: "cloud-dev-env", kind: "Skill", desc: "Cloud-agnostic Terraform/OpenTofu ephemeral VM/container sandboxes + env-ctl + Digital Twins + OTel/kill switches.", prompt: "Use cloud-dev-env to scaffold an ephemeral Terraform CDE (VM + container) with env-ctl, OIDC identity, egress allowlist, and SSH agent dispatch." },
+  { cat: "factory", name: "opening-a-pr & pr-delivery", kind: "Playbook", desc: "Unslop + security sweep, <=40-line briefing, Per-PR HTML Review Surface, ready-pr CI driver (max 2 rounds).", prompt: "Use jstack-mode (playbooks/opening-a-pr.md) to sweep this diff, generate .audit/pr-review.html, and open a ready PR." },
+  { cat: "factory", name: "compound (SHIFT-LEFT)", kind: "Skill", desc: "SHIFT-LEFT single corrections, CORRECT recurring classes, REFLECT sessions, and PRUNE-PROSE via ablation.", prompt: "Shift left: use compound (SHIFT-LEFT mode) to turn the correction I just gave into a permanent type, lint, or property test, and delete duplicate prose." },
+  { cat: "factory", name: "verify (SWARM-QA & REPO-EVAL)", kind: "Skill", desc: "CREATE/MAINTAIN verify-<app>, property/mutation/DST TDD, HOLDOUT-SCENARIOS, SWARM-QA fuzzing, REPO-EVAL.", prompt: "Use verify (REPO-EVAL mode) to build a 5-ticket eval suite from real git history in this repo so we can benchmark frontier models." },
+  { cat: "factory", name: "orchestrate (ARENA / SWARM / INTERROGATE)", kind: "Skill", desc: "Topology-matched multi-agent parallelism with 3-tier cross-vendor dispatch and execution-proven interrogation.", prompt: "Use orchestrate (ARENA mode) to run 3 competing candidates on this design fork and cross-judge them against a hidden rubric." },
+  { cat: "factory", name: "communicate (CATCH-UP / TRAIL / DOCS)", kind: "Skill", desc: "Plain-English async decision catch-up, append-only show-me-your-work TSV trail, and Diataxis/STE docs.", prompt: "Use communicate (CATCH-UP mode) to brief me on what changed since my last message and list only decisions waiting on me." },
+  { cat: "factory", name: "skill-and-eval / custom-workflow / session-handoff", kind: "Playbook", desc: "Author & blind-eval skills, run personal transcript evals, design custom playbooks, or cleanly pause/resume sessions.", prompt: "Use jstack-mode (playbooks/skill-and-eval.md Track C) to evaluate our skills and models against real repo transcripts." },
+  { cat: "specialist", name: "ai-native-organization", kind: "Skill", desc: "AI maturity ladder, 11 Factory Primitives, org topology, governance, and bifurcated FinOps.", prompt: "Use ai-native-organization to assess our engineering org maturity and design a 30/60/90-day factory roadmap." },
+  { cat: "specialist", name: "architect & ux-design & security-auditor", kind: "Skill", desc: "MICRO/SYSTEM ADRs, Anti-AI-Slop WCAG 2.2 UI systems, and 8-phase OWASP/LLM/ASI01-10 pentesting.", prompt: "Use architect (SYSTEM), ux-design, and security-auditor to review this design before we lock the spec." },
+  { cat: "specialist", name: "formal-verification", kind: "Skill", desc: "TLA+ (TLC), Lean 4, and bundled statechart Mermaid compiler for stateful/distributed invariants.", prompt: "Use formal-verification to model this state machine in TLA+ and compile its statechart diagram." },
+  { cat: "specialist", name: "llm-agent-architect / prompt-engineering / ml / chrome / task-as-code", kind: "Skill", desc: "Domain specialists for agent platforms, prompts, PyTorch/RLVR, Chrome/WebGPU, and keyless Python SDK levers.", prompt: "Use the matching jstack domain specialist skill (llm-agent-architect, prompt-engineering, machine-learning-engineer, chrome-developer, or task-as-code) for this subsystem." }
+];
+
+const AUDIT_ITEMS = [
+  { id: "c1", area: "Orchestration", text: "Can pick between 1 high-context driver, 2–5 parallel worktrees, best-of-N Arena, and async cloud agents (and explain why 30-agent personal swarms fail)." },
+  { id: "c2", area: "Workflow", text: "Runs spec -> model interview -> >=3-variant single-HTML mockup -> piece-by-piece build -> clean restart on divergence." },
+  { id: "c3", area: "Constraints", text: "Applies the Inverted Pyramid of Constraints (Architecture -> Types/Lints/CI -> Tests -> Eval-Gated Prose Last)." },
+  { id: "c4", area: "Verification", text: "Uses empirical, property-based, formal, and holdout verification instead of non-executing LLM code-review bots." },
+  { id: "c5", area: "Evals", text: "Maintains a repo-specific & personal transcript eval suite to benchmark frontier models and ablate skills/AGENTS.md." },
+  { id: "c6", area: "Hardening", text: "Can harden a legacy repo in 2 weeks (trace audit, dead code removal, zero lint suppressions via AST codemods, fast hermetic verify-<app>)." },
+  { id: "c7", area: "Security", text: "Isolates agent execution in ephemeral Terraform/container sandboxes with delegated agent identities, write-only OTel tracing, and kill switches." },
+  { id: "c8", area: "Daily Habit", text: "Practices 'Shift Left' daily on every correction and uses 'Tech Credit' intentionally on low-urgency edge work." },
+  { id: "c9", area: "Review Surfaces", text: "Replaces line-by-line diff review with Per-PR Interactive Review Surfaces (architecture delta, E2E proofs, visual captures, assumption triage)." },
+  { id: "c10", area: "Cognitive Debt", text: "Enforces the 2 AM Incident Rule via a Living System Atlas + TEACH/BLAST-RADIUS walkthroughs so no opaque subsystem ever ships." },
+  { id: "c11", area: "Product Strategy", text: "Gates feature work through an opinionated Product Strategy Philosophy (PSP) with L0->L3 Abstraction Laddering and Anti-Goals." },
+  { id: "c12", area: "Org & Leadership", text: "Preserves accountable two-pizza ownership, short goal-driven cycles, and architecture/debugging-based hiring." }
+];
+
+const DEFAULT_STATE = () => ({
+  theme: null,
+  tab: "router",
+  audit: {},
+  shiftLefts: [
+    { id: "sl-seed-1", date: "Sample", mistake: "Agent added @ts-ignore instead of fixing narrowed union type", tier: "Tier 2: Type / Custom Lint", enforcer: "CI ban on @ts-ignore + AST codemod cleanup" }
+  ],
+  techCredits: [
+    { id: "tc-seed-1", item: "Custom legacy CSV parser edge dialect", trigger: "Next frontier model drop (Q2)", reason: "Low current user impact; next-gen model + property fuzzing will clear in <15m", status: "Deferred" }
+  ],
+  evals: [
+    { id: "ev-seed-1", repo: "example-app (5-ticket suite)", model: "Frontier Deep + jstack", pass: 92, cost: "$1.80 · 3m 40s" }
+  ]
+});
+
+const store = {
+  load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return DEFAULT_STATE();
+      return Object.assign(DEFAULT_STATE(), JSON.parse(raw));
+    } catch (_) {
+      return DEFAULT_STATE();
+    }
+  },
+  save(obj) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (_) {} },
+  clear() { try { localStorage.removeItem(STORAGE_KEY); } catch (_) {} }
+};
+
+let state = store.load();
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function copyText(text, btn, label) {
+  const done = () => { btn.textContent = "Copied!"; setTimeout(() => { btn.textContent = label; }, 1400); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done);
+  else { prompt("Copy:", text); done(); }
+}
+
+// Theme
+const root = document.documentElement;
+function applyTheme(t) {
+  if (t === "dark" || t === "light") root.setAttribute("data-theme", t);
+  else root.removeAttribute("data-theme");
+}
+applyTheme(state.theme);
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  const cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  state.theme = cur === "dark" ? "light" : "dark";
+  applyTheme(state.theme);
+  store.save(state);
+});
+
+// Tabs
+const tabs = [...document.querySelectorAll(".tab")];
+const panels = [...document.querySelectorAll(".panel")];
+function showTab(id) {
+  tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.tab === id ? "true" : "false"));
+  panels.forEach(p => p.hidden = p.dataset.panel !== id);
+  state.tab = id;
+  store.save(state);
+}
+tabs.forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+showTab(state.tab);
+
+// Top Metrics
+function renderTopMetrics() {
+  const auditDone = AUDIT_ITEMS.filter(i => state.audit[i.id]).length;
+  const openTC = state.techCredits.filter(t => t.status === "Deferred").length;
+  document.getElementById("top-metrics").innerHTML = [
+    ["21 / 20", "jstack Skills / Playbooks"],
+    [state.shiftLefts.length, "Shift-Left Checks Logged"],
+    [state.evals.length, "Repo Eval Runs"],
+    [openTC, "Active Tech Credit Deferrals"],
+    [`${auditDone} / ${AUDIT_ITEMS.length}`, "Top-0.1% Readiness"]
+  ].map(([v, l]) => `<div class="metric"><div class="metric-v">${esc(v)}</div><div class="metric-l">${esc(l)}</div></div>`).join("");
+}
+
+// Tab 1: Router
+let activeCat = "all";
+function renderRouter() {
+  const q = (document.getElementById("router-search").value || "").trim().toLowerCase();
+  const rows = CATALOG.filter(item =>
+    (activeCat === "all" || item.cat === activeCat) &&
+    (!q || (item.name + " " + item.desc + " " + item.prompt).toLowerCase().includes(q))
+  );
+  const grid = document.getElementById("router-grid");
+  grid.innerHTML = rows.map((item, idx) => `
+    <article class="pb-card">
+      <div class="pb-head">
+        <strong><code>${esc(item.name)}</code></strong>
+        <span class="pill info">${esc(item.kind)}</span>
+      </div>
+      <div class="muted" style="font-size:14px">${esc(item.desc)}</div>
+      <div class="prompt-preview">${esc(item.prompt)}</div>
+      <div><button type="button" data-copy-idx="${idx}">Copy Kickoff Prompt</button></div>
+    </article>
+  `).join("") || `<p class="muted">No matching playbooks or skills.</p>`;
+  grid.querySelectorAll("[data-copy-idx]").forEach(btn => btn.addEventListener("click", () => {
+    const item = rows[Number(btn.dataset.copyIdx)];
+    copyText(item.prompt, btn, "Copy Kickoff Prompt");
+  }));
+}
+document.querySelectorAll("#router-chips .chip-btn").forEach(btn => btn.addEventListener("click", () => {
+  activeCat = btn.dataset.cat;
+  document.querySelectorAll("#router-chips .chip-btn").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+  renderRouter();
+}));
+document.getElementById("router-search").addEventListener("input", renderRouter);
+
+// Tab 2: Copy Audit Prompt
+document.getElementById("copy-audit-prompt").addEventListener("click", e => {
+  copyText(document.getElementById("audit-prompt-code").textContent, e.currentTarget, "Copy 4-Rule Prompt");
+});
+
+// Tab 4: Trackers
+function renderTrackers() {
+  document.getElementById("sl-list").innerHTML = state.shiftLefts.length
+    ? `<table><thead><tr><th>Tier</th><th>Mistake -> Mechanical Check</th><th></th></tr></thead><tbody>` +
+      state.shiftLefts.map(s => `<tr><td><span class="pill good">${esc(s.tier)}</span></td><td><strong>${esc(s.mistake)}</strong><br><span class="muted">${esc(s.enforcer)} (${esc(s.date)})</span></td><td><button type="button" data-del-sl="${esc(s.id)}">✕</button></td></tr>`).join("") + `</tbody></table>`
+    : `<p class="muted">No Shift-Left entries yet.</p>`;
+  document.querySelectorAll("[data-del-sl]").forEach(b => b.addEventListener("click", () => {
+    state.shiftLefts = state.shiftLefts.filter(x => x.id !== b.dataset.delSl);
+    store.save(state); renderTrackers(); renderTopMetrics();
+  }));
+
+  document.getElementById("tc-list").innerHTML = state.techCredits.length
+    ? `<table><thead><tr><th>Status</th><th>Deferred Item &amp; Trigger</th><th></th></tr></thead><tbody>` +
+      state.techCredits.map(t => `<tr><td><button type="button" class="pill ${t.status === "Shipped" ? "good" : "warn"}" data-toggle-tc="${esc(t.id)}">${esc(t.status)}</button></td><td><strong>${esc(t.item)}</strong><br><span class="muted">Revisit: ${esc(t.trigger)} · ${esc(t.reason)}</span></td><td><button type="button" data-del-tc="${esc(t.id)}">✕</button></td></tr>`).join("") + `</tbody></table>`
+    : `<p class="muted">No Tech Credit entries logged.</p>`;
+  document.querySelectorAll("[data-toggle-tc]").forEach(b => b.addEventListener("click", () => {
+    const order = ["Deferred", "Revisited", "Shipped"];
+    const item = state.techCredits.find(x => x.id === b.dataset.toggleTc);
+    if (item) item.status = order[(order.indexOf(item.status) + 1) % order.length];
+    store.save(state); renderTrackers(); renderTopMetrics();
+  }));
+  document.querySelectorAll("[data-del-tc]").forEach(b => b.addEventListener("click", () => {
+    state.techCredits = state.techCredits.filter(x => x.id !== b.dataset.delTc);
+    store.save(state); renderTrackers(); renderTopMetrics();
+  }));
+
+  const sortedEvals = [...state.evals].sort((a, b) => Number(b.pass) - Number(a.pass));
+  document.getElementById("ev-list").innerHTML = sortedEvals.length
+    ? `<table><thead><tr><th>Repo / Eval Suite</th><th>Model &amp; Harness</th><th>Pass Rate</th><th>Cost / Latency</th><th></th></tr></thead><tbody>` +
+      sortedEvals.map(e => `<tr><td><strong>${esc(e.repo)}</strong></td><td><code>${esc(e.model)}</code></td><td><span class="pill ${Number(e.pass) >= 85 ? "good" : (Number(e.pass) >= 65 ? "warn" : "bad")}">${esc(e.pass)}%</span></td><td>${esc(e.cost)}</td><td><button type="button" data-del-ev="${esc(e.id)}">✕</button></td></tr>`).join("") + `</tbody></table>`
+    : `<p class="muted">No repo eval runs logged yet.</p>`;
+  document.querySelectorAll("[data-del-ev]").forEach(b => b.addEventListener("click", () => {
+    state.evals = state.evals.filter(x => x.id !== b.dataset.delEv);
+    store.save(state); renderTrackers(); renderTopMetrics();
+  }));
+}
+
+document.getElementById("sl-add").addEventListener("click", () => {
+  const mistake = document.getElementById("sl-mistake").value.trim();
+  const enforcer = document.getElementById("sl-enforcer").value.trim();
+  const tier = document.getElementById("sl-tier").value;
+  if (!mistake) return;
+  state.shiftLefts.unshift({ id: "sl-" + Date.now(), date: new Date().toISOString().slice(0, 10), mistake, tier, enforcer: enforcer || "Automated check" });
+  document.getElementById("sl-mistake").value = "";
+  document.getElementById("sl-enforcer").value = "";
+  store.save(state); renderTrackers(); renderTopMetrics();
+});
+
+document.getElementById("tc-add").addEventListener("click", () => {
+  const item = document.getElementById("tc-item").value.trim();
+  const trigger = document.getElementById("tc-trigger").value.trim();
+  const reason = document.getElementById("tc-reason").value.trim();
+  if (!item) return;
+  state.techCredits.unshift({ id: "tc-" + Date.now(), item, trigger: trigger || "Next quarter model drop", reason: reason || "Human opportunity cost", status: "Deferred" });
+  document.getElementById("tc-item").value = "";
+  document.getElementById("tc-trigger").value = "";
+  document.getElementById("tc-reason").value = "";
+  store.save(state); renderTrackers(); renderTopMetrics();
+});
+
+document.getElementById("ev-add").addEventListener("click", () => {
+  const repo = document.getElementById("ev-repo").value.trim();
+  const model = document.getElementById("ev-model").value.trim();
+  const pass = Number(document.getElementById("ev-pass").value);
+  const cost = document.getElementById("ev-cost").value.trim();
+  if (!repo || !model || Number.isNaN(pass)) return;
+  state.evals.unshift({ id: "ev-" + Date.now(), repo, model, pass: Math.max(0, Math.min(100, pass)), cost: cost || "n/a" });
+  document.getElementById("ev-repo").value = "";
+  document.getElementById("ev-model").value = "";
+  document.getElementById("ev-pass").value = "";
+  document.getElementById("ev-cost").value = "";
+  store.save(state); renderTrackers(); renderTopMetrics();
+});
+
+// Tab 5: Audit
+function renderAudit() {
+  const done = AUDIT_ITEMS.filter(i => state.audit[i.id]).length;
+  const callout = document.getElementById("audit-callout");
+  document.getElementById("audit-score").textContent = `${done} of ${AUDIT_ITEMS.length} competencies verified`;
+  callout.className = "callout " + (done >= 10 ? "good" : (done >= 5 ? "" : "warn"));
+  const list = document.getElementById("audit-list");
+  list.innerHTML = AUDIT_ITEMS.map(item => `
+    <label class="audit-item">
+      <input type="checkbox" data-audit-id="${esc(item.id)}" ${state.audit[item.id] ? "checked" : ""}>
+      <span><span class="pill info">${esc(item.area)}</span> ${esc(item.text)}</span>
+    </label>
+  `).join("");
+  list.querySelectorAll("input[data-audit-id]").forEach(cb => cb.addEventListener("change", () => {
+    state.audit[cb.dataset.auditId] = cb.checked;
+    store.save(state);
+    renderAudit();
+    renderTopMetrics();
+  }));
+}
+
+// Export / Import / Reset
+document.getElementById("export-state").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "jstack-cockpit-state.json";
+  a.click();
+});
+document.getElementById("import-state-btn").addEventListener("click", () => document.getElementById("import-state-file").click());
+document.getElementById("import-state-file").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      state = Object.assign(DEFAULT_STATE(), parsed);
+      store.save(state);
+      applyTheme(state.theme);
+      renderRouter(); renderTrackers(); renderAudit(); renderTopMetrics();
+    } catch (_) { alert("Invalid JSON file."); }
+  };
+  reader.readAsText(file);
+});
+document.getElementById("reset-state").addEventListener("click", () => {
+  store.clear();
+  state = DEFAULT_STATE();
+  applyTheme(null);
+  showTab("router");
+  renderRouter(); renderTrackers(); renderAudit(); renderTopMetrics();
+});
+
+renderRouter();
+renderTrackers();
+renderAudit();
+renderTopMetrics();
+</script>
+</body>
+</html>

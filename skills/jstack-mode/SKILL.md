@@ -2,12 +2,13 @@
 name: jstack-mode
 description: >-
   Unified Product Management, Architecture, Engineering, DevOps, and Software
-  Factory operating mode for jstack. Routes every non-trivial task to one of 19
+  Factory operating mode for jstack. Routes every non-trivial task to one of 20
   playbooks across product strategy (PSP-first gate), discovery, SDD specs and
-  holdout scenarios, single-HTML prototypes, system/code architecture, UX,
-  security, ephemeral Terraform cloud dev environments, multi-agent
-  orchestration, verification, and autonomous factory runs. Also handles
-  "setup jstack" and "jstack help". Portable across all coding agents and ADEs.
+  holdout scenarios, single-HTML prototypes, legacy repo hardening, system/code
+  architecture, UX, security, Living System Atlas & PR review surfaces,
+  ephemeral Terraform cloud dev environments, multi-agent orchestration,
+  verification, and autonomous factory runs. Also handles "setup jstack" and
+  "jstack help". Portable across all coding agents and ADEs.
 ---
 
 # jstack Mode (`jstack-mode`)
@@ -19,7 +20,7 @@ The front-door operating system for a **Product Management + Software Engineerin
 ## Setup & Help Shortcuts
 
 - **User asks to set up or configure `jstack` / models / repo bootstrap:** Follow [`references/setup.md`](references/setup.md).
-- **User asks for help / which skill or playbook fits:** Inspect what the repo already has (`docs/psp/`, `AGENTS.md`, `verify-*`, `infra/cde/`), answer strictly the part they asked about, name the matching skill or playbook from the tables below, and hand back one crisp prompt to send (do not execute the task unless asked).
+- **User asks for help / which skill or playbook fits:** Inspect what the repo already has (`docs/psp/`, `AGENTS.md`, `verify-*`, `infra/cde/`, `docs/atlas/index.html`), answer strictly the part they asked about, name the matching skill or playbook from the tables below, and hand back one crisp prompt to send (do not execute the task unless asked).
 
 ---
 
@@ -30,23 +31,25 @@ The front-door operating system for a **Product Management + Software Engineerin
 3. **Match a playbook first:** Copy the matched playbook's steps into your task list before inventing an ad-hoc plan. If no playbook fits, route to `playbooks/custom-workflow.md`.
 4. **Starting any subagent or worker:** The first line of its kickoff MUST be `Read <abs-path-to-this-folder>/worker.md before anything else.` Include this file's absolute path for `jstack-agent` delegates.
 5. **Prototypes are ALWAYS single self-contained `.html` files:** Any UI, product, workflow, or interactive fork settleable by observation runs `playbooks/prototype.md` and outputs **one standalone `.html` file** (zero build step, zero local server, CDNs allowed, **at least 3 distinct variants** behind a built-in variant switcher, interactive state persisted to `localStorage` or `IndexedDB` with a **Reset / Clear** button) that opens directly in any browser via `file://`.
-6. **Automatic skill triggers:**
+6. **Evidence Before Edit, Shift Left, Restart on Divergence:** State the exact proof artifact *before* editing code. On any operator correction of a preventable mistake, trigger `compound` (`SHIFT-LEFT`) to convert it into a type, lint, or test and delete duplicate prose. If an agent trajectory diverges after 2 failed correction loops, discard the polluted branch, sharpen the spec, and restart cleanly.
+7. **Automatic skill triggers:**
    - Strategy / PSP / triage / drift → `product-strategy-philosophy`
    - Fuzzy domain naming, prompt deepening, SDD PRD, or Holdout Scenarios → `spec-prd`
    - Code boundaries (`MICRO`) or Type 1 system/DB/ADR design (`SYSTEM`) → `architect`
    - UI design, tokens, WCAG 2.2, or visual critique → `ux-design`
    - Auth, secrets, permissions, OWASP, IaC, AI/MCP, or dependencies → `security-auditor`
    - Ephemeral cloud dev environments / Terraform sandboxes → `cloud-dev-env`
+   - Living System Atlas, PR Review Surfaces, or defeating cognitive debt → `system-atlas`
    - Codebase walkthrough, git history, teaching, blast radius, or context rebuild → `investigate`
-   - Competing bakeoff (`ARENA`), parallel slices (`SWARM`), or adversarial review (`INTERROGATE`) → `orchestrate`
-   - App verification harness, TDD, measured benchmarks, or Holdout Scenarios → `verify`
+   - Competing bakeoff (`ARENA`), parallel slices (`SWARM`), or execution-proven adversarial review (`INTERROGATE`) → `orchestrate`
+   - App verification harness, property/mutation/DST TDD, benchmarks, Holdout Scenarios, Swarm QA, or Repo Evals → `verify`
    - Pre-commit / pre-review cleanup, prose, UI, code slop, or comments → `unslop`
-   - Recurring mistakes, session learnings, or bloated markdown → `compound`
+   - Shift-left checks, recurring mistakes, session learnings, or bloated markdown → `compound`
    - Async human catch-up, TSV decision trails, or docs/PR writing → `communicate`
    - Multi-op programmable levers / keyless parallel Python SDKs → `task-as-code`
    - Org maturity, 11 Factory Primitives, FinOps, or governance → `ai-native-organization`
    - Domain specialists (load on demand): `llm-agent-architect`, `prompt-engineering`, `machine-learning-engineer`, `chrome-developer`, `formal-verification`
-7. **Cite real principles:** When a principle from the index below changes a real decision, read its file under `principles/` and name the principle + the specific choice it changed in your reply.
+8. **Cite real principles:** When a principle from the index below changes a real decision, read its file under `principles/` and name the principle + the specific choice it changed in your reply.
 
 ---
 
@@ -61,29 +64,30 @@ Read the relevant file under [`principles/`](principles/) before applying:
 
 ---
 
-## Playbooks (19 Total in `playbooks/`)
+## Playbooks (20 Total in `playbooks/`)
 
 | Category | Playbook | Use When |
 |---|---|---|
 | **PM & Strategy** | [`product-strategy.md`](playbooks/product-strategy.md) | Create, evolve, or stress-test a Product Strategy Philosophy (`docs/psp/` or `PSP.md`). |
-| **PM & Strategy** | [`product-triage.md`](playbooks/product-triage.md) | Triage feature requests/feedback via PSP (L0→L3, 5-way Verdict) OR intake/repro bug reports. |
+| **PM & Strategy** | [`product-triage.md`](playbooks/product-triage.md) | Triage feature requests/feedback via PSP (L0→L3, 5-way Verdict + Tech Credit) OR intake/repro bug reports. |
 | **PM & Strategy** | [`product-discovery.md`](playbooks/product-discovery.md) | Proactive roadmap/opportunity discovery, `REFRAME`, hypothesis testing, and prototype bakeoffs. |
 | **PM & Strategy** | [`spec-and-scenarios.md`](playbooks/spec-and-scenarios.md) | Write an executable vertical-slice SDD PRD, `feature_list.json`, ADR, UX contract, and Holdout Scenarios. |
 | **PM & Strategy** | [`product-drift-audit.md`](playbooks/product-drift-audit.md) | Audit PSP vs. shipped codebase, UI, backlog, and agent instructions for silent drift. |
+| **Engineering** | [`repo-hardening.md`](playbooks/repo-hardening.md) | Trace-driven "First 2 Weeks" legacy repo hardening: dead code, zero suppressions, fast hermetic checks. |
 | **Engineering** | [`investigation.md`](playbooks/investigation.md) | Read-only `HOW`, `WHY`, `TEACH`, `BLAST-RADIUS`, or `RECALL` questions. |
-| **Engineering** | [`feature.md`](playbooks/feature.md) | Build new or changed behavior with PSP gate, architecture, quality/security gates, and live proof. |
+| **Engineering** | [`feature.md`](playbooks/feature.md) | Build new or changed behavior with PSP gate, Evidence-Before-Edit, Restart-on-Divergence, and live proof. |
 | **Engineering** | [`bug-fix.md`](playbooks/bug-fix.md) | Reproduce on the real surface, prove `Root cause: X because Y`, fix with TDD/proof. |
 | **Engineering** | [`refactoring.md`](playbooks/refactoring.md) | Behavior-preserving structural improvement reducing reader load. |
-| **Engineering** | [`prototype.md`](playbooks/prototype.md) | Settle product/UX forks cheaply with a **single self-contained browser-openable `.html` mockup**. |
+| **Engineering** | [`prototype.md`](playbooks/prototype.md) | Settle product/UX forks cheaply with a **single self-contained browser-openable `.html` mockup** (≥3 variants). |
 | **Engineering** | [`performance.md`](playbooks/performance.md) | Runtime/trace forensics, one-off perf fixes, or iterative metric hillclimbing. |
 | **Engineering** | [`visual-parity.md`](playbooks/visual-parity.md) | Pixel-exact UI migration against a frozen screenshot baseline. |
 | **Engineering** | [`multi-phase-plan.md`](playbooks/multi-phase-plan.md) | Turn specs into an ordered PR dependency graph with disjoint ownership and verification boxes. |
-| **Delivery & Factory** | [`opening-a-pr.md`](playbooks/opening-a-pr.md) | Pre-PR sweep (`unslop`, `security-auditor`), ≤40-line briefing with `Unresolved Assumptions`, ready PR. |
+| **Delivery & Factory** | [`opening-a-pr.md`](playbooks/opening-a-pr.md) | Pre-PR sweep (`unslop`, `security-auditor`), ≤40-line briefing, Per-PR HTML Review Surface, ready PR. |
 | **Delivery & Factory** | [`pr-delivery.md`](playbooks/pr-delivery.md) | Drive PR to ready (`ready-pr`: conflicts/threads/CI, max 2 automated rounds) and independently verified bottom-up landing. |
-| **Delivery & Factory** | [`factory-run.md`](playbooks/factory-run.md) | Graduated autonomous delivery: parallel worktrees or `cloud-dev-env` Terraform sandboxes + Holdout Scenarios + `catch-up`. |
+| **Delivery & Factory** | [`factory-run.md`](playbooks/factory-run.md) | Graduated autonomous delivery: parallel worktrees or `cloud-dev-env` Terraform sandboxes + Holdout Scenarios + Atlas + `catch-up`. |
 | **Delivery & Factory** | [`session-handoff.md`](playbooks/session-handoff.md) | Cold-start session pickup, clean `wip:` pause, or safe git worktree cleanup. |
 | **Delivery & Factory** | [`custom-workflow.md`](playbooks/custom-workflow.md) | Design a custom auditable playbook when no bundled playbook matches. |
-| **Delivery & Factory** | [`skill-and-eval.md`](playbooks/skill-and-eval.md) | Author/edit ADE-agnostic `SKILL.md` files or run blinded A/B skill evaluations. |
+| **Delivery & Factory** | [`skill-and-eval.md`](playbooks/skill-and-eval.md) | Author/edit ADE-agnostic `SKILL.md` files, run blinded A/B skill evals, or grade models via Repo/Transcript Evals. |
 
 ---
 

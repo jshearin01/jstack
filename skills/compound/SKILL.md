@@ -1,23 +1,40 @@
 ---
 name: compound
 description: >-
-  Compound Engineering self-hardening skill with three modes: CORRECT (mine
-  repeated agent/human mistakes and make them impossible at the highest tier:
-  architecture -> types/lint/CI -> tests -> docs last), REFLECT (mine the active
-  session transcript for durable learnings and propose concrete skill updates),
-  and PRUNE-PROSE (inventory agent-facing markdown bloat, replace enforceable
-  claims with code/checks, and prune surviving prose via blinded A/B ablation).
+  Compound Engineering self-hardening skill with four modes: SHIFT-LEFT (fast
+  daily reflex turning any single human review correction into a permanent type,
+  custom lint, AST codemod, or property test immediately), CORRECT (mine
+  repeated agent/human mistakes across history and eliminate them at the highest
+  tier: architecture -> types/lint/CI -> tests -> docs last), REFLECT (mine the
+  active session transcript for durable learnings and propose concrete skill
+  updates), and PRUNE-PROSE (inventory agent-facing markdown bloat, replace
+  enforceable claims with code/checks, and prune surviving prose via blinded A/B
+  ablation).
 ---
 
 # Compound (`compound`)
 
-Every mistake, review correction, or drifted instruction should permanently upgrade the repo's structure, checks, or skills so neither a human nor an agent repeats it.
+Every mistake, review correction, or drifted instruction should permanently upgrade the repo's structure, checks, or skills so neither a human nor an agent repeats it. Never add prose when a mechanical check works.
 
 | Mode | When to Use |
 |---|---|
-| **`CORRECT`** | Agents (or people) keep making the same class of mistake in this repo |
+| **`SHIFT-LEFT`** | Operator just corrected an agent in review or chat — convert *this* correction into a permanent automated check right now |
+| **`CORRECT`** | Agents (or people) keep making the same class of mistake across commits/PRs, or during `playbooks/repo-hardening.md` |
 | **`REFLECT`** | A non-trivial session just finished and you want durable lessons routed to skill edits |
 | **`PRUNE-PROSE`** | `AGENTS.md`, rules, or skills have grown bloated and need mechanical enforcement + blinded ablation |
+
+---
+
+## Mode 0: SHIFT-LEFT (Single-Correction Daily Habit)
+
+Triggered whenever the operator says **"shift left"** or corrects an agent mistake during a review or task:
+
+1. **Classify the correction** against the Inverted Pyramid of Constraints:
+   - **Tier 1 (Architecture / API shape):** Can we make the wrong call impossible by changing the API, hiding internals, or deleting the legacy pattern agents keep copying?
+   - **Tier 2 (Types, Custom Lint & CI):** Can a strict type, import-boundary rule, or lint check reject it in milliseconds with an error message naming the exact replacement? Ban lint/type suppressions (`eslint-disable`, `@ts-ignore`, `noqa`, `any`) and clean all existing repo-wide violations via an AST codemod rather than leaving "just one" exception for future agents to copy.
+   - **Tier 3 (Behavioral / Property Test):** Can a property-based test or integration assertion catch the entire failure class?
+   - **Tier 4 (Prose — Last Resort Only):** Only if Tiers 1–3 genuinely cannot decide it, add a concise, eval-worthy rule to `AGENTS.md` or a skill.
+2. **Prove & delete duplicate prose:** Run the new check against the broken code (confirming it fails loudly), confirm it passes after the fix, and **delete any overlapping prose rule** it replaces.
 
 ---
 
@@ -29,9 +46,9 @@ Assume every future contributor is an agent that sees only the files it opened, 
 Inspect recent commits, reverts, PR review comments, agent instruction files (`AGENTS.md`, `CLAUDE.md`, rules), and workaround comments. Group recurring issues into classes (a class counts once it has happened **twice**).
 
 ### 2. Fix Each Class at the Highest Tier That Works
-1. **Architecture:** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete legacy patterns an agent would copy.
-2. **Types, Lints & CI:** Make bad states unrepresentable in types. Where bad code still compiles, add a lint or CI check whose **error message names the exact file, type, or function to use instead**. If legacy violations already exist, ratchet CI to fail only on newly added violations.
-3. **Behavior Tests:** Add or harden behavior-focused tests (delete tests that pass when behavior breaks or break on internal refactors).
+1. **Architecture:** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete legacy patterns and dead code an agent would copy.
+2. **Types, Lints & CI:** Make bad states unrepresentable in types. Where bad code still compiles, add a lint or CI check whose **error message names the exact file, type, or function to use instead**. Eliminate existing violations with AST codemods and ban suppressions (`eslint-disable`, `@ts-ignore`, `# type: ignore`) in CI; if legacy violations are too large for one PR, ratchet CI to fail on newly added violations while tracking cleanup.
+3. **Behavior & Property Tests:** Add or harden behavior-focused and property-based tests (delete tests that pass when behavior breaks or break on internal refactors).
 4. **Docs / Agent Rules (Last Resort Only):** Write prose strictly for irreducible judgment calls — nothing fails when an agent skips prose.
 
 ### 3. Land & Prove

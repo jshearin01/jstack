@@ -25,4 +25,12 @@ Test whether a skill/prompt edit genuinely improves agent behavior instead of tr
 4. **Verify manipulation from transcripts:** Audit raw session transcripts to confirm agents actually opened/applied the skill under test and did not leak across conditions (report intention-to-treat).
 5. **Grade blinded:** Strip branch names, SHAs, and notes. Run deterministic probe tests first, then a **cross-vendor blinded judge** (`orchestrate` 3-tier fallback) with A/B order swapped across pairs to cancel position bias.
 
-**Reply:** Pre-registered threshold, replicate scorecard (medians, spreads, probe pass rates, transcript adherence), and clear `SHIP` / `DROP` / `ITERATE` call.
+---
+
+### Track C: Repo & Personal Transcript Eval (Grade Models & Rules on *Your* Codebase)
+Stop relying on public leaderboards (`SWE-bench`) to pick frontier models or decide which skills earn their tokens:
+1. **Curate 5–10 real repo tasks:** Pull past merged bug fixes, vertical slices, or recurring failure traces (exact base commit SHA + task prompt + deterministic verification probe) into `.evals/repo-suite/` (or run `verify` `REPO-EVAL` mode).
+2. **Replay across candidates:** Run each frontier model / skill configuration in clean isolated worktrees on the same base SHAs. Measure deterministic pass rate, token spend, wall-clock latency, and diff minimality.
+3. **Personal transcript judge:** Periodically feed anonymized summaries of your real coding sessions to a cross-vendor judge model to spot where your current model/harness stalls and which `AGENTS.md` rules or skills never lift outcomes — then **delete every rule or skill that fails to earn its tokens**.
+
+**Reply:** Pre-registered threshold, replicate scorecard (medians, spreads, probe pass rates, cost/latency, transcript adherence), and clear `SHIP` / `DROP` / `ITERATE` call.

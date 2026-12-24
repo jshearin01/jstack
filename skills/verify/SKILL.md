@@ -1,27 +1,32 @@
 ---
 name: verify
 description: >-
-  End-to-end verification, testing, and empirical proof skill with five modes:
+  End-to-end verification, testing, and empirical proof skill with seven modes:
   CREATE-HARNESS (generate a project-local verify-<app> skill and user-POV
   feature map for any language or platform), MAINTAIN-HARNESS (anti-drift audit
   and live re-verification of an existing verify-<app> skill), TDD (pragmatic
-  bug-fix TDD plus property-based and mutation testing), BENCHMARK (7-question
-  scientific vetting of any measured speedup, latency, or eval number), and
-  HOLDOUT-SCENARIOS (independent behavioral scenario evaluation against the
-  running app or Digital Twins outside the implementing agent's context).
+  bug-fix TDD plus property-based, mutation, and deterministic simulation /
+  shadow-traffic testing), BENCHMARK (7-question scientific vetting of any
+  measured speedup, latency, or eval number), HOLDOUT-SCENARIOS (independent
+  behavioral scenario evaluation against the running app or Digital Twins),
+  SWARM-QA (headless adversarial bot fuzzing/griefing with deterministic
+  replay), and REPO-EVAL (lightweight repo-specific & personal transcript eval
+  suite grading models, prompts, and skills against real historical tickets).
 ---
 
 # Verify (`verify`)
 
-Compilation, typechecks, lint, and self-reports are never proof that software works. Use the matching mode to prove real observable behavior:
+Compilation, typechecks, lint, and self-reports are never proof that software works. Use the matching mode to prove real observable behavior (preferring deterministic, property-based, formal, and runtime proofs over non-executing LLM code-review chatter):
 
 | Mode | When to Use |
 |---|---|
 | **`CREATE-HARNESS`** | Repo has no scripted way for agents to drive the real app and capture proof |
 | **`MAINTAIN-HARNESS`** | Existing `verify-<app>` skill or feature map has drifted from the app |
-| **`TDD`** | Fixing a bug or hardening critical invariants with behavior-focused tests |
+| **`TDD`** | Fixing a bug or hardening invariants with behavior, property, mutation, or DST/shadow checks |
 | **`BENCHMARK`** | Vetting any measured speedup, regression, throughput, latency, or eval number |
 | **`HOLDOUT-SCENARIOS`** | Evaluating a built feature/slice independently against holdout user stories (`scenarios/`) |
+| **`SWARM-QA`** | Unleashing headless agents/bots to fuzz, stress, and break user flows until invariants fail |
+| **`REPO-EVAL`** | Grading frontier models, prompts, or skills on 5–10 real tickets & past failure transcripts from this repo |
 
 ---
 
@@ -76,7 +81,7 @@ Prefer **no new test over a fragile/implementation-coupled test**.
 3. Run the test and confirm it fails for the **exact intended reason**.
 4. Implement the smallest root-cause fix (`fix-root-causes`).
 5. Rerun and report concrete before/after output.
-6. **Hardening critical logic (parsers, state machines, auth, billing, concurrency):** Pair unit tests with **property-based testing** (`Hypothesis` for Python, `fast-check` for JS/TS) and periodic **mutation testing** (`mutmut`, `Stryker`) to confirm tests fail when logic is perturbed.
+6. **Hardening critical logic (parsers, state machines, auth, billing, concurrency, major rewrites):** Prefer **property-based testing** (`Hypothesis` for Python, `fast-check` for JS/TS) over piling up brittle example unit tests — properties check invariants across generated inputs and survive refactors. Pair with periodic **mutation testing** (`mutmut`, `Stryker`) to confirm tests catch broken logic, and for stateful/distributed services or language rewrites, verify with **Deterministic Simulation Testing (DST)** (seeded clocks/RNG/fault injection) or **shadow traffic** comparing old vs. new outputs on real anonymized payloads.
 7. If a unit test requires brittle mocking or heavy infra, skip forcing a bad test and prove the fix via a targeted repro script or `verify-<app>` live run.
 
 ---
@@ -110,6 +115,27 @@ Inspired by StrongDM Software Factory scenario testing: prevent agents from gami
    - For deterministic scenarios: `passed / total` with exact failing trajectory evidence.
    - For agentic/non-deterministic features: run `k ≥ 3` trajectories per scenario and report **satisfaction rate** (`satisfied_trajectories / total_trajectories`, `pass^k` consistency) plus failure modes.
 4. **Gate rule:** Never edit application code or weaken scenarios to force a pass. Return a clean verdict (`VERIFIED` | `FAILED` | `BLOCKED`), per-scenario trajectory receipts (screenshots, logs, command outputs), and exact defect reproductions handed back to the builder.
+
+---
+
+## Mode 6: SWARM-QA (Headless Adversarial Fuzzing with Deterministic Replay)
+
+Use for complex state machines, checkout/billing flows, auth/permissions, multiplayer/concurrency, or high-blast-radius UI workflows where hand-written scenarios miss chaotic edge cases.
+
+1. **Isolate & seed:** Boot clean isolated app instances (`verify-<app>` or `cloud-dev-env`) with deterministic PRNG seeds and state-reset hooks (`env reset`).
+2. **Define hard invariants:** State what MUST never happen (no 5xx crashes, no double-charges, no orphaned locks, no cross-tenant reads, no console/hydration errors, no dead-end UI states).
+3. **Unleash headless QA workers:** Fan out parallel headless Playwright/API/fuzzing bots (`orchestrate` `SWARM` mode) running adversarial personas (rapid double-clicks, mid-flight reloads, malformed payloads, concurrent conflicting edits, boundary values).
+4. **Minimize & replay (mandatory):** Drop noisy unrepeatable reports. Every reported defect MUST ship with a **minimal deterministic replay script** (exact seed + action sequence) proven to reproduce the failure on a clean instance, then shift left into a permanent regression or property test.
+
+---
+
+## Mode 7: REPO-EVAL (Repo-Specific & Personal Transcript Eval Suite)
+
+Stop choosing frontier models, prompts, or skills from public leaderboards. Measure them on *your* repo.
+
+1. **Build a 5–10 task eval set (`.evals/repo-suite/`):** Extract real historical bug fixes, vertical slices, and recurring failure traces from this repo: `{ id, base_commit, prompt, verification_cmd, forbidden_patterns }`.
+2. **Run apples-to-apples across models or skill sets:** Checkout each `base_commit` in an isolated worktree/CDE, run each candidate configuration, and record: deterministic `verification_cmd` pass rate, wall-clock duration, token/USD cost, and diff footprint.
+3. **Audit personal session transcripts:** Periodically run a cross-vendor judge over anonymized session traces to surface recurring agent stalls and ablate any `AGENTS.md` rule or skill that fails to measurably improve pass rate (`compound` `PRUNE-PROSE`).
 
 ---
 

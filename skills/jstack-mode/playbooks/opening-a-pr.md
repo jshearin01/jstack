@@ -17,6 +17,9 @@
      - `## Blast Radius` — Proven safety fact or external impact
      - `## Unresolved Assumptions` — Explicit list of assumptions about edge cases, auth, concurrency, or failure modes so reviewers inspect intent rather than skimming blindly
      - `## Verification` — Exact commands run + live surface / holdout scenario proof pointers (link long logs/tables in a file or PR comment instead of pasting)
-4. **Open ready for review:** Push the branch and create the PR via the repo's forge CLI (`gh pr create` by default; `draft: false` unless explicitly running a bounded draft-only intake automation).
+4. **Generate Interactive Review Surface (Prevent Cognitive Debt):**
+   - For non-trivial PRs (new subsystems, UI changes, schema/boundary edits, or >5 files changed), run `../../system-atlas/SKILL.md` (`PR-REVIEW` mode) to emit a single self-contained `.html` review surface (e.g., `.audit/pr-<slug>-review.html`, gitignored) highlighting the architecture delta, captured visual/E2E proofs, blast-radius safety fact, and interactive `Unresolved Assumptions` triage (`Accept` / `Shift Left` / `Block`).
+   - If the repo maintains a Living System Atlas (`docs/atlas/index.html`), refresh it (`system-atlas` `ATLAS` mode) so architectural and functional maps stay synchronized with the merged code.
+5. **Open ready for review:** Push the branch and create the PR via the repo's forge CLI (`gh pr create` by default; `draft: false` unless explicitly running a bounded draft-only intake automation).
 
-**Reply:** PR URL, commit list, verification receipts, and any open human review items.
+**Reply:** PR URL, commit list, verification receipts, path to the interactive `.html` PR review surface (when generated), and any open human review items.

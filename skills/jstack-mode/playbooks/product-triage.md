@@ -13,9 +13,9 @@
    - **Boundary Check:** Anti-Personas, Anti-Goals, Temptation Traps, and governing `PDR-NNN` precedents.
    - **Even-Over & North Star Check:** Does Level 2 advance the North Star without violating a trade-off or Counter-Metric?
    - **Epistemic Evidence Check:** Single loud anecdote vs. validated pattern; `[Hypothesis]` dependencies.
-   - **Alternatives & Taste Shaping:** Generate 2–3 paths (Subtractive/Default fix, Systemic solution, Smallest high-craft slice) with concrete Taste & UX Smell Test guardrails.
-3. **Issue exactly one 5-way verdict:** `REJECT (Anti-Goal)`, `REFRAME (Bandaid -> Root Cause)`, `DEFER (Aligned, Not Now + revisit trigger)`, `ACCEPT & SHAPE`, or `NEEDS DISCOVERY`.
-4. **Escalation & Precedent:** Escalate to the product owner if Even-Over principles collide, an Anti-Goal is pressured, or core conceptual/pricing boundaries change. Propose logging a new `decisions/PDR-NNN.md` for any non-obvious `REJECT` or `REFRAME`.
+   - **Alternatives & Taste Shaping:** Generate at least 3 paths (Subtractive/Default fix, Systemic solution, Smallest high-craft slice) with concrete Taste & UX Smell Test guardrails. Also evaluate **Tech Credit**: if a complex edge capability has low immediate user urgency and next quarter's frontier models or tooling will solve it in a fraction of the human effort, explicitly surface deferring it as Tech Credit rather than burning human opportunity cost today.
+3. **Issue exactly one 5-way verdict:** `REJECT (Anti-Goal)`, `REFRAME (Bandaid -> Root Cause)`, `DEFER (Aligned, Not Now — include revisit trigger or mark as Tech Credit deferral)`, `ACCEPT & SHAPE`, or `NEEDS DISCOVERY`.
+4. **Escalation & Precedent:** Escalate to the product owner if Even-Over principles collide, an Anti-Goal is pressured, or core conceptual/pricing boundaries change. Propose logging a new `decisions/PDR-NNN.md` for any non-obvious `REJECT`, `REFRAME`, or `DEFER (Tech Credit)`.
 5. On `ACCEPT & SHAPE` + human go, hand off directly to `playbooks/spec-and-scenarios.md`.
 
 ### Track B: ADE-Agnostic Bug Intake (Replaces IDE-Only Automations)

@@ -30,14 +30,15 @@ Declare operating mode upfront:
      - **Lane 3 — Security & Taste Audit:** Confirm `security-auditor` + `ux-design/scripts/design_audit.py` + `unslop` pass with zero critical findings.
    - Block a PR only for proven failures at this head, user-facing bugs, security/PSP violations, or wrong docs. Pre-existing trunk defects go in a one-line note.
 
-5. **Enforce Max-2-Fix-Rounds & Watchdog Hygiene:**
-   - Cap automated CI/verifier fix loops at **2 rounds** per PR. If still failing after round 2, halt retries and escalate with full `/var/artifacts/` diagnostics.
-   - For long/overnight runs, schedule periodic watchdog checks (via your ADE's loop/schedule tool, cron, or CI — see `docs/harness/`) inspecting **real side effects** (commits pushed, trail rows written, CI state) rather than trusting status text; replace stuck workers immediately.
+5. **Enforce Max-2-Fix-Rounds, Restart-on-Divergence & Watchdog Hygiene:**
+   - Cap automated CI/verifier fix loops at **2 rounds** per PR. If a worker trajectory diverges or still fails after round 2, **do not sunk-cost patch it** — halt retries, preserve `/var/artifacts/` diagnostics, and either escalate or discard the polluted branch and restart cleanly with a sharpened spec.
+   - For long/overnight runs, enforce write-only OTel/structured tool tracing plus automated kill switches tuned to distinguish legitimate test retries from runaway loops or egress anomalies. Schedule periodic watchdog checks (via your ADE's loop/schedule tool, cron, or CI — see `docs/harness/`) inspecting **real side effects** (commits pushed, trail rows written, CI state) rather than trusting status text; replace stuck workers immediately.
    - **Instant Andon Stop:** On an operator `"stop"` / `"hold"` order, immediately halt all writes across every worker, preserve state/artifacts, and report exact status.
 
-6. **Deliver, Compound & Tear Down:**
-   - In `factory-stack` mode: stop at verified + green and deliver a `communicate` (`CATCH-UP` mode) decision brief with PR links, holdout satisfaction scores, and the cross-vendor `"Attention"` trail review.
+6. **Deliver Comprehension Surfaces, Compound & Tear Down:**
+   - Generate a **Per-PR Interactive Review Surface** (`../../system-atlas/SKILL.md` `PR-REVIEW` mode) for each PR and refresh the repo's **Living System Atlas** (`docs/atlas/index.html`) so the human maintains complete visual, functional, and architectural mastery without reading every boilerplate line.
+   - In `factory-stack` mode: stop at verified + green and deliver a `communicate` (`CATCH-UP` mode) decision brief with PR links, interactive review HTML paths, holdout satisfaction scores, and the cross-vendor `"Attention"` trail review.
    - In `factory-full` mode: land verified PRs via `playbooks/pr-delivery.md`, then deliver the `CATCH-UP` summary.
-   - After merge/ship, update `docs/psp/07-assumptions-register.md` / `decisions/PDR-*` with observed outcomes, run `compound` (`CORRECT` / `REFLECT`) on any recurring friction, and **destroy all ephemeral CDEs** (`tofu destroy`) while preserving `.audit/<slug>/` proof artifacts.
+   - After merge/ship, update `docs/psp/07-assumptions-register.md` / `decisions/PDR-*` with observed outcomes, run `compound` (`SHIFT-LEFT` / `CORRECT` / `REFLECT`) on any recurring friction, and **destroy all ephemeral CDEs** (`tofu destroy`) while preserving `.audit/<slug>/` proof artifacts.
 
-**Reply:** `CATCH-UP` decision brief covering every PR's verdict, holdout satisfaction rate, merged vs. waiting-for-human items, trail + `"Attention"` review, and confirmed CDE teardown.
+**Reply:** `CATCH-UP` decision brief covering every PR's verdict, interactive `.html` review surface / Living Atlas paths, holdout satisfaction rate, merged vs. waiting-for-human items, trail + `"Attention"` review, and confirmed CDE teardown.

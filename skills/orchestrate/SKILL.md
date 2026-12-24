@@ -12,7 +12,17 @@ description: >-
 
 # Multi-Agent Orchestration (`orchestrate`)
 
-Use parallel isolated agents whenever one perspective or sequential pass would lock in the wrong shape, miss edge cases, or bottleneck throughput.
+Use parallel isolated agents **only when task coupling, exploration ambiguity, or verification independence justifies the coordination cost**. Never spin up artificial role-play swarms (fake PM agent talking to fake QA agent) for coupled work where one high-context driver is faster and cleaner.
+
+### Choose the Right Topology First
+
+| Topology | When to Use | Isolation | Failure Mode to Watch |
+|---|---|---|---|
+| **Single High-Context Driver** *(skip `orchestrate`)* | Coupled architecture changes, unfamiliar legacy repos, initial repo hardening | Single clean branch/worktree | Context rot on long threads — compact or discard & restart cleanly on divergence |
+| **`SWARM` — Parallel Worktrees (2–5 workers)** | Disjoint modules, independent features, frontend/backend split with frozen contracts, verification lanes | Separate git worktree or `cloud-dev-env` sandbox per writer | Merge conflicts if file ownership overlaps; coordinator owns decomposition |
+| **`ARENA` — Best-of-N Exploration** | Ambiguous UX, tricky algorithms, high-leverage design forks | Isolated worktree or `/tmp/arena-<slug>/candidate-<n>/` | Wasted tokens if rubric is fuzzy; cross-vendor judge + human supply taste |
+| **`SWARM` — Headless QA / Fuzzing** | Complex state machines, checkout/auth/concurrency edge cases (`verify` `SWARM-QA`) | Isolated sandboxes with deterministic replay seeds | Noisy reports unless every bug includes a minimal deterministic repro script |
+| **`INTERROGATE` — Execution-Proven Adversarial** | High-risk diffs, security boundaries, subtle regressions | Isolated worktree per adversary with diff applied | Token waste if downgraded to non-executing LLM chat review — **drop every unproven claim** |
 
 | Mode | Purpose | Isolation | Selection Rule |
 |---|---|---|---|

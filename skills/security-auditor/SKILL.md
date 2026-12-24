@@ -471,14 +471,14 @@ Audit autonomous or tool-calling agents against every ASI threat class:
 
 - **ASI01 — Agent Goal Hijack:** Indirect prompt injection in retrieved docs, web content, emails, or tool outputs redirecting the agent's plan. Verify deterministic policy gates outside the LLM loop.
 - **ASI02 — Tool Misuse & Exploitation:** Overly broad tools (raw SQL, unrestricted `curl`, arbitrary filesystem read/write) or missing server-side parameter validation/allowlists on tool arguments.
-- **ASI03 — Identity & Privilege Abuse:** Agent executing with a shared admin service account ("confused deputy") instead of short-lived, delegated, least-privilege user-scoped credentials.
+- **ASI03 — Identity & Privilege Abuse:** Agent executing with a shared admin service account or personal developer credentials/OBO tokens ("confused deputy") instead of short-lived, scoped, delegated per-run agent identities with least-privilege permissions.
 - **ASI04 — Agentic Supply Chain Vulnerabilities:** Unverified third-party MCP servers, remote agent plugins, dynamic skill downloads, or unpinned agent packages.
 - **ASI05 — Unexpected Code Execution:** Agents generating and running Python/JS/bash code on the host or inside privileged containers instead of isolated ephemeral sandboxes (gVisor/Firecracker/Kata/WASM, no host mounts, restricted egress, read-only rootfs).
 - **ASI06 — Memory & Context Poisoning:** Untrusted content persisted into long-term agent memory (`MEMORY.md`, vector memory, session summaries) that triggers malicious behavior in future turns.
 - **ASI07 — Insecure Inter-Agent Communication:** Unauthenticated or unencrypted agent-to-agent (A2A) messages, missing sender identity verification, or blind trust of peer agent outputs.
 - **ASI08 — Cascading Failures:** Unbounded retry loops, recursive subagent spawning, or missing circuit breakers causing runaway cost/outage.
 - **ASI09 — Human-Agent Trust Exploitation:** UI hiding destructive tool arguments or auto-approving mutations without showing exact diffs/targets to the user.
-- **ASI10 — Rogue Agents:** Missing kill switches, max-step ceilings, audit logs of every tool invocation, and behavioral anomaly alerts.
+- **ASI10 — Rogue Agents:** Missing kill switches (tuned to distinguish persistent test retries from malicious exfiltration), max-step/budget ceilings, write-only OpenTelemetry audit logs of every tool invocation outside the sandbox, and behavioral anomaly alerts.
 
 ### MCP (Model Context Protocol) Security Checklist
 
