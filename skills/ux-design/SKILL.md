@@ -39,7 +39,7 @@ This skill operates in two modes:
 - Produce complete, working implementations — never stubs or placeholders.
 - Use realistic domain data (never "Lorem ipsum" or "User Name").
 - Cover ALL states: default, hover, focus-visible, error, loading, empty, disabled, and reduced-motion.
-- **Throwaway prototypes & mockups:** ALWAYS output a **single self-contained `.html` file** (inline `<style>`, inline `<script>`, inline SVG/data, zero build step, zero external CDN or local server required) so the user can open it directly as one file in any browser (`file://`). When comparing variants, include a built-in variant switcher bar inside that same `.html` file.
+- **Throwaway prototypes & mockups:** ALWAYS output a **single self-contained `.html` file** (zero build step and zero local server required — CDNs allowed for fonts/CSS/icons/libraries) so the user can open it directly as one file in any browser (`file://`). Persist interactive state to `localStorage` or `IndexedDB` with a visible **Reset / Clear State** button to restore default seed data, and when comparing variants, include a built-in variant switcher bar inside that same `.html` file.
 - Read `references/aesthetic-systems.md` to establish an intentional aesthetic first.
 
 **Critique Mode** — When asked to review, audit, or improve existing UI:

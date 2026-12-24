@@ -154,6 +154,12 @@ if (existsSync(modePath)) {
   if (!/single self-contained `\.html` file/i.test(protoText)) {
     errors.push("skills/jstack-mode/playbooks/prototype.md must explicitly require a single self-contained `.html` file");
   }
+  if (!/zero local server/i.test(protoText)) {
+    errors.push("skills/jstack-mode/playbooks/prototype.md must explicitly require zero local server");
+  }
+  if (!/localStorage.*IndexedDB/i.test(protoText) || !/Reset\s*\/\s*Clear/i.test(protoText)) {
+    errors.push("skills/jstack-mode/playbooks/prototype.md must require localStorage/IndexedDB persistence with a Reset / Clear option");
+  }
 } else {
   errors.push("Missing skills/jstack-mode/SKILL.md");
 }
