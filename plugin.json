@@ -1,21 +1,25 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "pstack",
-  "version": "0.15.51",
-  "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+  "name": "jstack",
+  "version": "1.0.0",
+  "description": "ADE-agnostic Product Management, Architecture, Engineering, DevOps, and AI Software Factory skill stack. Start from a Product Strategy Philosophy (PSP), build executable vertical-slice specs and single-HTML prototypes, provision ephemeral Terraform cloud dev environments, and ship verified software.",
   "author": {
-    "name": "Lauren Tan"
+    "name": "John Shearin"
   },
-  "homepage": "https://github.com/cursor/plugins/tree/main/pstack",
-  "repository": "https://github.com/cursor/plugins",
+  "homepage": "https://github.com/jshearin01/jstack",
+  "repository": "https://github.com/jshearin01/jstack",
   "license": "MIT",
+  "skills": "./skills/",
+  "agents": "./agents/",
   "keywords": [
-    "pstack",
-    "poteto-mode",
-    "workflow",
-    "principles",
-    "agent-style",
-    "subagents",
-    "unslop"
+    "jstack",
+    "software-factory",
+    "product-management",
+    "product-strategy-philosophy",
+    "spec-driven-development",
+    "terraform",
+    "cloud-dev-env",
+    "agent-skills",
+    "multi-agent",
+    "verification"
   ]
 }
