@@ -20,7 +20,7 @@ The front-door operating system for a **Product Management + Software Engineerin
 ## Setup & Help Shortcuts
 
 - **User asks to set up or configure `jstack` / models / repo bootstrap:** Follow [`references/setup.md`](references/setup.md).
-- **User asks for help / which skill or playbook fits:** Inspect what the repo already has (`docs/psp/`, `AGENTS.md`, `verify-*`, `infra/cde/`, `docs/atlas/index.html`), answer strictly the part they asked about, name the matching skill or playbook from the tables below, and hand back one crisp prompt to send (do not execute the task unless asked).
+- **User asks for help / which skill or playbook fits:** Inspect what the repo already has (`docs/psp/`, `AGENTS.md`, `verify-*`, `infra/cde/`, `docs/factory-cockpit.html`), answer strictly the part they asked about, name the matching skill or playbook from the tables below, and hand back one crisp prompt to send (do not execute the task unless asked).
 
 ---
 
@@ -39,7 +39,7 @@ The front-door operating system for a **Product Management + Software Engineerin
    - UI design, tokens, WCAG 2.2, or visual critique → `ux-design`
    - Auth, secrets, permissions, OWASP, IaC, AI/MCP, or dependencies → `security-auditor`
    - Ephemeral cloud dev environments / Terraform sandboxes → `cloud-dev-env`
-   - Living System Atlas, PR Review Surfaces, or defeating cognitive debt → `system-atlas`
+   - Per-Repo Factory Cockpit (`docs/factory-cockpit.html`), PR Review Surfaces, or defeating cognitive debt → `system-atlas`
    - Codebase walkthrough, git history, teaching, blast radius, or context rebuild → `investigate`
    - Competing bakeoff (`ARENA`), parallel slices (`SWARM`), or execution-proven adversarial review (`INTERROGATE`) → `orchestrate`
    - App verification harness, property/mutation/DST TDD, benchmarks, Holdout Scenarios, Swarm QA, or Repo Evals → `verify`

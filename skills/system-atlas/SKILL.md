@@ -1,59 +1,55 @@
 ---
 name: system-atlas
 description: >-
-  Eliminate cognitive debt in AI-built codebases by generating two single-file,
-  zero-server interactive HTML comprehension surfaces directly from real repo
-  truth: ATLAS (Living System Atlas at docs/atlas/index.html showing real
-  AST/import architecture maps, functional flows and statecharts, visual UI
-  galleries, PSP/PRD/ADR/TSV decision lineage, and a 7-layer verification health
-  scorecard with Cognitive-Ownership checklists) and PR-REVIEW (Per-PR
-  interactive review surface at .audit/pr-<slug>-review.html replacing
-  line-by-line boilerplate diff review with architecture deltas, live proofs,
-  visual captures, and Accept/Shift-Left/Block assumption triage).
+  Generate and continuously update per-repo, zero-server interactive HTML
+  comprehension dashboards directly from live code, git history, lint configs,
+  specs, and `.jstack/factory-metrics.json`: COCKPIT (per-repo AI-Native
+  Factory Cockpit at docs/factory-cockpit.html updated on every PR showing team
+  L1-L5 AI-native maturity, the 8-stage jstack factory loop, recent PR/commit
+  updates, live AST/import architecture map, active linters and suppressions,
+  visual/functional reality, and 2 AM ownership + Shift-Left/Tech-Credit/Repo-Eval
+  trackers) and PR-REVIEW (per-PR interactive review surface at
+  .audit/pr-<slug>-review.html replacing line-by-line diff review).
 ---
 
-# System Atlas & Review Surfaces (`system-atlas`)
+# System Atlas & Per-Repo Factory Cockpit (`system-atlas`)
 
-> **Separate "reading every line of boilerplate" from "owning the mental model."** Never merge a subsystem no human can explain during a 2 AM incident.
+> **Separate "reading every line of boilerplate" from "owning the mental model."** Keep every engineer and stakeholder continuously informed of how well the team is operating as an AI-native software factory, what recently shipped, how the architecture and lints look right now, and how it all ties together with `jstack`.
 
-When coding agents write most of the code, hand-maintained markdown architecture docs drift and line-by-line GitHub diff review stops scaling. `system-atlas` generates **single self-contained `.html` comprehension surfaces** straight from live code, git diffs, specs, tests, and screenshots — openable directly in any browser (`file://`) with **zero local server**, CDNs allowed, and `localStorage` state persistence + **Reset / Clear State** controls.
+`system-atlas` turns any repository into a self-updating, **zero-server single-HTML dashboard** (`file://`, CDNs allowed for Mermaid rendering with offline fallback, `localStorage` persistence + **Export `factory-metrics.json`** + **Reset / Clear State**).
 
-| Mode | Output Artifact | When to Use | Bundled Generator |
+| Mode | Output Artifact | When to Run | Generator / Template |
 |---|---|---|---|
-| **`ATLAS`** | `docs/atlas/index.html` (or custom path) | Onboarding, after major milestones, during `playbooks/repo-hardening.md`, or at the end of `playbooks/factory-run.md` | [`scripts/generate_atlas.py`](scripts/generate_atlas.py) |
-| **`PR-REVIEW`** | `.audit/pr-<slug>-review.html` (gitignored) | Non-trivial PRs (`playbooks/opening-a-pr.md`) to review architecture delta, proofs, screenshots, and unresolved assumptions visually | [`scripts/generate_pr_review.py`](scripts/generate_pr_review.py) |
+| **`COCKPIT`** | `docs/factory-cockpit.html` + `.jstack/factory-metrics.json` | Repo bootstrap, `playbooks/repo-hardening.md`, and **refreshed automatically on every PR** (`playbooks/opening-a-pr.md` & `playbooks/factory-run.md`) | [`scripts/generate_cockpit.py`](scripts/generate_cockpit.py) + [`assets/factory-metrics.template.json`](assets/factory-metrics.template.json) |
+| **`PR-REVIEW`** | `.audit/pr-<slug>-review.html` (gitignored) | Before opening/merging any non-trivial PR to review architecture delta, lint suppressions, proofs, screenshots, and unresolved assumptions visually | [`scripts/generate_pr_review.py`](scripts/generate_pr_review.py) |
 
 ---
 
-## Mode 1: ATLAS (Living System Atlas)
+## Mode 1: COCKPIT (Per-Repo AI-Native Factory Cockpit — Updated Every PR)
 
-Generate a 5-tab interactive dashboard directly from real repository truth (zero hand-drawn fiction):
+### 1. Initialize Once Per Repo (if `.jstack/factory-metrics.json` does not exist)
+Copy [`assets/factory-metrics.template.json`](assets/factory-metrics.template.json) to `.jstack/factory-metrics.json` and fill in `project_name` and `team_name`.
 
-1. **Run the generator script:**
+### 2. Update Metrics & Regenerate on Every PR
+Before opening a PR (or at the end of a `factory-run.md` / `repo-hardening.md` cycle):
+1. Append the PR summary to `recent_prs` in `.jstack/factory-metrics.json` (plus any new `shift_left_log` check, `tech_credit` deferral, or `repo_evals` score earned on this branch).
+2. Regenerate the single-file dashboard directly from live repo truth:
    ```bash
-   python3 scripts/generate_atlas.py \
+   python3 scripts/generate_cockpit.py \
      --repo . \
-     --out docs/atlas/index.html \
-     --title "<Project Name> — Living System Atlas"
+     --out docs/factory-cockpit.html
    ```
    Optional flags:
-   - `--screenshots-dir <path>` — additional directory of Playwright screenshots / UI captures to include in the Visual Gallery.
-   - `--max-modules <N>` — cap graphed module nodes (default `32`, sorted by file count and coupling).
-2. **Enrich with behavioral truth (when gaps appear):**
-   - If the **Architecture Map** shows tangled cross-boundary imports, flag them for `architect` (`MICRO`) or `compound` (`CORRECT` import-boundary lint).
-   - If **Functional Flows** is empty, run `verify` (`CREATE-HARNESS`) to create `verify-<app>/features/` and `scenarios/`.
-   - If **Visual Gallery** has no captures for a UI app, capture desktop/mobile screenshots of `populated`, `empty`, `loading`, and `error` states during `verify-<app>` and rerun `generate_atlas.py`.
-   - If **7-Layer Health** flags lint/type suppressions (`@ts-ignore`, `eslint-disable`, `# type: ignore`, `noqa`) or bloated `AGENTS.md`, route straight to `playbooks/repo-hardening.md` or `compound` (`PRUNE-PROSE`).
-3. **Apply the 2 AM Incident Rule:**
-   - Open `docs/atlas/index.html` in a browser (`file://`).
-   - Use Tab 5's **Cognitive-Ownership Checklist** (saved in `localStorage` with Reset/Clear) to tick off each subsystem only after you can explain its data flow, boundaries, failure modes, and rollback path in 60 seconds. For any opaque module, run `investigate` (`TEACH` mode) to walk it progressively.
+   - `--metrics <path>` — custom path to `factory-metrics.json` (default: `.jstack/factory-metrics.json`).
+   - `--screenshots-dir <path>` — extra Playwright UI screenshot directory to embed in Tab 4.
+   - `--max-modules <N>` — cap graphed module nodes (default `32`).
 
-### What the 5 Tabs Show
-1. **Architecture Map:** Real module/package dependency graph extracted from imports/links across Python, JS/TS, Go, Rust, and Markdown; click any module to inspect its files, incoming/outgoing edges, and lint suppressions.
-2. **Functional Flows & Statecharts:** Discovered `verify-*/features/` user-POV maps, `scenarios/` holdout specs, `feature_list.json` pass rates, and `*.tla` / `*.lean` formal specs.
-3. **Visual Gallery:** Discovered UI screenshots, Playwright captures, and single-HTML prototypes (`prototypes/*.html`).
-4. **Why & Lineage Trail:** Linked index of `docs/psp/`, `docs/adr/`, `docs/specs/`, `decisions.tsv` / `.audit/*.tsv` trails, and recent git history.
-5. **7-Layer Verification Health:** Concrete scorecard across Codebase Shape, Static Analysis (exact suppression count + `file:line`), Behavioral Tests, Formal Methods, Runtime/CDE Sandbox, Feedback Loops, and `AGENTS.md` prose budget — plus your interactive **2 AM Cognitive-Ownership Checklist**.
+### What the 5 Tabs Show at a Glance
+1. **Factory Score & `jstack` Loop:** Live **L1–L5 AI-Native Factory Maturity** score computed from real repo artifacts + all **8 stages of the `jstack` loop** (`PSP → Triage/Prototypes → Specs & Holdouts → Architecture & Lints → Ephemeral CDE → Deterministic Verification → Visual PR/Cockpit Loop → Shift-Left Compounding`) marked `ACTIVE`, `PARTIAL`, or `MISSING` with a 1-click **Copy Next Prompt** button to close every gap, plus the **7-Layer Deterministic Verification Stack** scorecard.
+2. **Recent Updates & PRs:** Recent PR highlights (with holdout pass rates and `.audit/pr-*-review.html` links), recent git commits, and PSP/ADR/PDR/TSV decision trails.
+3. **Architecture & Lints:** Real AST/import dependency graph (Mermaid CDN + offline fallback), interactive bounded-module explorer, detected linter/typecheck/CI configs, and every surviving lint/type suppression (`file:line`) ready to shift left.
+4. **Visual & Functional Reality:** `feature_list.json` vertical-slice pass status, `verify-*/features/` user-POV maps, `scenarios/` holdout specs, `*.tla`/`*.lean` statecharts, and Visual Gallery (Playwright screenshots + single-HTML prototypes).
+5. **Team Habits & 2 AM Ownership:** Interactive **2 AM Incident Readiness Checklist** per subsystem (`localStorage`), plus live-editable **Shift-Left Log**, **Tech Credit Ledger**, and **Repo Eval Leaderboard** seeded from `.jstack/factory-metrics.json` with **Export `factory-metrics.json`** and **Reset / Clear State**.
 
 ---
 
@@ -61,30 +57,26 @@ Generate a 5-tab interactive dashboard directly from real repository truth (zero
 
 Replace line-by-line boilerplate diff skimming with a focused review surface for any non-trivial PR:
 
-1. **Run the generator script against the PR branch:**
-   ```bash
-   python3 scripts/generate_pr_review.py \
-     --repo . \
-     --base main \
-     --out .audit/pr-review.html \
-     --title "PR Review: <short title>" \
-     --safety-fact "One load-bearing fact this change is safe because of (from investigate BLAST-RADIUS)" \
-     --proof-file .audit/verification.log \
-     --assumptions-file .audit/assumptions.txt \
-     --screenshots-dir .audit/screenshots
-   ```
-   *(All enrichment flags `--safety-fact`, `--proof-file`, `--assumptions-file`, `--screenshots-dir` are optional; the script automatically extracts the git diff, touched modules, commit list, newly added lint/type suppressions, and any `Unresolved Assumptions` found in PR/spec metadata.)*
-2. **Review visually & export verdict:**
-   - Open `.audit/pr-review.html` directly in your browser (`file://`).
-   - Inspect **Architecture Delta** (which modules/boundaries changed + new suppressions highlighted red), **Functional Proof & Screenshots**, and **Unresolved Assumptions**.
-   - Triage each assumption or risk card with **`Accept`**, **`Shift Left`** (convert into lint/type/test via `compound` `SHIFT-LEFT`), or **`Block`** + optional notes (persisted to `localStorage` with a **Reset / Clear State** button).
-   - Click **Copy Review Verdict** to copy a structured Markdown review summary ready for GitHub or your coding agent.
+```bash
+python3 scripts/generate_pr_review.py \
+  --repo . \
+  --base main \
+  --out .audit/pr-review.html \
+  --title "PR Review: <short title>" \
+  --safety-fact "One load-bearing fact this change is safe because of (from investigate BLAST-RADIUS)" \
+  --proof-file .audit/verification.log \
+  --assumptions-file .audit/assumptions.txt \
+  --screenshots-dir .audit/screenshots
+```
+
+Open `.audit/pr-review.html` directly via `file://`, inspect touched module boundaries, new code-file suppressions, screenshots, and executed proofs, triage each assumption with **`Accept` / `Shift Left` / `Block`** (`localStorage` + Reset/Clear), and click **Copy Review Verdict** to paste back into GitHub or your agent.
 
 ---
 
-## Bundled Scripts
+## Bundled Scripts & Templates
 
-| Script | Purpose |
+| Path | Purpose |
 |---|---|
-| [`scripts/generate_atlas.py`](scripts/generate_atlas.py) | Zero-dependency Python 3 generator producing a single self-contained `docs/atlas/index.html` Living System Atlas |
-| [`scripts/generate_pr_review.py`](scripts/generate_pr_review.py) | Zero-dependency Python 3 generator producing a single self-contained `.audit/pr-<slug>-review.html` interactive PR review surface |
+| [`scripts/generate_cockpit.py`](scripts/generate_cockpit.py) | Zero-dependency Python 3 generator building the per-repo `docs/factory-cockpit.html` dashboard |
+| [`scripts/generate_pr_review.py`](scripts/generate_pr_review.py) | Zero-dependency Python 3 generator building the per-PR `.audit/pr-<slug>-review.html` review surface |
+| [`assets/factory-metrics.template.json`](assets/factory-metrics.template.json) | Seed template copied to `.jstack/factory-metrics.json` in each repo and updated on every PR |

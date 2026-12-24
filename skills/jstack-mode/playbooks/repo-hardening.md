@@ -11,7 +11,7 @@ Never start by writing a 1,500-line `AGENTS.md`. Work down the **Inverted Pyrami
 1. **Days 1–3 — Work Synchronously & Read Agent Traces:**
    - Run **one** strong coding agent synchronously on 3–5 real tickets in the repo (no parallel swarms yet).
    - Read the raw tool traces — not just the final diffs — and catalog the **top 5 recurring stumble classes** (broken imports, wrong abstractions, flaky tests, copied legacy patterns, slow startup).
-   - Map the repo's real structure via `../../system-atlas/SKILL.md` (`ATLAS` mode) so you see actual dependency tangles and undocumented boundaries upfront.
+   - Initialize `.jstack/factory-metrics.json` and map the repo's real structure, lint configs, and suppressions via `../../system-atlas/SKILL.md` (`COCKPIT` mode → `docs/factory-cockpit.html`) so you see baseline AI-native maturity, dependency tangles, and undocumented boundaries upfront.
 
 2. **Delete Dead Code & Legacy Anti-Patterns (Codebase as Memory):**
    - Agents treat any surviving pattern in the repo as permission to copy it. Delete unused exports, dead code paths, deprecated APIs, and duplicate helpers (`migrate-callers-then-delete-legacy-apis`).

@@ -163,21 +163,23 @@ if (existsSync(modePath)) {
   if (!/at least 3 genuinely distinct variants/i.test(protoText)) {
     errors.push("skills/jstack-mode/playbooks/prototype.md must require at least 3 genuinely distinct variants");
   }
-  const cockpitPath = join(ROOT, "docs", "jstack-cockpit.html");
+  const cockpitPath = join(ROOT, "docs", "factory-cockpit.html");
   if (!existsSync(cockpitPath)) {
-    errors.push("Missing docs/jstack-cockpit.html");
+    errors.push("Missing dogfooded docs/factory-cockpit.html");
   } else {
     const cockpitHtml = readFileSync(cockpitPath, "utf8");
     if (!cockpitHtml.includes("localStorage") || !/Reset\s*\/\s*Clear/i.test(cockpitHtml)) {
-      errors.push("docs/jstack-cockpit.html must include localStorage persistence and a Reset / Clear control");
+      errors.push("docs/factory-cockpit.html must include localStorage persistence and a Reset / Clear control");
     }
   }
-  for (const relScript of [
-    "skills/system-atlas/scripts/generate_atlas.py",
+  for (const relAsset of [
+    "skills/system-atlas/scripts/generate_cockpit.py",
     "skills/system-atlas/scripts/generate_pr_review.py",
+    "skills/system-atlas/assets/factory-metrics.template.json",
+    ".jstack/factory-metrics.json",
   ]) {
-    if (!existsSync(join(ROOT, relScript))) {
-      errors.push(`Missing required system-atlas generator: ${relScript}`);
+    if (!existsSync(join(ROOT, relAsset))) {
+      errors.push(`Missing required system-atlas asset: ${relAsset}`);
     }
   }
 } else {

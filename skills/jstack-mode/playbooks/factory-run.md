@@ -36,9 +36,9 @@ Declare operating mode upfront:
    - **Instant Andon Stop:** On an operator `"stop"` / `"hold"` order, immediately halt all writes across every worker, preserve state/artifacts, and report exact status.
 
 6. **Deliver Comprehension Surfaces, Compound & Tear Down:**
-   - Generate a **Per-PR Interactive Review Surface** (`../../system-atlas/SKILL.md` `PR-REVIEW` mode) for each PR and refresh the repo's **Living System Atlas** (`docs/atlas/index.html`) so the human maintains complete visual, functional, and architectural mastery without reading every boilerplate line.
+   - Generate a **Per-PR Interactive Review Surface** (`../../system-atlas/SKILL.md` `PR-REVIEW` mode) for each PR, update `.jstack/factory-metrics.json`, and regenerate the repo's **Per-Repo Factory Cockpit** (`docs/factory-cockpit.html` via `COCKPIT` mode) so the team sees live AI-native maturity, recent PR updates, architecture, lints, and 2 AM ownership at a glance.
    - In `factory-stack` mode: stop at verified + green and deliver a `communicate` (`CATCH-UP` mode) decision brief with PR links, interactive review HTML paths, holdout satisfaction scores, and the cross-vendor `"Attention"` trail review.
    - In `factory-full` mode: land verified PRs via `playbooks/pr-delivery.md`, then deliver the `CATCH-UP` summary.
    - After merge/ship, update `docs/psp/07-assumptions-register.md` / `decisions/PDR-*` with observed outcomes, run `compound` (`SHIFT-LEFT` / `CORRECT` / `REFLECT`) on any recurring friction, and **destroy all ephemeral CDEs** (`tofu destroy`) while preserving `.audit/<slug>/` proof artifacts.
 
-**Reply:** `CATCH-UP` decision brief covering every PR's verdict, interactive `.html` review surface / Living Atlas paths, holdout satisfaction rate, merged vs. waiting-for-human items, trail + `"Attention"` review, and confirmed CDE teardown.
+**Reply:** `CATCH-UP` decision brief covering every PR's verdict, `docs/factory-cockpit.html` & interactive `.html` review surface paths, holdout satisfaction rate, merged vs. waiting-for-human items, trail + `"Attention"` review, and confirmed CDE teardown.
