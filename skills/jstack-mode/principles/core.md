@@ -1,6 +1,6 @@
 # Core Engineering Principles (10)
 
-1. **Laziness Protocol.** Bias toward deletion and the smallest change that solves the problem. Consolidate repeated decisions behind one source of truth and pass the result as a simple flag. Fewer clear lines beat speculative boilerplate.
+1. **Minimal Footprint (Minimum Viable Change).** Bias toward deletion and the minimum viable change that solves the problem. Consolidate repeated decisions behind one source of truth and pass the result as a simple flag. Fewer clear lines beat speculative boilerplate.
 2. **Foundational Thinking.** Apply before writing logic: pick core types and data structures, sequence dead-code removal → scaffolding (CI, tests, shared types) → small single-purpose feature commits, and ask what concurrent actors share ("if another actor mutates this concurrently and the answer is not 'nothing', isolate"). DRY the structure, not every line.
 3. **Redesign from First Principles.** When integrating a new requirement into an existing design, read every affected file and ask: *"if writing from scratch with this requirement, what would we build?"* Propagate cleanly through types, docs, examples, and rationale instead of bolting on patches.
 4. **Attack the Premise.** When two or more fixes sharing one premise have failed the same gate, stop. Write the shared premise down as one sentence and design an experiment that turns out differently if the premise is false before writing another fix. Inspect the *distribution* of failures, not just magnitude.

@@ -11,7 +11,7 @@ Product Strategy Philosophy (PSP)
   → System/Code Architecture (`architect`) + UX (`ux-design`) + Security (`security-auditor`)
   → Ephemeral Terraform Cloud Dev Environments (`cloud-dev-env` + SSH/CLI Agent Dispatch)
   → Parallel Build, Adversarial Proof & Holdout Verification (`orchestrate`, `unslop`, `verify`)
-  → Async Human Decisions (`communicate` KETCHUP/TRAIL) → Compound & Drift Gardening (`compound`)
+  → Async Human Decisions (`communicate` CATCH-UP/TRAIL) → Compound & Drift Gardening (`compound`)
 ```
 
 ---
@@ -64,9 +64,9 @@ Both [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) and [`.cursor-
 | [`investigate`](./skills/investigate/SKILL.md) | Read-only codebase & context intelligence: `HOW`, `WHY`, `TEACH` (progressive diagrams), `BLAST-RADIUS` (5-level executed proof ladder), `RECALL`. |
 | [`orchestrate`](./skills/orchestrate/SKILL.md) | ADE-agnostic multi-agent parallelism (3-tier cross-vendor fallback): `ARENA` (bakeoff + cross-judge + graft), `SWARM` (slices/races), `INTERROGATE` (execution-proven adversarial review). |
 | [`verify`](./skills/verify/SKILL.md) | `CREATE-HARNESS` & `MAINTAIN-HARNESS` (project-local `verify-<app>` + user-POV feature map), `TDD` (+ property/mutation testing), `BENCHMARK` (7-question vetting), `HOLDOUT-SCENARIOS`. |
-| [`unslop`](./skills/unslop/SKILL.md) | Unified pre-review quality gate: `PROSE` (28 numbered rules + `text-scanner.js`), `UI` (`css-audit.js`), `CODE` (slopsquatting, gamed tests, silent fallbacks + `code-review.js`, `code_review_checklist.py`, `tech_debt_audit.py`), `NO-COMMENTS` (`comment-sicko`). |
+| [`unslop`](./skills/unslop/SKILL.md) | Unified pre-review quality gate: `PROSE` (28 numbered rules + `text-scanner.js`), `UI` (`css-audit.js`), `CODE` (slopsquatting, gamed tests, silent fallbacks + `code-review.js`, `code_review_checklist.py`, `tech_debt_audit.py`), `NO-COMMENTS` (`comment-auditor`). |
 | [`compound`](./skills/compound/SKILL.md) | Compound Engineering self-hardening: `CORRECT` (Architecture → Types/Lint/CI → Tests → Docs), `REFLECT` (session → skill updates), `PRUNE-PROSE` (blinded ablation). |
-| [`communicate`](./skills/communicate/SKILL.md) | `KETCHUP` (plain-English async decision brief + optional slide video), `TRAIL` (append-only formula-safe TSV decision log via `scripts/log.sh` + cross-vendor review), `DOCS` (Diátaxis + Google + STE + Global English). |
+| [`communicate`](./skills/communicate/SKILL.md) | `CATCH-UP` (plain-English async decision brief + optional slide video), `TRAIL` (append-only formula-safe `show-me-your-work` TSV decision log via `scripts/log.sh` + cross-vendor review), `DOCS` (Diátaxis + Google + STE + Global English). |
 | [`task-as-code`](./skills/task-as-code/SKILL.md) | Reusable, keyless Python SDK builder (`prepare_*_jobs`/`apply_*_results` disjoint shards, Core-Only/CLI/API, sandboxing + scaffold/validate scripts). |
 
 ### Domain Specialist Skills (5)
@@ -85,7 +85,7 @@ Both [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) and [`.cursor-
 
 - **Product Management & Strategy (5):** [`product-strategy`](./skills/jstack-mode/playbooks/product-strategy.md) · [`product-triage`](./skills/jstack-mode/playbooks/product-triage.md) · [`product-discovery`](./skills/jstack-mode/playbooks/product-discovery.md) · [`spec-and-scenarios`](./skills/jstack-mode/playbooks/spec-and-scenarios.md) · [`product-drift-audit`](./skills/jstack-mode/playbooks/product-drift-audit.md)
 - **Engineering & Architecture (8):** [`investigation`](./skills/jstack-mode/playbooks/investigation.md) · [`feature`](./skills/jstack-mode/playbooks/feature.md) · [`bug-fix`](./skills/jstack-mode/playbooks/bug-fix.md) · [`refactoring`](./skills/jstack-mode/playbooks/refactoring.md) · [`prototype`](./skills/jstack-mode/playbooks/prototype.md) *(always outputs a single self-contained `.html` file openable directly in any browser)* · [`performance`](./skills/jstack-mode/playbooks/performance.md) · [`visual-parity`](./skills/jstack-mode/playbooks/visual-parity.md) · [`multi-phase-plan`](./skills/jstack-mode/playbooks/multi-phase-plan.md)
-- **Delivery, Factory & Meta (6):** [`opening-a-pr`](./skills/jstack-mode/playbooks/opening-a-pr.md) · [`pr-delivery`](./skills/jstack-mode/playbooks/pr-delivery.md) · [`factory-run`](./skills/jstack-mode/playbooks/factory-run.md) · [`session-handoff`](./skills/jstack-mode/playbooks/session-handoff.md) · [`figure-it-out`](./skills/jstack-mode/playbooks/figure-it-out.md) · [`skill-and-eval`](./skills/jstack-mode/playbooks/skill-and-eval.md)
+- **Delivery, Factory & Meta (6):** [`opening-a-pr`](./skills/jstack-mode/playbooks/opening-a-pr.md) · [`pr-delivery`](./skills/jstack-mode/playbooks/pr-delivery.md) · [`factory-run`](./skills/jstack-mode/playbooks/factory-run.md) · [`session-handoff`](./skills/jstack-mode/playbooks/session-handoff.md) · [`custom-workflow`](./skills/jstack-mode/playbooks/custom-workflow.md) · [`skill-and-eval`](./skills/jstack-mode/playbooks/skill-and-eval.md)
 
 ---
 

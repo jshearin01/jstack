@@ -1,6 +1,6 @@
 # Playbook: Software Factory Run (Graduated Autonomy)
 
-**Run single or multi-PR autonomous delivery — locally in parallel git worktrees OR remotely in ephemeral cloud dev environments (`cloud-dev-env`) — with PSP gating, independent holdout verification, max-2-CI-round escalation, and human `/ketchup` checkpoints.**
+**Run single or multi-PR autonomous delivery — locally in parallel git worktrees OR remotely in ephemeral cloud dev environments (`cloud-dev-env`) — with PSP gating, independent holdout verification, max-2-CI-round escalation, and human `catch-up` checkpoints.**
 
 Declare operating mode upfront:
 - **`factory-stack` (Default — Supervised Autonomy):** Build, independently verify, and drive PRs to merge-ready, then stop for the human's final merge gate.
@@ -36,8 +36,8 @@ Declare operating mode upfront:
    - **Instant Andon Stop:** On an operator `"stop"` / `"hold"` order, immediately halt all writes across every worker, preserve state/artifacts, and report exact status.
 
 6. **Deliver, Compound & Tear Down:**
-   - In `factory-stack` mode: stop at verified + green and deliver a `communicate` (`KETCHUP` mode) decision brief with PR links, holdout satisfaction scores, and the cross-vendor `"Attention"` trail review.
-   - In `factory-full` mode: land verified PRs via `playbooks/pr-delivery.md`, then deliver the `KETCHUP` summary.
+   - In `factory-stack` mode: stop at verified + green and deliver a `communicate` (`CATCH-UP` mode) decision brief with PR links, holdout satisfaction scores, and the cross-vendor `"Attention"` trail review.
+   - In `factory-full` mode: land verified PRs via `playbooks/pr-delivery.md`, then deliver the `CATCH-UP` summary.
    - After merge/ship, update `docs/psp/07-assumptions-register.md` / `decisions/PDR-*` with observed outcomes, run `compound` (`CORRECT` / `REFLECT`) on any recurring friction, and **destroy all ephemeral CDEs** (`tofu destroy`) while preserving `.audit/<slug>/` proof artifacts.
 
-**Reply:** `KETCHUP` decision brief covering every PR's verdict, holdout satisfaction rate, merged vs. waiting-for-human items, trail + `"Attention"` review, and confirmed CDE teardown.
+**Reply:** `CATCH-UP` decision brief covering every PR's verdict, holdout satisfaction rate, merged vs. waiting-for-human items, trail + `"Attention"` review, and confirmed CDE teardown.

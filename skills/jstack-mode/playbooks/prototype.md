@@ -1,6 +1,6 @@
 # Playbook: Prototype (Single Self-Contained HTML Mockup)
 
-**A throwaway decision instrument that settles product, UX, or design forks cheaply before writing production code. Inverts Laziness Protocol for exploration — build to learn and observe, never to ship directly.**
+**A throwaway decision instrument that settles product, UX, or design forks cheaply before writing production code. Inverts Minimal Footprint (Minimum Viable Change) for exploration — build to learn and observe, never to ship directly.**
 
 ## Non-Negotiable Output Contract (Always Apply)
 

@@ -7,7 +7,7 @@ description: >-
   frontend, backend, and agentic code slop including slopsquatting, hallucinated
   APIs, gamed tests, and silent fallbacks + code-review.js,
   code_review_checklist.py, tech_debt_audit.py), and NO-COMMENTS (strict comment
-  auditor via comment-sicko flagging workarounds for root-cause refactoring).
+  auditor via comment-auditor flagging workarounds for root-cause refactoring).
 ---
 
 # Unslop & Quality Gate (`unslop`)
@@ -19,7 +19,7 @@ Strip AI tells, boilerplate, code smells, and workaround comments before opening
 | **`PROSE`** | Replies, PRDs, RFCs, PR descriptions, docs, marketing/UI copy | Numbered rules below + [`references/text-slop.md`](references/text-slop.md) + `node scripts/text-scanner.js` |
 | **`UI`** | HTML, CSS, Tailwind, JSX/TSX, Vue, Svelte | [`references/ui-slop.md`](references/ui-slop.md) + `node scripts/css-audit.js` |
 | **`CODE`** | Frontend, backend, AI-authored diffs, tests, dependencies | [`references/code-slop.md`](references/code-slop.md) + `node scripts/code-review.js`, `python3 scripts/code_review_checklist.py`, `python3 scripts/tech_debt_audit.py` |
-| **`NO-COMMENTS`** | Diff or scoped files prior to PR review | [`references/comment-sicko.md`](references/comment-sicko.md) |
+| **`NO-COMMENTS`** | Diff or scoped files prior to PR review | [`references/comment-auditor.md`](references/comment-auditor.md) |
 
 ---
 
@@ -94,13 +94,13 @@ For each flagged item, output: Severity (`CRITICAL` / `MEDIUM` / `MINOR`), locat
 
 Scope defaults to the files named by the caller or the current branch diff against trunk (`main`).
 
-1. **Spawn read-only Comment Auditor:** Launch a fresh read-only subagent using the prompt in [`references/comment-sicko.md`](references/comment-sicko.md) fed strictly with the scoped diff/files.
+1. **Spawn read-only Comment Auditor:** Launch a fresh read-only subagent using the prompt in [`references/comment-auditor.md`](references/comment-auditor.md) fed strictly with the scoped diff/files.
 2. **Audit the auditor:** Reject any application-code edits, scope escapes, or wrong deletions. Verify any `"IMPORTANT"` / `"do not remove"` claim by tracing the symbol or running `investigate` (`WHY` mode). Check for missed lint/type suppressions (`@ts-ignore`, `eslint-disable`, `# noqa`). Allow at most 1 rerun on rejection.
 3. **Fix root causes, not comments:**
    - Apply trivial accepted comment deletions directly.
-   - For any symbol flagged `MUST KILL` (workaround comment masking a design flaw in *our* code), run `architect` (`MICRO`) if structural and implement the smallest root-cause reshape so the behavior is obvious without prose.
+   - For any symbol flagged `REWRITE` (workaround comment masking a design flaw in *our* code), run `architect` (`MICRO`) if structural and implement the smallest root-cause reshape so the behavior is obvious without prose.
 4. **Encode constraint comments:** For surviving comments stating an invariant (`do not remove`, `must stay in sync with X`), propose the cheapest mechanical check (type, runtime assertion, test, or lint whose error names the fix). Once approved (or pre-approved in autonomous mode), encode the check and delete the comment.
-5. **Report:** Touched files, deleted comment count, `MUST KILL` refactors landed, structural constraints encoded, and open items.
+5. **Report:** Touched files, deleted comment count, `REWRITE` refactors landed, structural constraints encoded, and open items.
 
 ---
 
@@ -109,7 +109,7 @@ Scope defaults to the files named by the caller or the current branch diff again
 - [`references/text-slop.md`](references/text-slop.md) — Prose & copywriting slop catalog
 - [`references/ui-slop.md`](references/ui-slop.md) — UI & design slop catalog
 - [`references/code-slop.md`](references/code-slop.md) — React, frontend, backend & agentic code slop catalog
-- [`references/comment-sicko.md`](references/comment-sicko.md) — Portable read-only comment & workaround auditor prompt
+- [`references/comment-auditor.md`](references/comment-auditor.md) — Portable read-only comment & workaround auditor prompt
 - [`scripts/text-scanner.js`](scripts/text-scanner.js) — Bulk prose AI-slop scanner (`--help`)
 - [`scripts/css-audit.js`](scripts/css-audit.js) — CSS/HTML/JSX generic AI UI detector (`--help`)
 - [`scripts/code-review.js`](scripts/code-review.js) — JS/TS/React AI code anti-pattern scanner (`--help`)

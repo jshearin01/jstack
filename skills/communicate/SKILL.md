@@ -2,7 +2,7 @@
 name: communicate
 description: >-
   Human-facing communication, async decision briefings, technical writing, and
-  auditable decision trails with three modes: KETCHUP (plain-English async
+  auditable decision trails with three modes: CATCH-UP (plain-English async
   catch-up with inline visuals and decidable action items, plus optional
   subtitled slide video mode), TRAIL (append-only formula-safe TSV decision log
   via scripts/log.sh with transcript audit and cross-vendor review), and DOCS
@@ -16,13 +16,13 @@ Keep humans effortlessly in the loop without drowning them in jargon, logs, or w
 
 | Mode | When to Use | Bundled Tooling |
 |---|---|---|
-| **`KETCHUP`** | Catch the human up on what changed since their last message + every decision waiting on them (optionally as a short subtitled slide video) | Inline Mermaid / screenshots / optional local ffmpeg slide video |
+| **`CATCH-UP`** | Catch the human up on what changed since their last message + every decision waiting on them (optionally as a short subtitled slide video) | Inline Mermaid / screenshots / optional local ffmpeg slide video |
 | **`TRAIL`** | Maintain a reviewable append-only decision log for long, multi-phase, or autonomous factory runs | [`scripts/log.sh`](scripts/log.sh), [`references/decision-log-template.tsv`](references/decision-log-template.tsv) |
 | **`DOCS`** | Write or review docs, RFCs, READMEs, PR descriptions, or commit messages | Layered Diátaxis + Google + STE + Global English + `unslop` |
 
 ---
 
-## Mode 1: KETCHUP (Async Human Decision Brief)
+## Mode 1: CATCH-UP (Async Human Decision Brief)
 
 Read-only catch-up covering **only** what changed since the operator's last message (subagent outputs and notifications are not operator messages). Write in plain spoken English (no jargon, hashes, paths, commands, or build numbers unless required to act).
 
@@ -38,8 +38,8 @@ Spend words on the decisions, not narration (<100 words for "what happened", ~30
 3. **What happened:** One spoken bullet per user request (what changed for the user + live status), followed by ≤3 takeaway lines and 1 line naming remaining agent-owned work.
 4. **Action items (decidable from the reply alone):** Group shared calls together, riskiest first. For each item include: the exact call, **your recommendation**, what changes for users, evidence behind your pick, explicit risk (even if low), and links. For option calls, list every option's gain and cost.
 
-### Optional Sub-Mode: Video Catch-Up (`ketchup --video` / "as a video")
-When the operator asks for a video brief, run `KETCHUP` logic and render a **short silent subtitled landscape MP4 slide deck** outside the repo (e.g., `/tmp/ketchup-<slug>.mp4`), followed by the opening line, 1 line of agent-owned work, and the text action items underneath:
+### Optional Sub-Mode: Video Catch-Up (`catch-up --video` / "as a video")
+When the operator asks for a video brief, run `CATCH-UP` logic and render a **short silent subtitled landscape MP4 slide deck** outside the repo (e.g., `/tmp/catch-up-<slug>.mp4`), followed by the opening line, 1 line of agent-owned work, and the text action items underneath:
 - Max 10 slides; mutate one consistent visual metaphor progressively (no bullet or table slides).
 - Burn a ~10-word bottom subtitle strip into each frame; hold ≥1 second per 3 *added* words.
 - **Self-verify:** Inspect rendered frames at chat size and confirm actual hold durations by frame-matching before handing over.

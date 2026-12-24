@@ -60,7 +60,7 @@ Spawn all N candidates in parallel in a single turn with identical task briefs, 
 After candidates finish, spawn **one read-only cross-vendor judge** (strictly a different vendor from the coordinator whenever Tier 1 or Tier 2 is available; otherwise Tier 3 labeled `same-vendor fallback`). Pass only anonymized path labels (`candidate-1`, `candidate-2`, ...) and the rubric. The judge scores each candidate criterion by criterion and recommends a base.
 
 ### Phase D: Pick a Base
-Read every candidate end to end yourself. Score criterion by criterion and compare against the cross-judge. Agreement confirms the pick; disagreement signals bias or an ambiguous rubric — reconcile both rationales before deciding. On ties, pick the cleaner boundary or smaller API (`laziness-protocol`).
+Read every candidate end to end yourself. Score criterion by criterion and compare against the cross-judge. Agreement confirms the pick; disagreement signals bias or an ambiguous rubric — reconcile both rationales before deciding. On ties, pick the cleaner boundary or smaller API (`minimal-footprint`).
 
 ### Phase E: Graft
 Walk each losing candidate for 1–2 genuinely stronger ideas worth keeping. Fold them into the base **by hand** (`redesign-from-first-principles`) so the result stays coherent under one mental model — never paste mechanically.

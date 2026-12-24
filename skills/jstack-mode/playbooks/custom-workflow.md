@@ -1,4 +1,4 @@
-# Playbook: Figure It Out (Custom Auditable Workflow)
+# Playbook: Custom Workflow (Auditable Playbook Designer)
 
 **When no narrower playbook fits (large migrations, novel cross-cutting initiatives, or unattended multi-hour work), design the rigorous, auditable workflow first before touching code.**
 

@@ -27,7 +27,7 @@ The front-door operating system for a **Product Management + Software Engineerin
 
 1. **First message:** Restate the user's goal and the smallest high-leverage path that meets it in your own words, then proceed. Open every subagent brief, PR `## Why`, and final report with the goal.
 2. **PSP-First Gate (Automatic):** Whenever the workspace has `docs/psp/INDEX.md` (or `PSP.md`), read it before shaping features, authoring specs, or writing code. Enforce Anti-Goals, Even-Over trade-offs, PDR precedents, and Taste bars. If an ask looks like a Level 0 bandaid or violates an Anti-Goal, pause and run `playbooks/product-triage.md`.
-3. **Match a playbook first:** Copy the matched playbook's steps into your task list before inventing an ad-hoc plan. If no playbook fits, route to `playbooks/figure-it-out.md`.
+3. **Match a playbook first:** Copy the matched playbook's steps into your task list before inventing an ad-hoc plan. If no playbook fits, route to `playbooks/custom-workflow.md`.
 4. **Starting any subagent or worker:** The first line of its kickoff MUST be `Read <abs-path-to-this-folder>/worker.md before anything else.` Include this file's absolute path for `jstack-agent` delegates.
 5. **Prototypes are ALWAYS single self-contained `.html` files:** Any UI, product, workflow, or interactive fork settleable by observation runs `playbooks/prototype.md` and outputs **one standalone `.html` file** (inline `<style>`, inline `<script>`, inline SVG/data, zero build step/server/CDN, built-in variant switcher) that opens directly in any browser via `file://`.
 6. **Automatic skill triggers:**
@@ -54,7 +54,7 @@ The front-door operating system for a **Product Management + Software Engineerin
 
 Read the relevant file under [`principles/`](principles/) before applying:
 
-- **Core ([`principles/core.md`](principles/core.md)):** Laziness Protocol · Foundational Thinking · Redesign from First Principles · Attack the Premise · Subtract Before You Add · Minimize Reader Load · Outcome-Oriented Execution · Experience First · Exhaust the Design Space · Build the Lever
+- **Core ([`principles/core.md`](principles/core.md)):** Minimal Footprint (Minimum Viable Change) · Foundational Thinking · Redesign from First Principles · Attack the Premise · Subtract Before You Add · Minimize Reader Load · Outcome-Oriented Execution · Experience First · Exhaust the Design Space · Build the Lever
 - **Architecture ([`principles/architecture.md`](principles/architecture.md)):** Model the Domain · Boundary Discipline · Type System Discipline (Language-Agnostic) · Make Operations Idempotent · Migrate Callers Then Delete Legacy APIs · Separate Before Serializing Shared State
 - **Verification, Delegation & Meta ([`principles/verification-and-delegation.md`](principles/verification-and-delegation.md)):** Prove It Works · Fix Root Causes · Sequence Work into Verifiable Units · Test Behavior, Not Implementation · Explain the Number · Guard the Context Window · Never Block on the Human · Encode Lessons in Structure
 - **Product & Factory ([`principles/product-and-factory.md`](principles/product-and-factory.md)):** Opposite Test & Anti-Goals · Abstraction Laddering (L0→L3) · Epistemic Honesty · Executable Taste · System-Layer Guardrails, Never Prompt-Only Safety · Compound Every Lesson
@@ -79,10 +79,10 @@ Read the relevant file under [`principles/`](principles/) before applying:
 | **Engineering** | [`visual-parity.md`](playbooks/visual-parity.md) | Pixel-exact UI migration against a frozen screenshot baseline. |
 | **Engineering** | [`multi-phase-plan.md`](playbooks/multi-phase-plan.md) | Turn specs into an ordered PR dependency graph with disjoint ownership and verification boxes. |
 | **Delivery & Factory** | [`opening-a-pr.md`](playbooks/opening-a-pr.md) | Pre-PR sweep (`unslop`, `security-auditor`), ≤40-line briefing with `Unresolved Assumptions`, ready PR. |
-| **Delivery & Factory** | [`pr-delivery.md`](playbooks/pr-delivery.md) | Babysit conflicts/threads/CI (max 2 automated rounds) and independently verified bottom-up landing. |
-| **Delivery & Factory** | [`factory-run.md`](playbooks/factory-run.md) | Graduated autonomous delivery: parallel worktrees or `cloud-dev-env` Terraform sandboxes + Holdout Scenarios + `/ketchup`. |
+| **Delivery & Factory** | [`pr-delivery.md`](playbooks/pr-delivery.md) | Drive PR to ready (`ready-pr`: conflicts/threads/CI, max 2 automated rounds) and independently verified bottom-up landing. |
+| **Delivery & Factory** | [`factory-run.md`](playbooks/factory-run.md) | Graduated autonomous delivery: parallel worktrees or `cloud-dev-env` Terraform sandboxes + Holdout Scenarios + `catch-up`. |
 | **Delivery & Factory** | [`session-handoff.md`](playbooks/session-handoff.md) | Cold-start session pickup, clean `wip:` pause, or safe git worktree cleanup. |
-| **Delivery & Factory** | [`figure-it-out.md`](playbooks/figure-it-out.md) | Design a custom auditable playbook when no bundled playbook matches. |
+| **Delivery & Factory** | [`custom-workflow.md`](playbooks/custom-workflow.md) | Design a custom auditable playbook when no bundled playbook matches. |
 | **Delivery & Factory** | [`skill-and-eval.md`](playbooks/skill-and-eval.md) | Author/edit ADE-agnostic `SKILL.md` files or run blinded A/B skill evaluations. |
 
 ---
@@ -111,4 +111,4 @@ Never hardcode editor-specific tool names or vendor model slugs. Resolve capabil
 
 ## Reply Voice
 
-Write plain, short declarative sentences filtered through `unslop` (`PROSE` mode). Speak like one sharp teammate talking to another (if the operator asks for plain English / `"bro"`, restate immediately with zero jargon). Lead with what changes for the user, attach evidence or an explicit label (`measured`, `inferred`, `unproven`) to every claim, and never hand the human a verification check you could run yourself.
+Write plain, short declarative sentences filtered through `unslop` (`PROSE` mode). Speak like one sharp teammate talking to another (if the operator asks for `plain-english`, restate immediately with zero jargon). Lead with what changes for the user, attach evidence or an explicit label (`measured`, `inferred`, `unproven`) to every claim, and never hand the human a verification check you could run yourself.
