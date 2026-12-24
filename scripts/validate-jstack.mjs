@@ -160,6 +160,9 @@ if (existsSync(modePath)) {
   if (!/localStorage.*IndexedDB/i.test(protoText) || !/Reset\s*\/\s*Clear/i.test(protoText)) {
     errors.push("skills/jstack-mode/playbooks/prototype.md must require localStorage/IndexedDB persistence with a Reset / Clear option");
   }
+  if (!/at least 3 genuinely distinct variants/i.test(protoText)) {
+    errors.push("skills/jstack-mode/playbooks/prototype.md must require at least 3 genuinely distinct variants");
+  }
 } else {
   errors.push("Missing skills/jstack-mode/SKILL.md");
 }
