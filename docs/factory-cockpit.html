@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>jstack — Architecture &amp; AI-Native Software Factory Brief</title>
+<title>jstack — Architecture, Dependencies &amp; AI-Native Factory Brief</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 :root {
@@ -36,12 +36,12 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 16px; line-height: 1.6; overflow-wrap: anywhere;
 }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 80px; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 28px 24px 80px; }
 
 /* Header */
 .top { display: flex; align-items: flex-start; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
 .top h1 { font-size: 31px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.015em; }
-.summary { color: var(--muted); margin: 0 0 8px; max-width: 800px; }
+.summary { color: var(--muted); margin: 0 0 8px; max-width: 820px; }
 .meta { color: var(--faint); font-size: 14px; display: flex; gap: 12px; flex-wrap: wrap; }
 .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn {
@@ -56,33 +56,34 @@ body {
 .nav { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 10px 0; margin: 16px 0 10px; border-bottom: 1px solid var(--border); }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 .tab {
-  min-height: 42px; padding: 7px 15px; border-radius: 999px; border: 1px solid var(--border);
-  background: var(--surface); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap;
+  min-height: 40px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 14.5px; cursor: pointer; white-space: nowrap;
 }
 .tab[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
 .jump { display: none; }
 select, input[type="search"] {
-  width: 100%; min-height: 44px; font: inherit; font-size: 15.5px; padding: 9px 12px;
+  width: 100%; min-height: 42px; font: inherit; font-size: 15px; padding: 8px 12px;
   border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
 }
 
-/* Layout & Sections */
+/* Sections & Cards */
 .panel[hidden] { display: none; }
 .sec { margin: 30px 0 0; }
 .sec h2 { font-size: 22px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -0.005em; }
-.sec h3 { font-size: 17.5px; line-height: 1.35; margin: 0 0 8px; }
+.sec h3 { font-size: 17px; line-height: 1.35; margin: 0 0 8px; }
 p { margin: 0 0 14px; }
 ul, ol { margin: 0 0 14px; padding-left: 22px; }
 li { margin: 0 0 7px; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
 .muted { color: var(--muted); }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
 .card { padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
 
 /* Metrics */
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 10px; }
 .metric { padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
-.metric-v { font-size: 27px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.metric-v { font-size: 26px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .metric-l { font-weight: 600; margin-top: 4px; font-size: 14.5px; }
 .metric-d { color: var(--muted); font-size: 13.5px; margin-top: 3px; line-height: 1.45; }
 
@@ -92,65 +93,83 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .callout.tone-warn { border-left-color: var(--warn); background: var(--warn-soft); }
 .callout-lead { font-weight: 650; margin-bottom: 4px; }
 
-/* Flow Diagrams (Zero External Dependency) */
-.flow { display: flex; gap: 8px; align-items: stretch; margin: 10px 0 14px; flex-wrap: nowrap; }
+/* Visual Diagram Containers */
+.diagram-frame {
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+  padding: 16px; overflow-x: auto; margin: 10px 0 16px;
+}
+.diagram-frame svg { width: 100%; height: auto; display: block; min-width: 680px; }
+.diagram-cap { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+
+/* Flow Diagrams */
+.flow { display: flex; gap: 8px; align-items: stretch; margin: 10px 0 14px; }
 .flow-v { flex-direction: column; max-width: 780px; }
 .node { flex: 1 1 0; min-width: 0; border: 1px solid var(--border-strong); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
 .node-accent { background: var(--accent-soft); border-color: var(--accent); }
 .node-good { background: var(--good-soft); border-color: var(--good); }
 .node-l { font-weight: 650; line-height: 1.35; }
 .node-d { color: var(--muted); font-size: 13.5px; line-height: 1.45; margin-top: 4px; }
-.arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 auto; color: var(--muted); font-size: 12px; text-align: center; }
+.arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 auto; color: var(--muted); font-size: 12px; }
 .arrow-a::after { content: "→"; font-size: 20px; }
 .flow-v .arrow { flex-direction: row; gap: 8px; padding: 2px 0; }
 .arrow-up .arrow-a::after { content: "↑"; }
 
-/* Tables */
+/* Dependency Explorer */
+.mod-list { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; margin-top: 10px; }
+.mod-btn {
+  text-align: left; width: 100%; padding: 11px 13px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font: inherit; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+}
+.mod-btn:hover { border-color: var(--accent); }
+.mod-btn[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.dep-link {
+  display: inline-block; margin: 3px 4px 3px 0; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; cursor: pointer;
+}
+.dep-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Tables & Timeline */
 .tbl { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); margin: 8px 0 14px; }
 table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; }
 th, td { text-align: left; vertical-align: top; padding: 11px 13px; border-bottom: 1px solid var(--border); }
 th { font-size: 13px; font-weight: 600; color: var(--muted); background: var(--surface-2); }
 tbody tr:last-child td { border-bottom: 0; }
-
-/* Timeline Rows */
 .rows { border-top: 1px solid var(--border); }
-.row { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.row { display: grid; grid-template-columns: 125px minmax(0, 1fr) auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
 .row-lead { font-weight: 600; color: var(--muted); font-size: 14px; }
 .row-title { font-weight: 650; }
 .row-detail { color: var(--text); margin-top: 3px; font-size: 15px; }
 .row-meta { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
 
-/* Pills & Chips */
+/* Pills, Chips, Router, Audit */
 .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
 .pill.good { background: var(--good-soft); color: var(--good); border-color: transparent; }
 .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
 .pill.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
 .pill.info { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
-.chip-btn { min-height: 38px; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.chip-btn { min-height: 36px; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
 .chip-btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
-
-/* Router Cards */
 .router-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
 .r-card { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
 .r-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .prompt-box { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
 .copy-btn { align-self: flex-start; min-height: 34px; padding: 4px 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font: inherit; font-size: 13.5px; cursor: pointer; }
 .copy-btn:hover { border-color: var(--accent); }
-
-/* Audit */
 .audit-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); margin-bottom: 8px; cursor: pointer; }
 .audit-item input { width: 20px; height: 20px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--accent); }
 .audit-item input:checked + span { color: var(--muted); }
 .foot { margin-top: 44px; color: var(--faint); font-size: 13.5px; border-top: 1px solid var(--border); padding-top: 14px; }
 
-@media (max-width: 760px) {
+@media (max-width: 800px) {
   .wrap { padding: 18px 14px 72px; }
   .top h1 { font-size: 25px; }
   .tabs { display: none; }
   .jump { display: block; }
   .metrics { grid-template-columns: 1fr 1fr; }
-  .grid, .router-grid { grid-template-columns: 1fr; }
+  .grid, .split, .router-grid { grid-template-columns: 1fr; }
   .flow { flex-direction: column; }
   .flow .arrow { flex-direction: row; gap: 6px; }
   .flow .arrow-a::after { content: "↓"; }
@@ -163,12 +182,12 @@ tbody tr:last-child td { border-bottom: 0; }
 <main class="wrap">
   <header class="top">
     <div>
-      <h1>jstack — Architecture &amp; AI-Native Factory Brief</h1>
-      <p class="summary">Living engineering brief for <code>jshearin01/jstack</code>: how its 21 ADE-agnostic skills, 20 playbooks, 30 principles, and deterministic validator tie Product Management, Architecture, Engineering, and DevOps into one software factory.</p>
+      <h1>jstack — Architecture, Dependencies &amp; Factory Brief</h1>
+      <p class="summary">Visual architecture diagrams, live module &amp; external dependency breakdown, guardrail status, and operating habits for <code>jshearin01/jstack</code>—grounded via <code>gather_facts.py</code> with zero local server required.</p>
       <div class="meta">
         <span>Repo: <code>jshearin01/jstack</code></span>
-        <span>Baseline: <code>main</code> · Dec 25, 2026</span>
-        <span>Zero-server single HTML · <code>localStorage</code> persisted</span>
+        <span>Updated: Dec 25, 2026</span>
+        <span>21 Skills · 20 Playbooks · 30 Principles · CI Active</span>
       </div>
     </div>
     <div class="top-actions">
@@ -179,19 +198,21 @@ tbody tr:last-child td { border-bottom: 0; }
 
   <nav class="nav" aria-label="Brief sections">
     <div class="tabs" role="tablist">
-      <button type="button" class="tab" role="tab" data-tab="arch" aria-selected="true">1. Architecture &amp; How It Works</button>
-      <button type="button" class="tab" role="tab" data-tab="evolution" aria-selected="false">2. Recent Updates &amp; Why</button>
-      <button type="button" class="tab" role="tab" data-tab="guardrails" aria-selected="false">3. Lints, Guardrails &amp; Gaps</button>
-      <button type="button" class="tab" role="tab" data-tab="router" aria-selected="false">4. Skill &amp; Playbook Launcher</button>
-      <button type="button" class="tab" role="tab" data-tab="habits" aria-selected="false">5. Team Habits &amp; 2 AM Audit</button>
+      <button type="button" class="tab" role="tab" data-tab="arch" aria-selected="true">1. Architecture Diagrams</button>
+      <button type="button" class="tab" role="tab" data-tab="deps" aria-selected="false">2. Dependencies &amp; Coupling</button>
+      <button type="button" class="tab" role="tab" data-tab="evolution" aria-selected="false">3. Recent Updates &amp; Why</button>
+      <button type="button" class="tab" role="tab" data-tab="guardrails" aria-selected="false">4. Lints, Guardrails &amp; Gaps</button>
+      <button type="button" class="tab" role="tab" data-tab="router" aria-selected="false">5. Skill Launcher</button>
+      <button type="button" class="tab" role="tab" data-tab="habits" aria-selected="false">6. Habits &amp; 2 AM Audit</button>
     </div>
     <div class="jump">
       <select id="jump-select" aria-label="Jump to section">
-        <option value="arch">1. Architecture &amp; How It Works</option>
-        <option value="evolution">2. Recent Updates &amp; Why</option>
-        <option value="guardrails">3. Lints, Guardrails &amp; Gaps</option>
-        <option value="router">4. Skill &amp; Playbook Launcher</option>
-        <option value="habits">5. Team Habits &amp; 2 AM Audit</option>
+        <option value="arch">1. Architecture Diagrams</option>
+        <option value="deps">2. Dependencies &amp; Coupling</option>
+        <option value="evolution">3. Recent Updates &amp; Why</option>
+        <option value="guardrails">4. Lints, Guardrails &amp; Gaps</option>
+        <option value="router">5. Skill Launcher</option>
+        <option value="habits">6. Habits &amp; 2 AM Audit</option>
       </select>
     </div>
   </nav>
@@ -203,27 +224,92 @@ tbody tr:last-child td { border-bottom: 0; }
       <div class="metric-d">16 core factory + 5 domain specialists in one flat <code>skills/</code> tree</div>
     </div>
     <div class="metric">
-      <div class="metric-v">7 ADEs</div>
-      <div class="metric-l">Zero Vendor Lock-In</div>
-      <div class="metric-d">Antigravity, Claude Code, Cursor, Codex, OpenCode, Gemini CLI, Windsurf</div>
+      <div class="metric-v">0 cycles</div>
+      <div class="metric-l">Code Circular Deps</div>
+      <div class="metric-d">Strict hub-and-spoke DAG from <code>jstack-mode</code> to 13 sibling skills</div>
     </div>
     <div class="metric">
       <div class="metric-v">1 real</div>
       <div class="metric-l">Code Suppression</div>
-      <div class="metric-d">4 <code>@ts-expect-error</code> lines are intentional negative type proofs; <code>noqa</code> shifted left</div>
+      <div class="metric-d">4 <code>@ts-expect-error</code> lines are intentional negative type proofs</div>
     </div>
     <div class="metric">
       <div class="metric-v">CI Active</div>
       <div class="metric-l">GitHub Actions Gate</div>
-      <div class="metric-d"><code>.github/workflows/validate.yml</code> runs on every push &amp; PR</div>
+      <div class="metric-d"><code>.github/workflows/validate.yml</code> passes on push &amp; PR</div>
     </div>
   </div>
 
-  <!-- TAB 1: ARCHITECTURE & HOW IT WORKS -->
+  <!-- TAB 1: ARCHITECTURE DIAGRAMS -->
   <div class="panel" data-panel="arch">
     <section class="sec">
-      <h2>The End-to-End jstack Software Factory Loop</h2>
-      <p>Every non-trivial task enters through <code>skills/jstack-mode/SKILL.md</code>, which enforces a <strong>PSP-First Gate</strong> (dogfooded via <code>PSP.md</code>), matches one of 20 playbooks, delegates isolated work via <code>agents/jstack-agent.md</code> + <code>worker.md</code>, and refuses to treat compilation or prose as proof.</p>
+      <h2>System Architecture Diagram (5 Layers)</h2>
+      <p>Layered view of how governance, the front-door router, modular skills, ADE portability adapters, and deterministic CI gates fit together. Renders as crisp inline SVG offline and stays razor-sharp in light or dark mode.</p>
+      <div class="diagram-frame">
+        <svg viewBox="0 0 980 430" role="img" aria-label="jstack 5-layer system architecture diagram" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.65"/>
+            </marker>
+          </defs>
+          <!-- Layer 1: Governance & Entry -->
+          <rect x="20" y="14" width="940" height="72" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="38" y="38" fill="var(--accent)" font-size="12" font-weight="700" letter-spacing="0.05em">LAYER 1 · GOVERNANCE &amp; FRONT-DOOR ROUTER</text>
+          <rect x="38" y="47" width="165" height="28" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="120" y="65" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600">PSP.md &amp; AGENTS.md</text>
+          <rect x="218" y="47" width="320" height="28" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="378" y="65" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">skills/jstack-mode/SKILL.md (Router)</text>
+          <rect x="553" y="47" width="190" height="28" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="648" y="65" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600">20 Playbooks (playbooks/)</text>
+          <rect x="758" y="47" width="184" height="28" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="850" y="65" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600">30 Principles (principles/)</text>
+
+          <!-- Arrows L1 -> L2 -->
+          <line x1="260" y1="86" x2="260" y2="112" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="490" y1="86" x2="490" y2="112" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="720" y1="86" x2="720" y2="112" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <!-- Layer 2: 16 Core Factory Skills -->
+          <rect x="20" y="114" width="940" height="92" rx="12" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.2"/>
+          <text x="38" y="137" fill="var(--muted)" font-size="12" font-weight="700" letter-spacing="0.05em">LAYER 2 · 15 SIBLING CORE FACTORY SKILLS (ON-DEMAND PROGRESSIVE DISCLOSURE)</text>
+          <rect x="38" y="148" width="212" height="46" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="144" y="167" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Strategy &amp; Specs</text>
+          <text x="144" y="184" text-anchor="middle" fill="var(--muted)" font-size="11.5">psp · spec-prd · ai-native-org</text>
+
+          <rect x="264" y="148" width="212" height="46" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="370" y="167" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Architecture, UX &amp; Sec</text>
+          <text x="370" y="184" text-anchor="middle" fill="var(--muted)" font-size="11.5">architect · ux-design · security</text>
+
+          <rect x="490" y="148" width="222" height="46" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="601" y="167" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Build, Sandboxes &amp; Proof</text>
+          <text x="601" y="184" text-anchor="middle" fill="var(--muted)" font-size="11.5">cloud-dev-env · orchestrate · verify</text>
+
+          <rect x="726" y="148" width="216" height="46" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="834" y="167" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Comprehend &amp; Shift Left</text>
+          <text x="834" y="184" text-anchor="middle" fill="var(--muted)" font-size="11.5">system-atlas · investigate · compound</text>
+
+          <!-- Layer 3: 5 Domain Specialists -->
+          <rect x="20" y="220" width="940" height="58" rx="12" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="38" y="242" fill="var(--muted)" font-size="12" font-weight="700" letter-spacing="0.05em">LAYER 3 · 5 DOMAIN SPECIALISTS (LOADED ONLY FOR MATCHING SUBSYSTEMS)</text>
+          <text x="38" y="264" fill="var(--text)" font-size="12.5" font-weight="600">llm-agent-architect   ·   prompt-engineering   ·   machine-learning-engineer   ·   chrome-developer   ·   formal-verification (TLA+ / Lean 4)</text>
+
+          <!-- Layer 4: Portability & Subagent Execution -->
+          <line x1="490" y1="278" x2="490" y2="298" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="20" y="300" width="940" height="56" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+          <text x="38" y="322" fill="var(--muted)" font-size="12" font-weight="700" letter-spacing="0.05em">LAYER 4 · ADE-AGNOSTIC DELEGATION &amp; HARNESS ADAPTERS</text>
+          <text x="38" y="343" fill="var(--text)" font-size="12.5">agents/jstack-agent.md  +  worker.md  +  docs/harness/README.md (7 ADEs)  +  plugin.json / .claude-plugin / .cursor-plugin</text>
+
+          <!-- Layer 5: Deterministic Gates & CI -->
+          <line x1="490" y1="356" x2="490" y2="372" stroke="var(--good)" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="20" y="374" width="940" height="46" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/>
+          <text x="38" y="402" fill="var(--good)" font-size="12.5" font-weight="700">LAYER 5 · DETERMINISTIC CI GATE:  scripts/validate-jstack.mjs  +  .github/workflows/validate.yml  +  gather_facts.py  +  types.compile.ts</text>
+        </svg>
+        <div class="diagram-cap">Zero duplicate ADE trees: all 7 coding agents read the exact same <code>skills/</code> folder via symlinks or synchronized manifests.</div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>The End-to-End Software Factory Execution Flow</h2>
       <div class="flow">
         <div class="node node-accent">
           <div class="node-l">1. Strategy &amp; Shape</div>
@@ -232,7 +318,7 @@ tbody tr:last-child td { border-bottom: 0; }
         <div class="arrow"><span class="arrow-a" aria-hidden="true"></span></div>
         <div class="node">
           <div class="node-l">2. Spec &amp; Sandbox</div>
-          <div class="node-d"><code>spec-prd</code> runs model interview → vertical-slice PRD, <code>feature_list.json</code>, and independent Holdout Scenarios. <code>cloud-dev-env</code> provisions Terraform VMs/containers.</div>
+          <div class="node-d"><code>spec-prd</code> runs model interview → vertical-slice PRD, <code>feature_list.json</code>, and Holdout Scenarios. <code>cloud-dev-env</code> provisions Terraform VMs/containers.</div>
         </div>
         <div class="arrow"><span class="arrow-a" aria-hidden="true"></span></div>
         <div class="node">
@@ -248,55 +334,138 @@ tbody tr:last-child td { border-bottom: 0; }
     </section>
 
     <section class="sec">
-      <h2>Repository Boundaries (Where Everything Lives)</h2>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Path</th><th>Role</th><th>Why It Is Shaped This Way</th></tr></thead>
-          <tbody>
-            <tr><td><code>PSP.md</code> &amp; <code>AGENTS.md</code></td><td>Dogfooded Product Strategy Philosophy + concise ~45-line agent repo map &amp; Rule-to-Enforcer table</td><td>Enforces jstack's own PSP-First Gate and keeps root prose tiny by pairing every rule with its mechanical enforcer.</td></tr>
-            <tr><td><code>skills/jstack-mode/</code></td><td>Front-door operating system: <code>SKILL.md</code>, <code>worker.md</code>, 4 principle files (30 principles), 20 playbooks, <code>scripts/watch-pr/</code>, <code>scripts/worktree-audit.sh</code></td><td>Single entry point so any ADE loads one router first and pulls sibling skills strictly on demand (progressive disclosure).</td></tr>
-            <tr><td><code>skills/&lt;skill&gt;/</code></td><td>15 additional core factory skills + 5 domain specialists (<code>llm-agent-architect</code>, <code>prompt-engineering</code>, <code>machine-learning-engineer</code>, <code>chrome-developer</code>, <code>formal-verification</code>)</td><td>Flat Open Agent Skills layout symlinkable into <code>.agents/skills</code> or <code>~/.agents/skills</code> with zero generated duplicate trees.</td></tr>
-            <tr><td><code>agents/jstack-agent.md</code></td><td>Portable delegate subagent contract</td><td>Reads <code>worker.md</code> and <code>jstack-mode/SKILL.md</code> on kickoff without hardcoding vendor model slugs; resolves tiers from <code>~/.config/jstack/models.yaml</code>.</td></tr>
-            <tr><td><code>docs/harness/README.md</code></td><td>7-ADE capability &amp; multi-model dispatch mapping</td><td>Maps neutral primitives (subagents, worktrees, cron, headless cross-vendor CLIs) to Antigravity, Claude Code, Cursor, Codex, OpenCode, Gemini CLI, and Windsurf.</td></tr>
-            <tr><td><code>scripts/validate-jstack.mjs</code> &amp; <code>.github/workflows/validate.yml</code></td><td>Deterministic repository gate + GitHub Actions CI</td><td>Mechanically verifies frontmatter parity, manifest version sync, all internal markdown links, playbook/principle indexing, script AST syntax, HTML inline JS syntax, prototype rules, and zero legacy leaks on every push and PR.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="sec">
       <h2>Key Architectural Trade-Offs (<code>Even Over</code> Decisions)</h2>
       <div class="grid">
         <div class="card">
           <h3>21 Cohesive Multi-Mode Skills <em>even over</em> 60 Micro-Skills</h3>
-          <p class="muted">Original <code>pstack</code> had 60 granular skills, causing trigger overlap and catalog bloat. Consolidating related workflows into explicit modes (e.g., <code>investigate</code> = HOW/WHY/TEACH/BLAST-RADIUS/RECALL; <code>verify</code> = HARNESS/TDD/BENCHMARK/HOLDOUT/SWARM-QA/REPO-EVAL) keeps context lean without losing rigor.</p>
+          <p class="muted">Original <code>pstack</code> had 60 granular skills, causing trigger overlap and catalog bloat. Consolidating related workflows into explicit modes keeps context lean without losing rigor.</p>
         </div>
         <div class="card">
-          <h3>Agent-Authored Briefs + Fact Collector <em>even over</em> HTML Generators</h3>
-          <p class="muted">A Python script scanning folders can only print file counts and empty tables. Splitting into a tiny read-only fact collector (<code>gather_facts.py</code>) plus an agent-authored editorial brief produces real architectural explanations and avoids fake readiness scores.</p>
+          <h3>Visual Diagrams + Grounded JSON <em>even over</em> Boilerplate Dumps</h3>
+          <p class="muted"><code>gather_facts.py</code> computes real AST/import edges, cycles, external manifests, and suppressions as JSON, while the agent authors clear visual diagrams and plain-English trade-offs.</p>
         </div>
         <div class="card">
           <h3>Deterministic &amp; Formal Proof <em>even over</em> LLM Code-Review Bots</h3>
-          <p class="muted">Non-executing LLM-on-LLM review loops burn tokens without proving runtime behavior. <code>jstack</code> shifts compute into strict types, custom lints, property tests, TLA+/statecharts, Holdout Scenarios, and execution-proven <code>INTERROGATE</code> findings.</p>
+          <p class="muted"><code>jstack</code> shifts compute into strict types, custom lints, property tests, TLA+/statecharts, Holdout Scenarios, and execution-proven <code>INTERROGATE</code> findings.</p>
         </div>
         <div class="card">
           <h3>Cloud- &amp; ADE-Agnostic Contracts <em>even over</em> Vendor Shortcuts</h3>
-          <p class="muted"><code>cloud-dev-env</code> uses one Terraform/OpenTofu interface across AWS, GCP, Azure, K8s, and Docker with SSH/CLI dispatch for any coding agent CLI, and <code>orchestrate</code> uses a 3-tier cross-vendor fallback so every workflow works in any IDE.</p>
+          <p class="muted"><code>cloud-dev-env</code> uses one Terraform/OpenTofu interface across AWS, GCP, Azure, K8s, and Docker with SSH/CLI dispatch for any coding agent CLI.</p>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- TAB 2: RECENT UPDATES & WHY -->
+  <!-- TAB 2: DEPENDENCIES & COUPLING BREAKDOWN -->
+  <div class="panel" data-panel="deps" hidden>
+    <section class="sec">
+      <h2>Module Dependency Graph (Grounded in <code>gather_facts.py</code>)</h2>
+      <p><code>jstack</code> enforces a strict <strong>hub-and-spoke DAG</strong>: <code>skills/jstack-mode</code> routes outward to sibling skills on demand (fan-out = 13), while sibling skills stay decoupled from one another (<strong>0 code circular dependencies</strong>). Only one benign documentation cross-link exists between <code>jstack-mode</code> and <code>docs/harness</code>.</p>
+      <div class="diagram-frame" id="dep-graph-container">
+        <svg viewBox="0 0 980 340" role="img" aria-label="jstack hub-and-spoke module dependency graph" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="darr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.7"/>
+            </marker>
+          </defs>
+          <!-- Root Entry -->
+          <rect x="20" y="135" width="140" height="66" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+          <text x="90" y="162" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">(root) &amp; CI</text>
+          <text x="90" y="180" text-anchor="middle" fill="var(--muted)" font-size="11">README · PSP · AGENTS</text>
+          <text x="90" y="194" text-anchor="middle" fill="var(--muted)" font-size="11">validate-jstack.mjs</text>
+
+          <!-- Hub: jstack-mode -->
+          <line x1="160" y1="168" x2="226" y2="168" stroke="var(--accent)" stroke-width="2" marker-end="url(#darr)"/>
+          <rect x="228" y="118" width="186" height="100" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="321" y="148" text-anchor="middle" fill="var(--accent)" font-size="13.5" font-weight="700">skills/jstack-mode</text>
+          <text x="321" y="168" text-anchor="middle" fill="var(--text)" font-size="11.5">Hub Router (fan-out: 13)</text>
+          <text x="321" y="186" text-anchor="middle" fill="var(--muted)" font-size="11">20 playbooks · 30 principles</text>
+          <text x="321" y="202" text-anchor="middle" fill="var(--muted)" font-size="11">watch-pr · worktree-audit</text>
+
+          <!-- Harness Adapter (bidirectional doc link) -->
+          <line x1="321" y1="218" x2="321" y2="268" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#darr)" marker-start="url(#darr)"/>
+          <rect x="228" y="270" width="186" height="52" rx="10" fill="var(--warn-soft)" stroke="var(--warn)"/>
+          <text x="321" y="293" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">docs/harness</text>
+          <text x="321" y="310" text-anchor="middle" fill="var(--muted)" font-size="11">7-ADE mapping (doc cross-link)</text>
+
+          <!-- Spokes to 4 decoupled skill groups -->
+          <line x1="414" y1="138" x2="500" y2="48" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#darr)"/>
+          <line x1="414" y1="158" x2="500" y2="128" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#darr)"/>
+          <line x1="414" y1="178" x2="500" y2="208" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#darr)"/>
+          <line x1="414" y1="198" x2="500" y2="288" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#darr)"/>
+
+          <!-- Group 1 -->
+          <rect x="502" y="18" width="456" height="62" rx="10" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="520" y="42" fill="var(--text)" font-size="12.5" font-weight="700">Product &amp; Specs (0 cross-skill imports)</text>
+          <text x="520" y="62" fill="var(--muted)" font-size="11.5">product-strategy-philosophy · spec-prd · ai-native-organization</text>
+
+          <!-- Group 2 -->
+          <rect x="502" y="98" width="456" height="62" rx="10" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="520" y="122" fill="var(--text)" font-size="12.5" font-weight="700">Architecture, UX &amp; Security (0 cross-skill imports)</text>
+          <text x="520" y="142" fill="var(--muted)" font-size="11.5">architect · ux-design (3 py) · security-auditor</text>
+
+          <!-- Group 3 -->
+          <rect x="502" y="178" width="456" height="62" rx="10" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="520" y="202" fill="var(--text)" font-size="12.5" font-weight="700">Execution, Sandboxes &amp; Proof (0 cross-skill imports)</text>
+          <text x="520" y="222" fill="var(--muted)" font-size="11.5">cloud-dev-env (scaffold_cde.py) · orchestrate · verify · unslop (5 scripts)</text>
+
+          <!-- Group 4 -->
+          <rect x="502" y="258" width="456" height="62" rx="10" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="520" y="282" fill="var(--text)" font-size="12.5" font-weight="700">Comprehension, Compound &amp; Specialists (0 cross-skill imports)</text>
+          <text x="520" y="302" fill="var(--muted)" font-size="11.5">system-atlas · investigate · communicate · compound · formal-verification (80 code files)</text>
+        </svg>
+        <div class="diagram-cap">30 bounded modules · 38 cross-module edges · 0 code cycles (only 1 benign doc link between <code>jstack-mode</code> &amp; <code>docs/harness</code>).</div>
+      </div>
+    </section>
+
+    <section class="sec" id="dep-explorer">
+      <h2>Interactive Module &amp; Dependency Explorer</h2>
+      <p class="muted">Click any module on the left (or click any dependency pill on the right) to trace incoming/outgoing edges, file/LOC footprint, and bundled scripts.</p>
+      <div class="split">
+        <div class="card">
+          <input type="search" id="mod-search" placeholder="Filter modules (e.g. jstack-mode, formal-verification, system-atlas, unslop)...">
+          <div class="mod-list" id="mod-list"></div>
+        </div>
+        <div class="card" id="mod-detail"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>External Package &amp; Runtime Toolchain Dependencies</h2>
+      <p>Parsed directly from manifests via <code>gather_facts.py</code>. Core validation and all 15 Python helper scripts require <strong>zero third-party <code>pip</code> installs</strong> (Python 3 stdlib only).</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Layer / Manifest</th><th>Dependencies</th><th>Scope &amp; Why Needed</th></tr></thead>
+          <tbody>
+            <tr><td><code>skills/jstack-mode/scripts/package.json</code></td><td>Runtime: <code>commander</code><br>Dev: <code>typescript</code>, <code>bun-types</code></td><td>CLI arg parsing &amp; strict compile-time type tests for the <code>watch-pr</code> PR readiness watcher.</td></tr>
+            <tr><td><code>skills/formal-verification/scripts/package.json</code></td><td>Dev: <code>fast-check</code></td><td>Property-based testing for the bundled TLA+ / Lean 4 statechart-to-Mermaid compiler.</td></tr>
+            <tr><td>15 Bundled Python Scripts (<code>gather_facts.py</code>, <code>scaffold_cde.py</code>, <code>design_audit.py</code>, <code>generate_adr.py</code>, etc.)</td><td><span class="pill good">Zero pip deps</span> (Python 3.10+ stdlib)</td><td>Cold-start runnable anywhere without virtualenvs or dependency installs.</td></tr>
+            <tr><td>Core Host CLIs</td><td><code>node &gt;= 22</code>, <code>python3 &gt;= 3.10</code>, <code>git</code>, <code>gh</code></td><td>Runs <code>scripts/validate-jstack.mjs</code>, <code>unslop</code> JS/Python checks, <code>gather_facts.py</code>, and PR flows.</td></tr>
+            <tr><td>Optional Domain CLIs</td><td><code>tofu</code> / <code>terraform</code> · <code>tlc</code> / <code>lean</code> · <code>playwright</code></td><td>Loaded only when running <code>cloud-dev-env</code>, <code>formal-verification</code>, or web UI <code>verify-&lt;app&gt;</code> harnesses.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 3: RECENT UPDATES & WHY -->
   <div class="panel" data-panel="evolution" hidden>
     <section class="sec">
       <h2>Recent Evolution (What Changed, Why, and What Got Shifted Left)</h2>
       <div class="rows">
         <div class="row">
-          <div class="row-lead">Dec 25, 2026<br><span class="pill good">Dogfood PR</span></div>
+          <div class="row-lead">Dec 25, 2026<br><span class="pill info">Current PR</span></div>
+          <div>
+            <div class="row-title">Restored visual architecture diagrams &amp; interactive dependency breakdown (best of both worlds)</div>
+            <div class="row-detail">Upgraded <code>gather_facts.py</code> with AST/import/link dependency graph extraction, fan-in/fan-out, cycle detection, and external manifest parsing; added 5-layer &amp; hub-and-spoke inline SVG architecture diagrams plus an interactive module dependency explorer to <code>docs/factory-cockpit.html</code>, and shifted left diagram/dependency checks into <code>validate-jstack.mjs</code>.</div>
+          </div>
+          <div class="row-meta">Visual clarity + deps</div>
+        </div>
+        <div class="row">
+          <div class="row-lead">Dec 25, 2026<br><code>d6bb420</code> (PR #1)</div>
           <div>
             <div class="row-title">Dogfooded <code>jstack</code> on <code>jstack</code>: added <code>PSP.md</code>, <code>AGENTS.md</code>, GitHub Actions CI, and shifted left <code>noqa</code></div>
-            <div class="row-detail">Closed the exact gaps flagged by our own brief: added <code>.github/workflows/validate.yml</code>, added inline HTML JS syntax verification to <code>validate-jstack.mjs</code>, replaced <code># noqa: F401</code> in <code>neural_network_training.py</code> with <code>importlib.util.find_spec</code>, ignored <code>.audit/</code>, and shipped via a clean PR.</div>
+            <div class="row-detail">Closed Layer 6 CI with <code>.github/workflows/validate.yml</code>, added inline HTML JS verification to <code>validate-jstack.mjs</code>, replaced <code># noqa: F401</code> in <code>neural_network_training.py</code> with <code>importlib.util.find_spec</code>, ignored <code>.audit/</code>, and merged cleanly via PR #1 with green CI.</div>
           </div>
           <div class="row-meta">Layer 6 CI closed</div>
         </div>
@@ -304,7 +473,7 @@ tbody tr:last-child td { border-bottom: 0; }
           <div class="row-lead">Dec 25, 2026<br><code>eb7d175</code></div>
           <div>
             <div class="row-title">Pivoted <code>system-atlas</code> from shallow Python HTML generation to agent-authored editorial briefs</div>
-            <div class="row-detail">Deleted <code>generate_cockpit.py</code>, <code>generate_pr_review.py</code>, and manual <code>.jstack/factory-metrics.json</code> boilerplate after dogfooding showed regex file-counting produced empty tables and noisy PR diffs. Replaced with read-only <code>gather_facts.py</code> + editorial HTML design guide + this hand-authored brief.</div>
+            <div class="row-detail">Deleted <code>generate_cockpit.py</code>, <code>generate_pr_review.py</code>, and manual <code>.jstack/factory-metrics.json</code> boilerplate after dogfooding showed regex file-counting produced empty tables and noisy PR diffs.</div>
           </div>
           <div class="row-meta">Anti-slop pivot</div>
         </div>
@@ -312,7 +481,7 @@ tbody tr:last-child td { border-bottom: 0; }
           <div class="row-lead">Dec 24, 2026<br><code>65fb640</code></div>
           <div>
             <div class="row-title">Folded Late-2026 Top-0.1% AI-Native Playbook upgrades across <code>jstack</code></div>
-            <div class="row-detail">Added <code>playbooks/repo-hardening.md</code> (First 2 Weeks trace-driven cleanup), <code>compound</code> <code>SHIFT-LEFT</code> reflex, <em>Evidence Before Edit</em> + <em>Restart on Divergence</em> rules, <code>verify</code> <code>SWARM-QA</code> &amp; <code>REPO-EVAL</code>, <code>orchestrate</code> Topology Selector, <code>Tech Credit</code> triage, and delegated agent identity + write-only OTel kill switches.</div>
+            <div class="row-detail">Added <code>playbooks/repo-hardening.md</code>, <code>compound</code> <code>SHIFT-LEFT</code> reflex, <em>Evidence Before Edit</em> + <em>Restart on Divergence</em>, <code>verify</code> <code>SWARM-QA</code> &amp; <code>REPO-EVAL</code>, <code>orchestrate</code> Topology Selector, <code>Tech Credit</code> triage, and delegated agent identity + write-only OTel kill switches.</div>
           </div>
           <div class="row-meta">21 skills · 20 playbooks</div>
         </div>
@@ -320,23 +489,15 @@ tbody tr:last-child td { border-bottom: 0; }
           <div class="row-lead">Dec 24, 2026<br><code>7989bf7</code> · <code>a98c855</code></div>
           <div>
             <div class="row-title">Locked the Single-HTML Prototype Contract (+ validator enforcement)</div>
-            <div class="row-detail">Clarified <code>playbooks/prototype.md</code>: always one browser-openable <code>.html</code> file (<code>file://</code>), zero build step, zero local server, CDNs allowed, at least 3 genuinely distinct variants behind a switcher, and interactive state persisted to <code>localStorage</code> or <code>IndexedDB</code> with a Reset / Clear button. Shifted left into <code>validate-jstack.mjs</code> assertions.</div>
+            <div class="row-detail">Always one browser-openable <code>.html</code> file (<code>file://</code>), zero build step, zero local server, CDNs allowed, at least 3 genuinely distinct variants, and <code>localStorage</code>/<code>IndexedDB</code> persistence with Reset/Clear—enforced in <code>validate-jstack.mjs</code>.</div>
           </div>
-          <div class="row-meta">Shifted left to CI gate</div>
+          <div class="row-meta">Shifted left to CI</div>
         </div>
         <div class="row">
-          <div class="row-lead">Dec 24, 2026<br><code>7eee506</code></div>
+          <div class="row-lead">Dec 24, 2026<br><code>200e0d3</code> · <code>f2c03dd</code> · <code>7eee506</code></div>
           <div>
-            <div class="row-title">Replaced informal legacy <code>pstack</code> slang with clear professional names</div>
-            <div class="row-detail">Renamed <code>ketchup</code> → <code>catch-up</code>, <code>comment-sicko</code> → <code>comment-auditor</code>, <code>bro</code> → <code>plain-english</code>, <code>Laziness Protocol</code> → <code>Minimal Footprint (Minimum Viable Change)</code>, <code>babysit</code> → <code>ready-pr</code>, and <code>figure-it-out</code> → <code>custom-workflow</code>. Kept <code>show-me-your-work</code> and <code>unslop</code>.</div>
-          </div>
-          <div class="row-meta">Clarity refactor</div>
-        </div>
-        <div class="row">
-          <div class="row-lead">Dec 24, 2026<br><code>200e0d3</code> · <code>f2c03dd</code></div>
-          <div>
-            <div class="row-title">Trimmed fork and rebuilt <code>jstack v1.0.0</code> as a PM + Engineering Software Factory</div>
-            <div class="row-detail">Promoted <code>pstack/</code> to repo root, merged <code>jshearin01/agent-skills</code> (PSP, SDD PRD, AI-Native Org, UX, Security, ML, Chrome, LLM/Prompt) + built new Terraform <code>cloud-dev-env</code> skill, removed Cursor-specific lock-in, and built <code>scripts/validate-jstack.mjs</code>.</div>
+            <div class="row-title">Trimmed fork, rebuilt <code>jstack v1.0.0</code>, and standardized plain professional naming</div>
+            <div class="row-detail">Merged <code>pstack</code> + <code>agent-skills</code> + new Terraform <code>cloud-dev-env</code> into a single flat ADE-agnostic <code>skills/</code> folder and replaced legacy slang (<code>catch-up</code>, <code>comment-auditor</code>, <code>minimal-footprint</code>, <code>ready-pr</code>, <code>custom-workflow</code>, <code>plain-english</code>).</div>
           </div>
           <div class="row-meta">Foundation</div>
         </div>
@@ -344,7 +505,7 @@ tbody tr:last-child td { border-bottom: 0; }
     </section>
   </div>
 
-  <!-- TAB 3: GUARDRAILS, LINTS & GAPS -->
+  <!-- TAB 4: GUARDRAILS, LINTS & GAPS -->
   <div class="panel" data-panel="guardrails" hidden>
     <section class="sec">
       <h2>What Is Mechanically Enforced Right Now</h2>
@@ -356,7 +517,7 @@ tbody tr:last-child td { border-bottom: 0; }
             <tr><td><span class="pill good">Active</span> GitHub Actions CI</td><td><code>.github/workflows/validate.yml</code></td><td>Merging broken links, manifest drift, script syntax regressions, or broken inline JS on PRs.</td></tr>
             <tr><td><span class="pill good">Active</span> Skill &amp; Manifest Parity</td><td><code>scripts/validate-jstack.mjs</code></td><td>Mismatched folder vs. YAML <code>name:</code>, missing frontmatter, drifted versions across <code>plugin.json</code>, <code>.claude-plugin/</code>, and <code>.cursor-plugin/</code>.</td></tr>
             <tr><td><span class="pill good">Active</span> Link &amp; Index Integrity</td><td><code>scripts/validate-jstack.mjs</code></td><td>Broken relative markdown links across 115+ docs (including <code>PSP.md</code> &amp; <code>AGENTS.md</code>), unindexed playbooks or principles in <code>jstack-mode/SKILL.md</code>.</td></tr>
-            <tr><td><span class="pill good">Active</span> Anti-Leak &amp; Contract Gates</td><td><code>scripts/validate-jstack.mjs</code></td><td>Leftover <code>pstack</code>/<code>poteto</code>/Cursor-only leaks; missing prototype rules; broken inline <code>&lt;script&gt;</code> JS inside <code>docs/factory-cockpit.html</code>.</td></tr>
+            <tr><td><span class="pill good">Active</span> Cockpit &amp; Prototype Contracts</td><td><code>scripts/validate-jstack.mjs</code></td><td>Missing prototype rules, broken inline <code>&lt;script&gt;</code> JS, or accidentally dropping visual diagrams / dependency breakdown from <code>docs/factory-cockpit.html</code>.</td></tr>
             <tr><td><span class="pill good">Active</span> Script Syntax (Zero Bytecode)</td><td><code>python3 -B ast.parse()</code> · <code>node --check</code> · <code>bash -n</code></td><td>Syntax errors across all bundled Python, JavaScript, and Bash helpers without polluting git with <code>__pycache__</code>.</td></tr>
             <tr><td><span class="pill good">Active</span> Negative Type Proofs</td><td><code>skills/jstack-mode/scripts/watch-pr/types.compile.ts</code></td><td>4 intentional <code>@ts-expect-error</code> assertions proving illegal PR readiness states fail to compile in TypeScript.</td></tr>
           </tbody>
@@ -366,7 +527,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
     <section class="sec">
       <h2>Actual Code Suppressions Found by <code>gather_facts.py</code></h2>
-      <p class="muted">Out of 5 regex hits across the repo, 4 are positive negative-type tests in <code>types.compile.ts</code>. Only <strong>1 real script suppression</strong> remains:</p>
+      <p class="muted">Out of 5 regex hits repo-wide, 4 are positive negative-type proofs in <code>types.compile.ts</code>. Only <strong>1 real script suppression</strong> remains:</p>
       <div class="tbl">
         <table>
           <thead><tr><th>Location</th><th>Token</th><th>Assessment</th></tr></thead>
@@ -383,13 +544,13 @@ tbody tr:last-child td { border-bottom: 0; }
         <div class="callout-lead">Next High-Leverage Moves for jstack</div>
         <ol style="margin-bottom:0">
           <li><strong>Build a 5-Task <code>REPO-EVAL</code> Suite for <code>jstack</code> Skills:</strong> Use <code>playbooks/skill-and-eval.md</code> Track C to measure whether core skills measurably lift pass rates across frontier models and ablate any prose that doesn't earn its tokens.</li>
-          <li><strong>Unlink the GitHub Fork Network (optional):</strong> In GitHub Repo Settings → Danger Zone → <em>Leave fork network</em> so <code>jshearin01/jstack</code> stands as a first-class standalone repository.</li>
+          <li><strong>Unlink the GitHub Fork Network (optional):</strong> In GitHub Repo Settings → Danger Zone → <em>Leave fork network</em> so <code>jshearin01/jstack</code> stands as a standalone repository.</li>
         </ol>
       </div>
     </section>
   </div>
 
-  <!-- TAB 4: SKILL & PLAYBOOK LAUNCHER -->
+  <!-- TAB 5: SKILL & PLAYBOOK LAUNCHER -->
   <div class="panel" data-panel="router" hidden>
     <section class="sec">
       <h2>Quick-Copy Playbook &amp; Skill Launcher</h2>
@@ -406,7 +567,7 @@ tbody tr:last-child td { border-bottom: 0; }
     </section>
   </div>
 
-  <!-- TAB 5: TEAM HABITS & 2 AM OWNERSHIP -->
+  <!-- TAB 6: TEAM HABITS & 2 AM AUDIT -->
   <div class="panel" data-panel="habits" hidden>
     <section class="sec">
       <h2>Inverted Pyramid of Constraints</h2>
@@ -452,6 +613,33 @@ tbody tr:last-child td { border-bottom: 0; }
 <script>
 const STORAGE_KEY = "jstack-brief:jstack:v1";
 
+const MODULES = [
+  { name: "skills/jstack-mode", layer: "Router Hub", files: 44, code: 12, loc: 4738, role: "Front-door operating system: routes every task through PSP-First Gate, 20 playbooks, 30 principles, worker.md, watch-pr, and worktree-audit.sh.", depends_on: ["skills/product-strategy-philosophy", "skills/spec-prd", "skills/architect", "skills/ux-design", "skills/security-auditor", "skills/system-atlas", "skills/investigate", "skills/orchestrate", "skills/verify", "skills/unslop", "skills/compound", "skills/communicate", "docs/harness"], used_by: ["(root)", "docs/harness"], entry: "skills/jstack-mode/SKILL.md" },
+  { name: "skills/formal-verification", layer: "Domain Specialist", files: 498, code: 80, loc: 19272, role: "TLA+ (TLC) & Lean 4 formal verification skill plus bundled statechart-to-Mermaid compiler and property-tested corpus.", depends_on: [], used_by: ["(root)"], entry: "skills/formal-verification/SKILL.md" },
+  { name: "skills/system-atlas", layer: "Core Factory", files: 3, code: 1, loc: 640, role: "Defeats cognitive debt: read-only gather_facts.py (AST/import deps, cycles, external manifests, suppressions) + editorial HTML brief & PR review rules.", depends_on: [], used_by: ["skills/jstack-mode", "(root)"], entry: "skills/system-atlas/scripts/gather_facts.py" },
+  { name: "skills/cloud-dev-env", layer: "Core Factory", files: 5, code: 1, loc: 1035, role: "Cloud-agnostic Terraform/OpenTofu IaC for ephemeral VM/microVM & container sandboxes with env-ctl, Digital Twins, OIDC, write-only OTel, and SSH agent dispatch.", depends_on: [], used_by: ["(root)"], entry: "skills/cloud-dev-env/scripts/scaffold_cde.py" },
+  { name: "skills/verify", layer: "Core Factory", files: 4, code: 0, loc: 295, role: "7-mode empirical verification: CREATE/MAINTAIN verify-<app>, property/mutation/DST TDD, 7-question BENCHMARK, HOLDOUT-SCENARIOS, SWARM-QA, REPO-EVAL.", depends_on: [], used_by: ["skills/jstack-mode", "(root)"], entry: "skills/verify/SKILL.md" },
+  { name: "skills/orchestrate", layer: "Core Factory", files: 1, code: 0, loc: 135, role: "Topology-matched multi-agent parallelism (ARENA, SWARM, execution-proven INTERROGATE) with 3-tier cross-vendor fallback.", depends_on: [], used_by: ["skills/jstack-mode", "(root)"], entry: "skills/orchestrate/SKILL.md" },
+  { name: "skills/compound", layer: "Core Factory", files: 1, code: 0, loc: 120, role: "Compound engineering self-hardening: SHIFT-LEFT daily reflex, CORRECT mistake classes, REFLECT sessions, PRUNE-PROSE blinded ablation.", depends_on: [], used_by: ["skills/jstack-mode", "(root)"], entry: "skills/compound/SKILL.md" },
+  { name: "skills/unslop", layer: "Core Factory", files: 10, code: 5, loc: 4002, role: "Pre-review quality gate across PROSE (text-scanner.js), UI (css-audit.js), CODE (code-review.js, tech_debt_audit.py), and NO-COMMENTS (comment-auditor).", depends_on: [], used_by: ["skills/jstack-mode", "(root)"], entry: "skills/unslop/SKILL.md" },
+  { name: "skills/ux-design", layer: "Core Factory", files: 7, code: 3, loc: 4449, role: "Clean SaaS UI/UX DESIGN & CRITIQUE, Anti-AI-Slop Manifesto, 8 aesthetic systems, WCAG 2.2 AA, plus token_generator.py, design_audit.py, component_scaffold.py.", depends_on: [], used_by: ["skills/jstack-mode", "(root)"], entry: "skills/ux-design/SKILL.md" },
+  { name: "skills/architect", layer: "Core Factory", files: 10, code: 1, loc: 2634, role: "MICRO code boundaries & SYSTEM Stage 0-3 architecture, Type 1/2 door trade-offs, and ADR generator (generate_adr.py).", depends_on: [], used_by: ["skills/jstack-mode", "(root)"], entry: "skills/architect/SKILL.md" },
+  { name: "skills/security-auditor", layer: "Core Factory", files: 1, code: 0, loc: 680, role: "8-phase pentest covering secrets, OWASP 2025, RSC/Server Actions, OWASP Agentic ASI01-10 (delegated identities, write-only OTel, kill switches), MCP, RAG ACLs, IaC.", depends_on: [], used_by: ["skills/jstack-mode", "(root)"], entry: "skills/security-auditor/SKILL.md" },
+  { name: "skills/product-strategy-philosophy", layer: "Core Factory", files: 8, code: 0, loc: 1625, role: "CREATE, APPLY (L0->L3 Abstraction Laddering, 5-way Verdict + Tech Credit), and EVOLVE & AUDIT (PDRs, drift audits).", depends_on: [], used_by: ["skills/jstack-mode", "(root)"], entry: "skills/product-strategy-philosophy/SKILL.md" },
+  { name: "skills/spec-prd", layer: "Core Factory", files: 7, code: 0, loc: 1420, role: "REFRAME vocabulary, SHARPEN prompt deepening, SPEC vertical-slice PRDs + feature_list.json + Holdout Scenarios, and PLAN.", depends_on: [], used_by: ["skills/jstack-mode", "(root)"], entry: "skills/spec-prd/SKILL.md" },
+  { name: "skills/investigate", layer: "Core Factory", files: 1, code: 0, loc: 100, role: "Read-only HOW, WHY, TEACH (progressive <=6-box diagrams), BLAST-RADIUS (5-level executed proof ladder), and RECALL.", depends_on: [], used_by: ["skills/jstack-mode", "(root)"], entry: "skills/investigate/SKILL.md" },
+  { name: "skills/communicate", layer: "Core Factory", files: 3, code: 1, loc: 130, role: "Plain-English async CATCH-UP (+ optional slide video), append-only show-me-your-work TSV TRAIL (scripts/log.sh), and Diataxis/STE DOCS.", depends_on: [], used_by: ["skills/jstack-mode", "(root)"], entry: "skills/communicate/SKILL.md" },
+  { name: "skills/ai-native-organization", layer: "Core Factory", files: 8, code: 0, loc: 1342, role: "5-Step AI Maturity Ladder, 11 Swappable Factory Primitives, org topology, bifurcated FinOps, and 25+ company case studies.", depends_on: [], used_by: ["(root)"], entry: "skills/ai-native-organization/SKILL.md" },
+  { name: "skills/task-as-code", layer: "Core Factory", files: 7, code: 3, loc: 3986, role: "Reusable, keyless Python SDK builder for disjoint parallel work shards with scaffold & validate scripts.", depends_on: [], used_by: ["(root)"], entry: "skills/task-as-code/SKILL.md" },
+  { name: "skills/chrome-developer", layer: "Domain Specialist", files: 17, code: 8, loc: 5533, role: "Chrome MV3 extensions, WebGPU/WebNN/Wasm 3.0, Chrome Built-in AI, IndexedDB/PGlite, and runnable demos.", depends_on: [], used_by: ["(root)"], entry: "skills/chrome-developer/SKILL.md" },
+  { name: "skills/machine-learning-engineer", layer: "Domain Specialist", files: 9, code: 4, loc: 4221, role: "Tabular ML, PyTorch 2.x, LoRA/GRPO/RLVR, MLflow 3.x, vLLM/SGLang serving + 4 Python training/eval scripts.", depends_on: [], used_by: ["(root)"], entry: "skills/machine-learning-engineer/SKILL.md" },
+  { name: "skills/llm-agent-architect", layer: "Domain Specialist", files: 6, code: 0, loc: 1788, role: "Production LLM & agent platform architecture: prompt caching, RAG, MCP/A2A, durable execution, OTel GenAI + pass^k evals.", depends_on: [], used_by: ["(root)"], entry: "skills/llm-agent-architect/SKILL.md" },
+  { name: "skills/prompt-engineering", layer: "Domain Specialist", files: 3, code: 0, loc: 759, role: "Structured outputs, cache-friendly prefixes, reasoning vs. standard models, injection defense, DSPy/GEPA optimization.", depends_on: [], used_by: ["(root)"], entry: "skills/prompt-engineering/SKILL.md" },
+  { name: "docs/harness", layer: "Portability", files: 1, code: 0, loc: 67, role: "Capability & multi-model dispatch mapping across 7 ADEs (Antigravity, Claude Code, Cursor, Codex, OpenCode, Gemini CLI, Windsurf).", depends_on: ["skills/jstack-mode"], used_by: ["skills/jstack-mode", "(root)"], entry: "docs/harness/README.md" },
+  { name: "scripts", layer: "CI Gate", files: 1, code: 1, loc: 280, role: "Authoritative deterministic repo validator (validate-jstack.mjs) run locally and in .github/workflows/validate.yml.", depends_on: [], used_by: ["(root)"], entry: "scripts/validate-jstack.mjs" },
+  { name: "(root)", layer: "Governance", files: 6, code: 0, loc: 245, role: "Repository entry points: README.md, PSP.md, AGENTS.md, plugin.json, LICENSE, .gitignore.", depends_on: ["skills/jstack-mode", "skills/system-atlas", "docs/harness", "scripts"], used_by: [], entry: "PSP.md" }
+];
+
 const ROUTES = [
   { cat: "pm", name: "product-strategy", kind: "Playbook", desc: "Create, evolve, or stress-test a Product Strategy Philosophy (docs/psp/).", prompt: "Use jstack-mode (playbooks/product-strategy.md) to create a Product Strategy Philosophy with Anti-Goals, Even-Over trade-offs, and UX Smell Tests." },
   { cat: "pm", name: "product-triage", kind: "Playbook", desc: "L0→L3 Abstraction Laddering, 5-way Verdict + Tech Credit deferral lens, or bug intake.", prompt: "Use jstack-mode (playbooks/product-triage.md) to triage this request against our PSP, climbing L0->L3 and evaluating Tech Credit." },
@@ -461,7 +649,7 @@ const ROUTES = [
   { cat: "eng", name: "prototype", kind: "Playbook", desc: "Single self-contained HTML mockup (zero local server, CDNs allowed, ≥3 variants, localStorage + Reset).", prompt: "Use jstack-mode (playbooks/prototype.md) to build a single self-contained HTML prototype with at least 3 genuinely distinct variants, persistent state, and a Reset button." },
   { cat: "eng", name: "feature", kind: "Playbook", desc: "PSP gate, Evidence-Before-Edit, Restart-on-Divergence, Shift-Left, and live verification.", prompt: "Use jstack-mode (playbooks/feature.md) to build this slice: declare the proof artifact before editing, verify on the real surface, and open a clean PR." },
   { cat: "eng", name: "investigation (TEACH & BLAST-RADIUS)", kind: "Playbook", desc: "Progressive ≤6-box mental-model walkthroughs and executed proof of the one load-bearing safety fact.", prompt: "Use investigate in TEACH + BLAST-RADIUS mode so I can explain this subsystem's data flow, invariants, and rollback path in 60 seconds." },
-  { cat: "factory", name: "system-atlas (BRIEF & PR-REVIEW)", kind: "Skill", desc: "Run gather_facts.py and author a crisp editorial Repo Architecture Brief or Per-PR Review Surface.", prompt: "Use system-atlas to run gather_facts.py and update docs/factory-cockpit.html (or author .audit/pr-review.html) with real architecture flows, proofs, and zero empty tables." },
+  { cat: "factory", name: "system-atlas (BRIEF & PR-REVIEW)", kind: "Skill", desc: "Run gather_facts.py and author visual architecture diagrams, dependency breakdown, and editorial brief or PR review surface.", prompt: "Use system-atlas to run gather_facts.py and update docs/factory-cockpit.html (or author .audit/pr-review.html) with visual architecture diagrams, dependency breakdown, and proofs." },
   { cat: "factory", name: "cloud-dev-env & factory-run", kind: "Skill / Playbook", desc: "Ephemeral Terraform VM/container sandboxes + env-ctl + Digital Twins + OTel/kill switches + Holdouts.", prompt: "Use cloud-dev-env to scaffold a cloud-agnostic Terraform CDE with env-ctl, OIDC identity, egress allowlist, and SSH agent dispatch." },
   { cat: "factory", name: "compound (SHIFT-LEFT & PRUNE-PROSE)", kind: "Skill", desc: "Turn any single review correction into a permanent type/lint/test now, and ablate bloated AGENTS.md.", prompt: "Shift left: use compound (SHIFT-LEFT mode) to turn the correction I just gave into a mechanical check and delete any duplicate prose." },
   { cat: "factory", name: "verify (SWARM-QA & REPO-EVAL)", kind: "Skill", desc: "verify-<app> harnesses, property/mutation/DST tests, Holdout Scenarios, Swarm QA, and real Repo Evals.", prompt: "Use verify (REPO-EVAL mode) to build a 5-ticket eval suite from real git history so we can grade models and skills on this repo." },
@@ -493,6 +681,7 @@ const store = {
 let state = store.load();
 state.audit = state.audit || {};
 state.tab = state.tab || "arch";
+state.selectedMod = state.selectedMod || "skills/jstack-mode";
 
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -527,6 +716,56 @@ function showTab(id) {
 tabs.forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
 jump.addEventListener("change", () => showTab(jump.value));
 showTab(state.tab);
+
+// Interactive Module & Dependency Explorer
+function selectModule(name) {
+  if (!MODULES.some(m => m.name === name)) return;
+  state.selectedMod = name;
+  store.save(state);
+  renderModList();
+  renderModDetail();
+}
+
+function renderModDetail() {
+  const m = MODULES.find(x => x.name === state.selectedMod) || MODULES[0];
+  const box = document.getElementById("mod-detail");
+  const depPills = m.depends_on.length
+    ? m.depends_on.map(d => `<button type="button" class="dep-link" data-jump-mod="${esc(d)}">${esc(d)}</button>`).join("")
+    : `<span class="muted">None (leaf module — zero sibling imports)</span>`;
+  const usedPills = m.used_by.length
+    ? m.used_by.map(u => `<button type="button" class="dep-link" data-jump-mod="${esc(u)}">${esc(u)}</button>`).join("")
+    : `<span class="muted">Top-level entry point</span>`;
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h3 style="margin:0"><code>${esc(m.name)}</code></h3>
+      <span class="pill info">${esc(m.layer)}</span>
+    </div>
+    <p style="margin-top:10px">${esc(m.role)}</p>
+    <p class="muted" style="font-size:14px"><strong>Footprint:</strong> ${m.files} files · ${m.code} code files · ${m.loc.toLocaleString()} LOC · Fan-out: <strong>${m.depends_on.length}</strong> · Fan-in: <strong>${m.used_by.length}</strong></p>
+    <p class="muted" style="font-size:14px"><strong>Entry point:</strong> <code>${esc(m.entry)}</code></p>
+    <h4 style="margin:14px 0 6px;font-size:14px;color:var(--muted)">DEPENDS ON (OUTGOING: ${m.depends_on.length})</h4>
+    <div>${depPills}</div>
+    <h4 style="margin:14px 0 6px;font-size:14px;color:var(--muted)">USED BY (INCOMING: ${m.used_by.length})</h4>
+    <div>${usedPills}</div>
+  `;
+  box.querySelectorAll("[data-jump-mod]").forEach(btn => btn.addEventListener("click", () => selectModule(btn.dataset.jumpMod)));
+}
+
+function renderModList() {
+  const q = (document.getElementById("mod-search").value || "").trim().toLowerCase();
+  const filtered = MODULES.filter(m => !q || (m.name + " " + m.layer + " " + m.role).toLowerCase().includes(q));
+  const list = document.getElementById("mod-list");
+  list.innerHTML = filtered.map(m => `
+    <button type="button" class="mod-btn" data-mod="${esc(m.name)}" aria-current="${m.name === state.selectedMod ? "true" : "false"}">
+      <span><strong><code>${esc(m.name)}</code></strong><br><span class="muted" style="font-size:13px">${esc(m.layer)} · ${m.files}f · ${m.loc.toLocaleString()} LOC</span></span>
+      <span class="pill ${m.depends_on.length > 5 ? "info" : "good"}">out ${m.depends_on.length} · in ${m.used_by.length}</span>
+    </button>
+  `).join("") || `<p class="muted">No matching modules.</p>`;
+  list.querySelectorAll(".mod-btn").forEach(btn => btn.addEventListener("click", () => selectModule(btn.dataset.mod)));
+}
+document.getElementById("mod-search").addEventListener("input", renderModList);
+renderModList();
+renderModDetail();
 
 // Router
 let activeCat = "all";
@@ -587,9 +826,11 @@ renderAudit();
 // Reset
 document.getElementById("reset-btn").addEventListener("click", () => {
   store.clear();
-  state = { audit: {}, tab: "arch", theme: null };
+  state = { audit: {}, tab: "arch", theme: null, selectedMod: "skills/jstack-mode" };
   applyTheme(null);
   showTab("arch");
+  renderModList();
+  renderModDetail();
   renderAudit();
 });
 </script>
