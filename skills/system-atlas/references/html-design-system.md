@@ -23,11 +23,12 @@ Use this craft bar whenever authoring a **Repo Architecture & Factory Brief** (`
 ## Required Components to Include
 
 ### For Repo Factory Briefs (`docs/factory-cockpit.html`)
-- **Executive Header & Key Metrics (3–4 real, grounded numbers only)** — e.g., active guardrails, real suppression count, verified skills/modules, last milestone.
-- **Tab 1 — Architecture & How It Works:** Real end-to-end flow diagram (how data, requests, or workflows actually move through the system), bounded modules with real responsibilities and `file:line` pointers, and **Key Architectural Trade-offs** (*why* it's built this way).
-- **Tab 2 — Recent Updates & Why:** Plain-English digest of recent PRs/commits (*what changed for users/engineers, what was shifted left, what was cut*).
-- **Tab 3 — Lints, Guardrails & Factory Posture:** What mechanical checks actually run today, exact lint/type suppressions (or confirmed zero), honest **Gaps & Next Shift-Left Actions**, and how this repo connects to the `jstack` loop.
-- **Tab 4 — Visual / Functional Reality & 2 AM Ownership:** Real UI captures/mockups or core user journeys (only when applicable) + interactive **2 AM Cognitive-Ownership Checklist** persisted in `localStorage` with **Reset / Clear State**.
+- **Executive Header & Key Metrics (3–4 real, grounded numbers only)** — e.g., active guardrails, real suppression count, verified skills/modules, coupling/cycles, CI status.
+- **Tab 1 — Architecture Diagrams & How It Works:** Visual **System Architecture Diagram** (Mermaid CDN with crisp inline SVG fallback so it renders cleanly both online and offline), end-to-end workflow/request flow diagram, real repository boundaries with `file:line` pointers, and **Key Architectural Trade-offs** (*why* it's built this way).
+- **Tab 2 — Dependencies & Coupling Breakdown:** Visual **Module Dependency Graph** (Mermaid CDN + SVG/structured fallback), interactive clickable module explorer showing **Depends On (outgoing)**, **Used By (incoming)**, fan-in/fan-out, circular-dependency audit, and **External & Toolchain Dependencies** parsed from real manifests (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `*.tf`).
+- **Tab 3 — Recent Updates & Why:** Plain-English digest of recent PRs/commits (*what changed for users/engineers, what was shifted left, what was cut*).
+- **Tab 4 — Lints, Guardrails & Factory Posture:** What mechanical checks actually run today, exact lint/type suppressions (distinguishing intentional negative type tests from real suppressions), honest **Gaps & Next Shift-Left Actions**, and how this repo connects to the `jstack` loop.
+- **Tab 5 — Visual / Functional Reality & 2 AM Ownership:** Real UI captures/mockups or core user journeys (only when applicable) + interactive **2 AM Cognitive-Ownership Checklist** persisted in `localStorage` with **Reset / Clear State**.
 
 ### For Per-PR Interactive Review Surfaces (`.audit/pr-<slug>-review.html`)
 - **Blast-Radius Safety Fact** (from `investigate` `BLAST-RADIUS` — executed proof, never vague assertions).

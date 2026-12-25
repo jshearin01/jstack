@@ -173,6 +173,9 @@ if (existsSync(modePath)) {
     if (!cockpitHtml.includes("localStorage") || !/Reset\s*\/\s*Clear/i.test(cockpitHtml)) {
       errors.push("docs/factory-cockpit.html must include localStorage persistence and a Reset / Clear control");
     }
+    if (!cockpitHtml.includes("<svg") || !cockpitHtml.includes("dep-explorer")) {
+      errors.push("docs/factory-cockpit.html must include visual SVG architecture/dependency diagrams and an interactive dependency breakdown");
+    }
     const { Script } = await import("node:vm");
     for (const [, code] of cockpitHtml.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
       if (code.trim()) {
