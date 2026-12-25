@@ -1,0 +1,42 @@
+# AGENTS.md — `jstack`
+
+Read [`PSP.md`](PSP.md) before adding skills, changing playbooks, or reshaping contracts. Keep this file concise (~80 lines); put enforceable rules in [`scripts/validate-jstack.mjs`](scripts/validate-jstack.mjs), not prose.
+
+## Repository Map
+
+- `skills/jstack-mode/` — Front-door router (`SKILL.md`), subagent rules (`worker.md`), 30 principles (`principles/`), 20 playbooks (`playbooks/`), `scripts/watch-pr/`, `scripts/worktree-audit.sh`.
+- `skills/<skill>/` — 21 total ADE-agnostic Open Agent Skills (16 core factory + 5 domain specialists).
+- `agents/jstack-agent.md` — Portable delegate subagent contract.
+- `docs/harness/README.md` — Capability mapping across 7 ADEs.
+- `docs/factory-cockpit.html` — Agent-authored editorial Architecture & Factory Brief (update only on meaningful architectural, functional, or guardrail PRs).
+- `scripts/validate-jstack.mjs` — Authoritative deterministic repo validator (runs locally and in `.github/workflows/validate.yml`).
+- `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` — Synchronized plugin manifests.
+
+## Verification Commands (Cold-Start)
+
+```bash
+# Primary repo gate (must exit 0 before every commit/PR)
+node scripts/validate-jstack.mjs
+
+# Fact collector smoke check
+python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode repo > /dev/null
+```
+
+## Rule-to-Enforcer Table
+
+| Rule | Mechanical Enforcer |
+|---|---|
+| Skill folder matches YAML `name:` & valid frontmatter | `scripts/validate-jstack.mjs` (§1) |
+| All 3 plugin manifests share version & pointers | `scripts/validate-jstack.mjs` (§2) |
+| All internal relative markdown links resolve | `scripts/validate-jstack.mjs` (§3) |
+| All playbooks & principles indexed in `jstack-mode/SKILL.md` | `scripts/validate-jstack.mjs` (§4) |
+| Prototype contract (single HTML, zero local server, ≥3 variants, persistence + Reset) | `scripts/validate-jstack.mjs` (§4) |
+| Zero `pstack`/`poteto`/Cursor-only leaks in `skills/` & `agents/` | `scripts/validate-jstack.mjs` (§5) |
+| All Python/JS/Bash scripts parse cleanly without `__pycache__` | `scripts/validate-jstack.mjs` (§6) + `.gitignore` |
+| Every PR passes CI automatically | `.github/workflows/validate.yml` |
+
+## Irreducible Judgment Calls
+
+- Prefer adding a mode to an existing skill over creating a new top-level skill (see `PSP.md` Anti-Goals).
+- Keep all prose concise, active, and free of AI fluff (`skills/unslop/SKILL.md` `PROSE` mode).
+- Store per-PR interactive review surfaces and decision trails under `.audit/` (gitignored).
