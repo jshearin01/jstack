@@ -208,14 +208,14 @@ tbody tr:last-child td { border-bottom: 0; }
       <div class="metric-d">Antigravity, Claude Code, Cursor, Codex, OpenCode, Gemini CLI, Windsurf</div>
     </div>
     <div class="metric">
-      <div class="metric-v">2 real</div>
-      <div class="metric-l">Code Suppressions</div>
-      <div class="metric-d">4 other <code>@ts-expect-error</code> lines are intentional negative type proofs</div>
+      <div class="metric-v">1 real</div>
+      <div class="metric-l">Code Suppression</div>
+      <div class="metric-d">4 <code>@ts-expect-error</code> lines are intentional negative type proofs; <code>noqa</code> shifted left</div>
     </div>
     <div class="metric">
-      <div class="metric-v">1 gap</div>
-      <div class="metric-l">Missing GitHub CI</div>
-      <div class="metric-d"><code>validate-jstack.mjs</code> passes locally; needs <code>.github/workflows/</code></div>
+      <div class="metric-v">CI Active</div>
+      <div class="metric-l">GitHub Actions Gate</div>
+      <div class="metric-d"><code>.github/workflows/validate.yml</code> runs on every push &amp; PR</div>
     </div>
   </div>
 
@@ -223,7 +223,7 @@ tbody tr:last-child td { border-bottom: 0; }
   <div class="panel" data-panel="arch">
     <section class="sec">
       <h2>The End-to-End jstack Software Factory Loop</h2>
-      <p>Every non-trivial task enters through <code>skills/jstack-mode/SKILL.md</code>, which enforces a <strong>PSP-First Gate</strong>, matches one of 20 playbooks, delegates isolated work via <code>agents/jstack-agent.md</code> + <code>worker.md</code>, and refuses to treat compilation or prose as proof.</p>
+      <p>Every non-trivial task enters through <code>skills/jstack-mode/SKILL.md</code>, which enforces a <strong>PSP-First Gate</strong> (dogfooded via <code>PSP.md</code>), matches one of 20 playbooks, delegates isolated work via <code>agents/jstack-agent.md</code> + <code>worker.md</code>, and refuses to treat compilation or prose as proof.</p>
       <div class="flow">
         <div class="node node-accent">
           <div class="node-l">1. Strategy &amp; Shape</div>
@@ -253,12 +253,12 @@ tbody tr:last-child td { border-bottom: 0; }
         <table>
           <thead><tr><th>Path</th><th>Role</th><th>Why It Is Shaped This Way</th></tr></thead>
           <tbody>
+            <tr><td><code>PSP.md</code> &amp; <code>AGENTS.md</code></td><td>Dogfooded Product Strategy Philosophy + concise ~45-line agent repo map &amp; Rule-to-Enforcer table</td><td>Enforces jstack's own PSP-First Gate and keeps root prose tiny by pairing every rule with its mechanical enforcer.</td></tr>
             <tr><td><code>skills/jstack-mode/</code></td><td>Front-door operating system: <code>SKILL.md</code>, <code>worker.md</code>, 4 principle files (30 principles), 20 playbooks, <code>scripts/watch-pr/</code>, <code>scripts/worktree-audit.sh</code></td><td>Single entry point so any ADE loads one router first and pulls sibling skills strictly on demand (progressive disclosure).</td></tr>
             <tr><td><code>skills/&lt;skill&gt;/</code></td><td>15 additional core factory skills + 5 domain specialists (<code>llm-agent-architect</code>, <code>prompt-engineering</code>, <code>machine-learning-engineer</code>, <code>chrome-developer</code>, <code>formal-verification</code>)</td><td>Flat Open Agent Skills layout symlinkable into <code>.agents/skills</code> or <code>~/.agents/skills</code> with zero generated duplicate trees.</td></tr>
             <tr><td><code>agents/jstack-agent.md</code></td><td>Portable delegate subagent contract</td><td>Reads <code>worker.md</code> and <code>jstack-mode/SKILL.md</code> on kickoff without hardcoding vendor model slugs; resolves tiers from <code>~/.config/jstack/models.yaml</code>.</td></tr>
             <tr><td><code>docs/harness/README.md</code></td><td>7-ADE capability &amp; multi-model dispatch mapping</td><td>Maps neutral primitives (subagents, worktrees, cron, headless cross-vendor CLIs) to Antigravity, Claude Code, Cursor, Codex, OpenCode, Gemini CLI, and Windsurf.</td></tr>
-            <tr><td><code>plugin.json</code> &amp; <code>.{claude,cursor}-plugin/</code></td><td>Synchronized package manifests pointing at <code>./skills/</code> and <code>./agents/</code></td><td>Native plugin discovery for Claude Code and Cursor while staying 100% open-standard for every other harness.</td></tr>
-            <tr><td><code>scripts/validate-jstack.mjs</code></td><td>Single deterministic repository gate</td><td>Mechanically verifies frontmatter parity, manifest version sync, all internal markdown links, playbook/principle indexing, script AST syntax, prototype rules, and zero legacy leaks.</td></tr>
+            <tr><td><code>scripts/validate-jstack.mjs</code> &amp; <code>.github/workflows/validate.yml</code></td><td>Deterministic repository gate + GitHub Actions CI</td><td>Mechanically verifies frontmatter parity, manifest version sync, all internal markdown links, playbook/principle indexing, script AST syntax, HTML inline JS syntax, prototype rules, and zero legacy leaks on every push and PR.</td></tr>
           </tbody>
         </table>
       </div>
@@ -293,7 +293,15 @@ tbody tr:last-child td { border-bottom: 0; }
       <h2>Recent Evolution (What Changed, Why, and What Got Shifted Left)</h2>
       <div class="rows">
         <div class="row">
-          <div class="row-lead">Dec 25, 2026<br><span class="pill info">Current</span></div>
+          <div class="row-lead">Dec 25, 2026<br><span class="pill good">Dogfood PR</span></div>
+          <div>
+            <div class="row-title">Dogfooded <code>jstack</code> on <code>jstack</code>: added <code>PSP.md</code>, <code>AGENTS.md</code>, GitHub Actions CI, and shifted left <code>noqa</code></div>
+            <div class="row-detail">Closed the exact gaps flagged by our own brief: added <code>.github/workflows/validate.yml</code>, added inline HTML JS syntax verification to <code>validate-jstack.mjs</code>, replaced <code># noqa: F401</code> in <code>neural_network_training.py</code> with <code>importlib.util.find_spec</code>, ignored <code>.audit/</code>, and shipped via a clean PR.</div>
+          </div>
+          <div class="row-meta">Layer 6 CI closed</div>
+        </div>
+        <div class="row">
+          <div class="row-lead">Dec 25, 2026<br><code>eb7d175</code></div>
           <div>
             <div class="row-title">Pivoted <code>system-atlas</code> from shallow Python HTML generation to agent-authored editorial briefs</div>
             <div class="row-detail">Deleted <code>generate_cockpit.py</code>, <code>generate_pr_review.py</code>, and manual <code>.jstack/factory-metrics.json</code> boilerplate after dogfooding showed regex file-counting produced empty tables and noisy PR diffs. Replaced with read-only <code>gather_facts.py</code> + editorial HTML design guide + this hand-authored brief.</div>
@@ -340,15 +348,16 @@ tbody tr:last-child td { border-bottom: 0; }
   <div class="panel" data-panel="guardrails" hidden>
     <section class="sec">
       <h2>What Is Mechanically Enforced Right Now</h2>
-      <p>Run <code>node scripts/validate-jstack.mjs</code> locally after any edit. Every check below executes deterministically in under 2 seconds:</p>
+      <p>Every check below runs locally via <code>node scripts/validate-jstack.mjs</code> and automatically in GitHub Actions (<code>.github/workflows/validate.yml</code>) on every push and PR:</p>
       <div class="tbl">
         <table>
           <thead><tr><th>Check Layer</th><th>Exact Enforcer</th><th>What It Prevents</th></tr></thead>
           <tbody>
+            <tr><td><span class="pill good">Active</span> GitHub Actions CI</td><td><code>.github/workflows/validate.yml</code></td><td>Merging broken links, manifest drift, script syntax regressions, or broken inline JS on PRs.</td></tr>
             <tr><td><span class="pill good">Active</span> Skill &amp; Manifest Parity</td><td><code>scripts/validate-jstack.mjs</code></td><td>Mismatched folder vs. YAML <code>name:</code>, missing frontmatter, drifted versions across <code>plugin.json</code>, <code>.claude-plugin/</code>, and <code>.cursor-plugin/</code>.</td></tr>
-            <tr><td><span class="pill good">Active</span> Link &amp; Index Integrity</td><td><code>scripts/validate-jstack.mjs</code></td><td>Broken relative markdown links across 110+ docs, unindexed playbooks or principles in <code>jstack-mode/SKILL.md</code>.</td></tr>
-            <tr><td><span class="pill good">Active</span> Anti-Leak &amp; Contract Gates</td><td><code>scripts/validate-jstack.mjs</code></td><td>Leftover <code>pstack</code>/<code>poteto</code>/Cursor-only tool leaks; missing single-HTML / zero-local-server / ≥3-variant / persistence rules in <code>prototype.md</code>.</td></tr>
-            <tr><td><span class="pill good">Active</span> Script Syntax (Zero Bytecode)</td><td><code>python3 -B ast.parse()</code> · <code>node --check</code> · <code>bash -n</code></td><td>Syntax errors across all bundled Python, JavaScript, and Bash helpers without polluting the tree with <code>__pycache__</code>.</td></tr>
+            <tr><td><span class="pill good">Active</span> Link &amp; Index Integrity</td><td><code>scripts/validate-jstack.mjs</code></td><td>Broken relative markdown links across 115+ docs (including <code>PSP.md</code> &amp; <code>AGENTS.md</code>), unindexed playbooks or principles in <code>jstack-mode/SKILL.md</code>.</td></tr>
+            <tr><td><span class="pill good">Active</span> Anti-Leak &amp; Contract Gates</td><td><code>scripts/validate-jstack.mjs</code></td><td>Leftover <code>pstack</code>/<code>poteto</code>/Cursor-only leaks; missing prototype rules; broken inline <code>&lt;script&gt;</code> JS inside <code>docs/factory-cockpit.html</code>.</td></tr>
+            <tr><td><span class="pill good">Active</span> Script Syntax (Zero Bytecode)</td><td><code>python3 -B ast.parse()</code> · <code>node --check</code> · <code>bash -n</code></td><td>Syntax errors across all bundled Python, JavaScript, and Bash helpers without polluting git with <code>__pycache__</code>.</td></tr>
             <tr><td><span class="pill good">Active</span> Negative Type Proofs</td><td><code>skills/jstack-mode/scripts/watch-pr/types.compile.ts</code></td><td>4 intentional <code>@ts-expect-error</code> assertions proving illegal PR readiness states fail to compile in TypeScript.</td></tr>
           </tbody>
         </table>
@@ -357,25 +366,23 @@ tbody tr:last-child td { border-bottom: 0; }
 
     <section class="sec">
       <h2>Actual Code Suppressions Found by <code>gather_facts.py</code></h2>
-      <p class="muted">Out of 6 regex hits across 664 files, 4 are positive negative-type tests in <code>types.compile.ts</code>. Only <strong>2 real script suppressions</strong> exist:</p>
+      <p class="muted">Out of 5 regex hits across the repo, 4 are positive negative-type tests in <code>types.compile.ts</code>. Only <strong>1 real script suppression</strong> remains:</p>
       <div class="tbl">
         <table>
           <thead><tr><th>Location</th><th>Token</th><th>Assessment</th></tr></thead>
           <tbody>
-            <tr><td><code>skills/machine-learning-engineer/scripts/neural_network_training.py:466</code></td><td><code># noqa: F401</code></td><td>Benign optional dependency probe (<code>import bitsandbytes</code>). Could be replaced with <code>importlib.util.find_spec("bitsandbytes")</code>.</td></tr>
-            <tr><td><code>skills/ux-design/scripts/component_scaffold.py:69</code></td><td><code># type: ignore</code></td><td>Dynamic sibling script import (<code>import token_generator</code>) for standalone CLI invocation. Low risk, worth keeping or typing cleanly.</td></tr>
+            <tr><td><code>skills/ux-design/scripts/component_scaffold.py:69</code></td><td><code># type: ignore</code></td><td>Dynamic sibling script import (<code>import token_generator</code>) for standalone CLI invocation. Acceptable and isolated.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section class="sec">
-      <h2>Honest Gaps &amp; Next High-Leverage Shift-Left Moves</h2>
+      <h2>Remaining Shift-Left Opportunities</h2>
       <div class="callout tone-warn">
-        <div class="callout-lead">Top 3 Real Improvements Left for jstack Itself</div>
+        <div class="callout-lead">Next High-Leverage Moves for jstack</div>
         <ol style="margin-bottom:0">
-          <li><strong>Add GitHub Actions CI (<code>.github/workflows/validate.yml</code>):</strong> Right now <code>validate-jstack.mjs</code> runs locally when invoked, not automatically on GitHub pushes/PRs. Adding a 15-line workflow closes Layer 6 completely.</li>
-          <li><strong>Build a 5-Task <code>REPO-EVAL</code> Suite for <code>jstack</code> Skills:</strong> Use <code>playbooks/skill-and-eval.md</code> Track C to measure whether our core skills measurably lift pass rates across frontier models and ablate any prose that doesn't pull its weight.</li>
+          <li><strong>Build a 5-Task <code>REPO-EVAL</code> Suite for <code>jstack</code> Skills:</strong> Use <code>playbooks/skill-and-eval.md</code> Track C to measure whether core skills measurably lift pass rates across frontier models and ablate any prose that doesn't earn its tokens.</li>
           <li><strong>Unlink the GitHub Fork Network (optional):</strong> In GitHub Repo Settings → Danger Zone → <em>Leave fork network</em> so <code>jshearin01/jstack</code> stands as a first-class standalone repository.</li>
         </ol>
       </div>
