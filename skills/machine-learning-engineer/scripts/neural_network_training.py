@@ -463,7 +463,10 @@ def finetune_qlora(
     Avoids double-wrapping PEFT and reloads unquantized bf16 base weights before merging.
     """
     try:
-        import bitsandbytes  # noqa: F401
+        import importlib.util
+
+        if importlib.util.find_spec("bitsandbytes") is None:
+            raise ImportError("No module named 'bitsandbytes'")
         from datasets import load_dataset
         from peft import LoraConfig, PeftModel
         from transformers import (

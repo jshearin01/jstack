@@ -1,0 +1,36 @@
+name: Validate jstack
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run jstack repository validator
+        run: node scripts/validate-jstack.mjs
+
+      - name: Smoke-test system-atlas fact collector
+        run: |
+          python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode repo > /dev/null
+          python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode pr --base HEAD > /dev/null
