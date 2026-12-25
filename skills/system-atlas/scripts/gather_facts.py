@@ -189,9 +189,11 @@ def gather_repo_facts(repo: Path, max_modules: int) -> dict[str, Any]:
     suppressions: list[dict[str, Any]] = []
     root_agent_docs: list[dict[str, Any]] = []
     modules: dict[str, dict[str, Any]] = defaultdict(
-        lambda: {"files": 0, "code_files": 0, "doc_files": 0, "loc": 0, "suppressions": 0}
+        lambda: {"files": 0, "code_files": 0, "doc_files": 0, "loc": 0, "suppressions": 0, "scripts": []}
     )
     raw_edges: dict[tuple[str, str], int] = Counter()
+    file_edges: list[dict[str, str]] = []
+    seen_file_edges: set[tuple[str, str]] = set()
 
     all_rel_paths: list[Path] = []
     for root, dirs, files in os.walk(repo):
@@ -256,6 +258,8 @@ def gather_repo_facts(repo: Path, max_modules: int) -> dict[str, Any]:
         if is_code:
             lang_counts[ext] += 1
             m["code_files"] += 1
+            if ("/scripts/" in rel_str or rel_str.startswith("scripts/")) and "/test/" not in rel_str and len(m["scripts"]) < 15:
+                m["scripts"].append(rel_str)
         elif is_doc:
             m["doc_files"] += 1
 
@@ -319,6 +323,10 @@ def gather_repo_facts(repo: Path, max_modules: int) -> dict[str, Any]:
                         target_mod = cand_mod
             if target_mod and target_mod != mod:
                 raw_edges[(mod, target_mod)] += 1
+                edge_key = (rel_str, target_mod)
+                if edge_key not in seen_file_edges and len(file_edges) < 250:
+                    seen_file_edges.add(edge_key)
+                    file_edges.append({"source_file": rel_str, "source_module": mod, "target_module": target_mod})
 
     # Rank modules and compute fan-in / fan-out
     sorted_mods = sorted(
@@ -345,6 +353,7 @@ def gather_repo_facts(repo: Path, max_modules: int) -> dict[str, Any]:
             "doc_files": info["doc_files"],
             "loc": info["loc"],
             "suppressions": info["suppressions"],
+            "scripts": info["scripts"],
             "fan_out": len(outgoing_map[name]),
             "fan_in": len(incoming_map[name]),
             "depends_on": outgoing_map[name],
@@ -374,6 +383,7 @@ def gather_repo_facts(repo: Path, max_modules: int) -> dict[str, Any]:
         "factory_artifacts": {k: v[:25] for k, v in factory_artifacts.items() if v},
         "modules": module_summary,
         "internal_edges": internal_edges[:80],
+        "file_edges": file_edges,
         "circular_dependencies": detect_cycles(internal_edges),
         "external_dependencies": parse_external_deps(repo, all_rel_paths),
         "suppression_count": len(suppressions),
