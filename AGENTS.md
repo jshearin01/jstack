@@ -35,8 +35,14 @@ python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode 
 | All Python/JS/Bash scripts parse cleanly without `__pycache__` | `scripts/validate-jstack.mjs` (§6) + `.gitignore` |
 | Every PR passes CI automatically | `.github/workflows/validate.yml` |
 
+## Default Workflow (`jstack-mode` Dogfooding)
+
+- Follow [`skills/jstack-mode/SKILL.md`](skills/jstack-mode/SKILL.md) by default on non-trivial changes: run a short model interview before locking open product, architectural, or UI trade-offs.
+- Before editing production UI (including `docs/factory-cockpit.html`), build a throwaway single-file HTML prototype under `prototypes/` (gitignored, zero local server, ≥3 variants, `localStorage` + Reset) and pause for the operator's pick.
+- **Human Merge Gate:** Open PRs and verify CI passes (`validate`), then **pause for explicit human approval before merging** unless the operator explicitly instructs auto-merge on that specific PR.
+
 ## Irreducible Judgment Calls
 
 - Prefer adding a mode to an existing skill over creating a new top-level skill (see `PSP.md` Anti-Goals).
 - Keep all prose concise, active, and free of AI fluff (`skills/unslop/SKILL.md` `PROSE` mode).
-- Store per-PR interactive review surfaces and decision trails under `.audit/` (gitignored).
+- Store per-PR interactive review surfaces and decision trails under `.audit/` (gitignored), and throwaway UI mockups under `prototypes/` (gitignored).
