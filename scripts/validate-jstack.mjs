@@ -119,6 +119,8 @@ if (versions.size > 1) {
 // 3. Validate relative Markdown links
 const mdFiles = [
   join(ROOT, "README.md"),
+  ...(existsSync(join(ROOT, "PSP.md")) ? [join(ROOT, "PSP.md")] : []),
+  ...(existsSync(join(ROOT, "AGENTS.md")) ? [join(ROOT, "AGENTS.md")] : []),
   ...walk(join(ROOT, "agents")).filter((p) => p.endsWith(".md")),
   ...walk(join(ROOT, "docs")).filter((p) => p.endsWith(".md")),
   ...walk(SKILLS_DIR).filter((p) => p.endsWith(".md") && !p.includes("/scripts/test/")),
@@ -170,6 +172,16 @@ if (existsSync(modePath)) {
     const cockpitHtml = readFileSync(cockpitPath, "utf8");
     if (!cockpitHtml.includes("localStorage") || !/Reset\s*\/\s*Clear/i.test(cockpitHtml)) {
       errors.push("docs/factory-cockpit.html must include localStorage persistence and a Reset / Clear control");
+    }
+    const { Script } = await import("node:vm");
+    for (const [, code] of cockpitHtml.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+      if (code.trim()) {
+        try {
+          new Script(code, { filename: "docs/factory-cockpit.html" });
+        } catch (err) {
+          errors.push(`Inline JS syntax error in docs/factory-cockpit.html: ${err.message}`);
+        }
+      }
     }
   }
   for (const relAsset of [
