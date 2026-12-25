@@ -173,10 +173,8 @@ if (existsSync(modePath)) {
     }
   }
   for (const relAsset of [
-    "skills/system-atlas/scripts/generate_cockpit.py",
-    "skills/system-atlas/scripts/generate_pr_review.py",
-    "skills/system-atlas/assets/factory-metrics.template.json",
-    ".jstack/factory-metrics.json",
+    "skills/system-atlas/scripts/gather_facts.py",
+    "skills/system-atlas/references/html-design-system.md",
   ]) {
     if (!existsSync(join(ROOT, relAsset))) {
       errors.push(`Missing required system-atlas asset: ${relAsset}`);

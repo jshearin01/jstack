@@ -17,9 +17,9 @@
      - `## Blast Radius` — Proven safety fact or external impact
      - `## Unresolved Assumptions` — Explicit list of assumptions about edge cases, auth, concurrency, or failure modes so reviewers inspect intent rather than skimming blindly
      - `## Verification` — Exact commands run + live surface / holdout scenario proof pointers (link long logs/tables in a file or PR comment instead of pasting)
-4. **Update Per-Repo Factory Cockpit & Generate PR Review Surface (Prevent Cognitive Debt):**
-   - Update `.jstack/factory-metrics.json` (initializing from `../../system-atlas/assets/factory-metrics.template.json` on the first PR) with this PR's short summary, holdout pass rate, and any new Shift-Left checks, Tech Credit deferrals, or Repo Eval scores — then regenerate `docs/factory-cockpit.html` via `../../system-atlas/SKILL.md` (`COCKPIT` mode) so the team always has an up-to-date glance of AI-native factory maturity, recent updates, live architecture, and lints.
-   - For non-trivial PRs (new subsystems, UI changes, schema/boundary edits, or >5 files changed), also run `../../system-atlas/SKILL.md` (`PR-REVIEW` mode) to emit a single self-contained `.html` review surface (e.g., `.audit/pr-<slug>-review.html`, gitignored) highlighting the architecture delta, captured visual/E2E proofs, blast-radius safety fact, and interactive `Unresolved Assumptions` triage (`Accept` / `Shift Left` / `Block`).
+4. **Author Comprehension Briefs (Prevent Cognitive Debt Without Diff Noise):**
+   - For non-trivial PRs (new subsystems, UI changes, schema/boundary edits, or >5 files changed), run `../../system-atlas/SKILL.md` (`PR-REVIEW` mode: `gather_facts.py --mode pr` → `.audit/pr-<slug>-review.html`, gitignored) so the reviewer sees only touched architecture boundaries, executed proofs, screenshots, and interactive `Unresolved Assumptions` triage (`Accept` / `Shift Left` / `Block`).
+   - Only when the PR meaningfully changes system architecture, core user flows, or lint/verification guardrails (skip tiny refactors/typos to keep PR diffs clean), update `docs/factory-cockpit.html` via `../../system-atlas/SKILL.md` (`BRIEF` mode).
 5. **Open ready for review:** Push the branch and create the PR via the repo's forge CLI (`gh pr create` by default; `draft: false` unless explicitly running a bounded draft-only intake automation).
 
-**Reply:** PR URL, commit list, verification receipts, paths to `docs/factory-cockpit.html` and the interactive `.html` PR review surface (when generated), and any open human review items.
+**Reply:** PR URL, commit list, verification receipts, paths to `.audit/pr-<slug>-review.html` (and `docs/factory-cockpit.html` if updated), and any open human review items.

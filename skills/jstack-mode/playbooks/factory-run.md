@@ -36,7 +36,7 @@ Declare operating mode upfront:
    - **Instant Andon Stop:** On an operator `"stop"` / `"hold"` order, immediately halt all writes across every worker, preserve state/artifacts, and report exact status.
 
 6. **Deliver Comprehension Surfaces, Compound & Tear Down:**
-   - Generate a **Per-PR Interactive Review Surface** (`../../system-atlas/SKILL.md` `PR-REVIEW` mode) for each PR, update `.jstack/factory-metrics.json`, and regenerate the repo's **Per-Repo Factory Cockpit** (`docs/factory-cockpit.html` via `COCKPIT` mode) so the team sees live AI-native maturity, recent PR updates, architecture, lints, and 2 AM ownership at a glance.
+   - Author a gitignored **Per-PR Interactive Review Surface** (`../../system-atlas/SKILL.md` `PR-REVIEW` mode) for each non-trivial PR, and update the repo's editorial **Architecture & Factory Brief** (`docs/factory-cockpit.html` via `BRIEF` mode) on meaningful architectural, functional, or guardrail milestones.
    - In `factory-stack` mode: stop at verified + green and deliver a `communicate` (`CATCH-UP` mode) decision brief with PR links, interactive review HTML paths, holdout satisfaction scores, and the cross-vendor `"Attention"` trail review.
    - In `factory-full` mode: land verified PRs via `playbooks/pr-delivery.md`, then deliver the `CATCH-UP` summary.
    - After merge/ship, update `docs/psp/07-assumptions-register.md` / `decisions/PDR-*` with observed outcomes, run `compound` (`SHIFT-LEFT` / `CORRECT` / `REFLECT`) on any recurring friction, and **destroy all ephemeral CDEs** (`tofu destroy`) while preserving `.audit/<slug>/` proof artifacts.

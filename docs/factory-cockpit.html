@@ -2,296 +2,496 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>jstack — AI-Native Factory Cockpit</title>
+<title>jstack — Architecture &amp; AI-Native Software Factory Brief</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 :root {
-  --bg: #f8f8f6; --surface: #ffffff; --surface-2: #f1f1ed; --text: #181816; --muted: #5c5c57; --faint: #84847c;
-  --border: #e0e0da; --border-strong: #c8c8c0; --accent: #1d5bbf; --accent-soft: #e8f0fc;
-  --good: #1b6b3a; --good-soft: #e7f4ec; --warn: #945d00; --warn-soft: #fcf3db;
-  --bad: #a62b17; --bad-soft: #fceae6; --code-bg: #f3f3ef;
+  --bg: #fbfbfa; --surface: #ffffff; --surface-2: #f3f3f1; --text: #1c1c1a; --muted: #5f5f5a; --faint: #85857f;
+  --border: #e2e2dd; --border-strong: #cfcfc8; --accent: #1f5fbf; --accent-soft: #e8f0fc;
+  --good: #1d6b3a; --good-soft: #e7f4ec; --warn: #945d00; --warn-soft: #fbf4dd; --bad: #9a3b12; --bad-soft: #fbeee6;
+  --code-bg: #f5f5f2;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #111110; --surface: #1a1a18; --surface-2: #242421; --text: #ededeb; --muted: #a6a69e; --faint: #7d7d76;
-  --border: #2e2e2a; --border-strong: #45453f; --accent: #7cb0ff; --accent-soft: #1a2942;
-  --good: #7bd49a; --good-soft: #162e1f; --warn: #f0c05a; --warn-soft: #332a14;
-  --bad: #f28b78; --bad-soft: #3b1c17; --code-bg: #1f1f1c;
+  --bg: #121211; --surface: #1a1a19; --surface-2: #232322; --text: #ececea; --muted: #a9a9a3; --faint: #8a8a84;
+  --border: #2e2e2c; --border-strong: #44443f; --accent: #7fb0ff; --accent-soft: #1b2a44;
+  --good: #7fd49b; --good-soft: #17301f; --warn: #f0c05a; --warn-soft: #332d17; --bad: #f0a27e; --bad-soft: #3a2218;
+  --code-bg: #1f1f1e;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111110; --surface: #1a1a18; --surface-2: #242421; --text: #ededeb; --muted: #a6a69e; --faint: #7d7d76;
-    --border: #2e2e2a; --border-strong: #45453f; --accent: #7cb0ff; --accent-soft: #1a2942;
-    --good: #7bd49a; --good-soft: #162e1f; --warn: #f0c05a; --warn-soft: #332a14;
-    --bad: #f28b78; --bad-soft: #3b1c17; --code-bg: #1f1f1c;
+    --bg: #121211; --surface: #1a1a19; --surface-2: #232322; --text: #ececea; --muted: #a9a9a3; --faint: #8a8a84;
+    --border: #2e2e2c; --border-strong: #44443f; --accent: #7fb0ff; --accent-soft: #1b2a44;
+    --good: #7fd49b; --good-soft: #17301f; --warn: #f0c05a; --warn-soft: #332d17; --bad: #f0a27e; --bad-soft: #3a2218;
+    --code-bg: #1f1f1e;
     color-scheme: dark;
   }
 }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; line-height: 1.56; }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 24px 20px 84px; }
-.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
-.top h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.015em; line-height: 1.2; }
-.meta { color: var(--muted); font-size: 14px; display: flex; gap: 12px; flex-wrap: wrap; }
-.actions { display: flex; gap: 8px; flex-wrap: wrap; }
-button { min-height: 36px; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
-button:hover { border-color: var(--accent); }
-.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.6; overflow-wrap: anywhere;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 80px; }
+
+/* Header */
+.top { display: flex; align-items: flex-start; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
+.top h1 { font-size: 31px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.015em; }
+.summary { color: var(--muted); margin: 0 0 8px; max-width: 800px; }
+.meta { color: var(--faint); font-size: 14px; display: flex; gap: 12px; flex-wrap: wrap; }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  min-height: 40px; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  font: inherit; font-size: 14.5px; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
 .btn-danger { color: var(--bad); border-color: var(--bad); }
-.nav { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--border); padding: 10px 0; margin: 16px 0 20px; display: flex; gap: 6px; flex-wrap: wrap; }
-.tab { border-radius: 999px; border: 1px solid var(--border); padding: 7px 14px; background: var(--surface); }
+
+/* Navigation */
+.nav { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 10px 0; margin: 16px 0 10px; border-bottom: 1px solid var(--border); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab {
+  min-height: 42px; padding: 7px 15px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap;
+}
 .tab[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.jump { display: none; }
+select, input[type="search"] {
+  width: 100%; min-height: 44px; font: inherit; font-size: 15.5px; padding: 9px 12px;
+  border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+}
+
+/* Layout & Sections */
 .panel[hidden] { display: none; }
-.hero-banner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; align-items: center; }
-@media (max-width: 820px) { .hero-banner { grid-template-columns: 1fr; } }
-.score-big { font-size: 40px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-.bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 8px; border: 1px solid var(--border); }
-.bar > span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
-.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 18px; }
-.metric { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
-.metric-v { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
-.metric-l { font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 4px; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-.card h2 { margin: 0 0 8px; font-size: 19px; }
-.card h3 { margin: 0 0 8px; font-size: 16px; }
+.sec { margin: 30px 0 0; }
+.sec h2 { font-size: 22px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -0.005em; }
+.sec h3 { font-size: 17.5px; line-height: 1.35; margin: 0 0 8px; }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 14px; padding-left: 22px; }
+li { margin: 0 0 7px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
 .muted { color: var(--muted); }
-.split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-.stage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-@media (max-width: 820px) { .split, .grid-2 { grid-template-columns: 1fr; } }
-.stage { border: 1px solid var(--border); border-radius: 12px; padding: 13px; background: var(--surface-2); display: flex; flex-direction: column; gap: 6px; }
-.stage.active { border-left: 4px solid var(--good); }
-.stage.partial { border-left: 4px solid var(--warn); }
-.stage.missing { border-left: 4px solid var(--bad); }
-.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
-.pill.strong, .pill.active, .pill.good, .pill.merged { background: var(--good-soft); color: var(--good); border-color: transparent; }
-.pill.warn, .pill.partial { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
-.pill.risk, .pill.missing, .pill.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card { padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+
+/* Metrics */
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 10px; }
+.metric { padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.metric-v { font-size: 27px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.metric-l { font-weight: 600; margin-top: 4px; font-size: 14.5px; }
+.metric-d { color: var(--muted); font-size: 13.5px; margin-top: 3px; line-height: 1.45; }
+
+/* Callout */
+.callout { border: 1px solid var(--border); border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; margin: 12px 0 16px; }
+.callout.tone-good { border-left-color: var(--good); background: var(--good-soft); }
+.callout.tone-warn { border-left-color: var(--warn); background: var(--warn-soft); }
+.callout-lead { font-weight: 650; margin-bottom: 4px; }
+
+/* Flow Diagrams (Zero External Dependency) */
+.flow { display: flex; gap: 8px; align-items: stretch; margin: 10px 0 14px; flex-wrap: nowrap; }
+.flow-v { flex-direction: column; max-width: 780px; }
+.node { flex: 1 1 0; min-width: 0; border: 1px solid var(--border-strong); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+.node-accent { background: var(--accent-soft); border-color: var(--accent); }
+.node-good { background: var(--good-soft); border-color: var(--good); }
+.node-l { font-weight: 650; line-height: 1.35; }
+.node-d { color: var(--muted); font-size: 13.5px; line-height: 1.45; margin-top: 4px; }
+.arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 auto; color: var(--muted); font-size: 12px; text-align: center; }
+.arrow-a::after { content: "→"; font-size: 20px; }
+.flow-v .arrow { flex-direction: row; gap: 8px; padding: 2px 0; }
+.arrow-up .arrow-a::after { content: "↑"; }
+
+/* Tables */
+.tbl { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); margin: 8px 0 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 11px 13px; border-bottom: 1px solid var(--border); }
+th { font-size: 13px; font-weight: 600; color: var(--muted); background: var(--surface-2); }
+tbody tr:last-child td { border-bottom: 0; }
+
+/* Timeline Rows */
+.rows { border-top: 1px solid var(--border); }
+.row { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.row-lead { font-weight: 600; color: var(--muted); font-size: 14px; }
+.row-title { font-weight: 650; }
+.row-detail { color: var(--text); margin-top: 3px; font-size: 15px; }
+.row-meta { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+
+/* Pills & Chips */
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+.pill.good { background: var(--good-soft); color: var(--good); border-color: transparent; }
+.pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.pill.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
 .pill.info { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-th { font-size: 12.5px; color: var(--muted); background: var(--surface-2); }
-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
-pre { margin: 0; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 13px; }
-.mermaid-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; }
-input[type="search"], input[type="text"], input[type="number"], select { width: 100%; min-height: 38px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
-.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 10px; }
-.mod-list { display: flex; flex-direction: column; gap: 8px; max-height: 460px; overflow-y: auto; }
-.mod-item { text-align: left; width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
-.mod-item[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-.shot { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
-.shot img { width: 100%; height: 160px; object-fit: cover; display: block; }
-.shot-body { padding: 9px 11px; font-size: 13px; }
-.check-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; cursor: pointer; background: var(--surface-2); }
-.check-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
-.foot { margin-top: 36px; border-top: 1px solid var(--border); padding-top: 12px; font-size: 13px; color: var(--faint); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.chip-btn { min-height: 38px; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.chip-btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+
+/* Router Cards */
+.router-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.r-card { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.r-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.prompt-box { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+.copy-btn { align-self: flex-start; min-height: 34px; padding: 4px 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font: inherit; font-size: 13.5px; cursor: pointer; }
+.copy-btn:hover { border-color: var(--accent); }
+
+/* Audit */
+.audit-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); margin-bottom: 8px; cursor: pointer; }
+.audit-item input { width: 20px; height: 20px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--accent); }
+.audit-item input:checked + span { color: var(--muted); }
+.foot { margin-top: 44px; color: var(--faint); font-size: 13.5px; border-top: 1px solid var(--border); padding-top: 14px; }
+
+@media (max-width: 760px) {
+  .wrap { padding: 18px 14px 72px; }
+  .top h1 { font-size: 25px; }
+  .tabs { display: none; }
+  .jump { display: block; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .grid, .router-grid { grid-template-columns: 1fr; }
+  .flow { flex-direction: column; }
+  .flow .arrow { flex-direction: row; gap: 6px; }
+  .flow .arrow-a::after { content: "↓"; }
+  .row { grid-template-columns: 1fr; gap: 4px; }
+}
+@media print { .nav, .top-actions { display: none !important; } .panel[hidden] { display: block !important; } }
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="top">
     <div>
-      <h1>jstack — AI-Native Factory Cockpit</h1>
+      <h1>jstack — Architecture &amp; AI-Native Factory Brief</h1>
+      <p class="summary">Living engineering brief for <code>jshearin01/jstack</code>: how its 21 ADE-agnostic skills, 20 playbooks, 30 principles, and deterministic validator tie Product Management, Architecture, Engineering, and DevOps into one software factory.</p>
       <div class="meta">
-        <span>Repo: <code>jstack</code></span>
-        <span>Team: <strong>jstack Core Maintainers</strong></span>
-        <span>Branch: <code>main</code> @ <code>65fb640</code></span>
-        <span>Updated: 2026-12-24 19:32 UTC</span>
+        <span>Repo: <code>jshearin01/jstack</code></span>
+        <span>Baseline: <code>main</code> · Dec 25, 2026</span>
+        <span>Zero-server single HTML · <code>localStorage</code> persisted</span>
       </div>
     </div>
-    <div class="actions">
-      <button type="button" class="btn-primary" id="export-metrics">Export factory-metrics.json</button>
-      <button type="button" id="theme-toggle">Toggle theme</button>
-      <button type="button" class="btn-danger" id="reset-btn">Reset / Clear State</button>
+    <div class="top-actions">
+      <button type="button" class="btn" id="theme-toggle">Toggle theme</button>
+      <button type="button" class="btn btn-danger" id="reset-btn">Reset / Clear State</button>
     </div>
   </header>
 
-  <nav class="nav" role="tablist" aria-label="Per-Repo Factory Cockpit sections">
-    <button type="button" class="tab" role="tab" data-tab="overview" aria-selected="true">1. Factory Score &amp; jstack Loop</button>
-    <button type="button" class="tab" role="tab" data-tab="updates" aria-selected="false">2. Recent Updates &amp; PRs</button>
-    <button type="button" class="tab" role="tab" data-tab="arch" aria-selected="false">3. Architecture &amp; Lints</button>
-    <button type="button" class="tab" role="tab" data-tab="reality" aria-selected="false">4. Visual &amp; Functional Reality</button>
-    <button type="button" class="tab" role="tab" data-tab="habits" aria-selected="false">5. Team Habits &amp; 2 AM Ownership</button>
+  <nav class="nav" aria-label="Brief sections">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab" role="tab" data-tab="arch" aria-selected="true">1. Architecture &amp; How It Works</button>
+      <button type="button" class="tab" role="tab" data-tab="evolution" aria-selected="false">2. Recent Updates &amp; Why</button>
+      <button type="button" class="tab" role="tab" data-tab="guardrails" aria-selected="false">3. Lints, Guardrails &amp; Gaps</button>
+      <button type="button" class="tab" role="tab" data-tab="router" aria-selected="false">4. Skill &amp; Playbook Launcher</button>
+      <button type="button" class="tab" role="tab" data-tab="habits" aria-selected="false">5. Team Habits &amp; 2 AM Audit</button>
+    </div>
+    <div class="jump">
+      <select id="jump-select" aria-label="Jump to section">
+        <option value="arch">1. Architecture &amp; How It Works</option>
+        <option value="evolution">2. Recent Updates &amp; Why</option>
+        <option value="guardrails">3. Lints, Guardrails &amp; Gaps</option>
+        <option value="router">4. Skill &amp; Playbook Launcher</option>
+        <option value="habits">5. Team Habits &amp; 2 AM Audit</option>
+      </select>
+    </div>
   </nav>
 
-  <section class="hero-banner" id="hero-banner"></section>
-  <section class="metrics" id="summary-metrics"></section>
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-v">21 / 20</div>
+      <div class="metric-l">Skills / Playbooks</div>
+      <div class="metric-d">16 core factory + 5 domain specialists in one flat <code>skills/</code> tree</div>
+    </div>
+    <div class="metric">
+      <div class="metric-v">7 ADEs</div>
+      <div class="metric-l">Zero Vendor Lock-In</div>
+      <div class="metric-d">Antigravity, Claude Code, Cursor, Codex, OpenCode, Gemini CLI, Windsurf</div>
+    </div>
+    <div class="metric">
+      <div class="metric-v">2 real</div>
+      <div class="metric-l">Code Suppressions</div>
+      <div class="metric-d">4 other <code>@ts-expect-error</code> lines are intentional negative type proofs</div>
+    </div>
+    <div class="metric">
+      <div class="metric-v">1 gap</div>
+      <div class="metric-l">Missing GitHub CI</div>
+      <div class="metric-d"><code>validate-jstack.mjs</code> passes locally; needs <code>.github/workflows/</code></div>
+    </div>
+  </div>
 
-  <!-- TAB 1: FACTORY SCORE & JSTACK LOOP -->
-  <section class="panel" data-panel="overview">
-    <div class="card">
-      <h2>How This Repo Ties Together with jstack &amp; the AI-Native Software Factory</h2>
-      <p class="muted">Live status across all 8 stages of the <code>jstack</code> loop. Click <strong>Copy Next Prompt</strong> on any partial or missing stage to close the gap in your coding agent.</p>
-      <div class="stage-grid" id="stages-grid"></div>
-    </div>
-    <div class="card">
-      <h2>7-Layer Deterministic Verification Stack (Live Repo Health)</h2>
-      <div id="health-table-box"></div>
-    </div>
-  </section>
+  <!-- TAB 1: ARCHITECTURE & HOW IT WORKS -->
+  <div class="panel" data-panel="arch">
+    <section class="sec">
+      <h2>The End-to-End jstack Software Factory Loop</h2>
+      <p>Every non-trivial task enters through <code>skills/jstack-mode/SKILL.md</code>, which enforces a <strong>PSP-First Gate</strong>, matches one of 20 playbooks, delegates isolated work via <code>agents/jstack-agent.md</code> + <code>worker.md</code>, and refuses to treat compilation or prose as proof.</p>
+      <div class="flow">
+        <div class="node node-accent">
+          <div class="node-l">1. Strategy &amp; Shape</div>
+          <div class="node-d"><code>product-strategy-philosophy</code> gates ideas via Anti-Goals &amp; L0→L3 triage (+ Tech Credit). Uncertain UX runs <code>prototype.md</code> (≥3 variants in 1 HTML).</div>
+        </div>
+        <div class="arrow"><span class="arrow-a" aria-hidden="true"></span></div>
+        <div class="node">
+          <div class="node-l">2. Spec &amp; Sandbox</div>
+          <div class="node-d"><code>spec-prd</code> runs model interview → vertical-slice PRD, <code>feature_list.json</code>, and independent Holdout Scenarios. <code>cloud-dev-env</code> provisions Terraform VMs/containers.</div>
+        </div>
+        <div class="arrow"><span class="arrow-a" aria-hidden="true"></span></div>
+        <div class="node">
+          <div class="node-l">3. Build &amp; Prove</div>
+          <div class="node-d"><code>architect</code>, <code>ux-design</code>, <code>security-auditor</code>, and <code>orchestrate</code> build in isolated worktrees/CDEs. <code>verify</code> proves behavior via E2E, property tests, Swarm QA, and Holdouts.</div>
+        </div>
+        <div class="arrow"><span class="arrow-a" aria-hidden="true"></span></div>
+        <div class="node node-good">
+          <div class="node-l">4. Comprehend &amp; Shift Left</div>
+          <div class="node-d"><code>system-atlas</code> authors visual briefs &amp; PR Review Surfaces; <code>communicate</code> delivers plain-English Catch-Ups; <code>compound</code> shifts every correction left into checks.</div>
+        </div>
+      </div>
+    </section>
 
-  <!-- TAB 2: RECENT UPDATES & PRS -->
-  <section class="panel" data-panel="updates" hidden>
-    <div class="card">
-      <h2>Recent PR Highlights &amp; Review Surfaces</h2>
-      <p class="muted">Populated from <code>.jstack/factory-metrics.json</code> (updated by <code>jstack</code> on each PR) and recent git commits.</p>
-      <div id="recent-prs-box"></div>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3>Recent Git Commits</h3>
-        <div id="commits-box"></div>
+    <section class="sec">
+      <h2>Repository Boundaries (Where Everything Lives)</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Path</th><th>Role</th><th>Why It Is Shaped This Way</th></tr></thead>
+          <tbody>
+            <tr><td><code>skills/jstack-mode/</code></td><td>Front-door operating system: <code>SKILL.md</code>, <code>worker.md</code>, 4 principle files (30 principles), 20 playbooks, <code>scripts/watch-pr/</code>, <code>scripts/worktree-audit.sh</code></td><td>Single entry point so any ADE loads one router first and pulls sibling skills strictly on demand (progressive disclosure).</td></tr>
+            <tr><td><code>skills/&lt;skill&gt;/</code></td><td>15 additional core factory skills + 5 domain specialists (<code>llm-agent-architect</code>, <code>prompt-engineering</code>, <code>machine-learning-engineer</code>, <code>chrome-developer</code>, <code>formal-verification</code>)</td><td>Flat Open Agent Skills layout symlinkable into <code>.agents/skills</code> or <code>~/.agents/skills</code> with zero generated duplicate trees.</td></tr>
+            <tr><td><code>agents/jstack-agent.md</code></td><td>Portable delegate subagent contract</td><td>Reads <code>worker.md</code> and <code>jstack-mode/SKILL.md</code> on kickoff without hardcoding vendor model slugs; resolves tiers from <code>~/.config/jstack/models.yaml</code>.</td></tr>
+            <tr><td><code>docs/harness/README.md</code></td><td>7-ADE capability &amp; multi-model dispatch mapping</td><td>Maps neutral primitives (subagents, worktrees, cron, headless cross-vendor CLIs) to Antigravity, Claude Code, Cursor, Codex, OpenCode, Gemini CLI, and Windsurf.</td></tr>
+            <tr><td><code>plugin.json</code> &amp; <code>.{claude,cursor}-plugin/</code></td><td>Synchronized package manifests pointing at <code>./skills/</code> and <code>./agents/</code></td><td>Native plugin discovery for Claude Code and Cursor while staying 100% open-standard for every other harness.</td></tr>
+            <tr><td><code>scripts/validate-jstack.mjs</code></td><td>Single deterministic repository gate</td><td>Mechanically verifies frontmatter parity, manifest version sync, all internal markdown links, playbook/principle indexing, script AST syntax, prototype rules, and zero legacy leaks.</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="card">
-        <h3>Decision Lineage &amp; Audit Trails (PSP · ADR · TSV)</h3>
-        <div id="lineage-box"></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TAB 3: ARCHITECTURE & LINTS -->
-  <section class="panel" data-panel="arch" hidden>
-    <div class="card">
-      <h2>Live Module Dependency Graph</h2>
-      <p class="muted">Extracted directly from real imports and relative links across this repository (zero hand-drawn fiction).</p>
-      <div class="mermaid-box" id="mermaid-container"><pre id="mermaid-fallback"></pre></div>
-    </div>
-    <div class="split">
-      <div class="card">
-        <h3>Bounded Modules (<span id="mod-count">0</span>)</h3>
-        <input type="search" id="mod-search" placeholder="Filter modules or files..." style="margin-bottom:10px">
-        <div class="mod-list" id="mod-list"></div>
+    <section class="sec">
+      <h2>Key Architectural Trade-Offs (<code>Even Over</code> Decisions)</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>21 Cohesive Multi-Mode Skills <em>even over</em> 60 Micro-Skills</h3>
+          <p class="muted">Original <code>pstack</code> had 60 granular skills, causing trigger overlap and catalog bloat. Consolidating related workflows into explicit modes (e.g., <code>investigate</code> = HOW/WHY/TEACH/BLAST-RADIUS/RECALL; <code>verify</code> = HARNESS/TDD/BENCHMARK/HOLDOUT/SWARM-QA/REPO-EVAL) keeps context lean without losing rigor.</p>
+        </div>
+        <div class="card">
+          <h3>Agent-Authored Briefs + Fact Collector <em>even over</em> HTML Generators</h3>
+          <p class="muted">A Python script scanning folders can only print file counts and empty tables. Splitting into a tiny read-only fact collector (<code>gather_facts.py</code>) plus an agent-authored editorial brief produces real architectural explanations and avoids fake readiness scores.</p>
+        </div>
+        <div class="card">
+          <h3>Deterministic &amp; Formal Proof <em>even over</em> LLM Code-Review Bots</h3>
+          <p class="muted">Non-executing LLM-on-LLM review loops burn tokens without proving runtime behavior. <code>jstack</code> shifts compute into strict types, custom lints, property tests, TLA+/statecharts, Holdout Scenarios, and execution-proven <code>INTERROGATE</code> findings.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud- &amp; ADE-Agnostic Contracts <em>even over</em> Vendor Shortcuts</h3>
+          <p class="muted"><code>cloud-dev-env</code> uses one Terraform/OpenTofu interface across AWS, GCP, Azure, K8s, and Docker with SSH/CLI dispatch for any coding agent CLI, and <code>orchestrate</code> uses a 3-tier cross-vendor fallback so every workflow works in any IDE.</p>
+        </div>
       </div>
-      <div class="card" id="mod-detail"></div>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3>Active Linter, Typecheck &amp; Validator Configs</h3>
-        <div id="lint-configs-box"></div>
-      </div>
-      <div class="card">
-        <h3>Surviving Lint &amp; Type Suppressions (<span id="supp-count">0</span>)</h3>
-        <p class="muted">Every suppression gives future agents permission to copy shortcuts. Shift left with AST codemods + CI bans.</p>
-        <div id="suppressions-box"></div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- TAB 4: VISUAL & FUNCTIONAL REALITY -->
-  <section class="panel" data-panel="reality" hidden>
-    <div class="card">
-      <h2>Vertical-Slice Progress (<code>feature_list.json</code>)</h2>
-      <div id="feature-list-box"></div>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3>User-POV Feature Maps, Specs &amp; Holdout Scenarios</h3>
-        <div id="functional-docs-box"></div>
+  <!-- TAB 2: RECENT UPDATES & WHY -->
+  <div class="panel" data-panel="evolution" hidden>
+    <section class="sec">
+      <h2>Recent Evolution (What Changed, Why, and What Got Shifted Left)</h2>
+      <div class="rows">
+        <div class="row">
+          <div class="row-lead">Dec 25, 2026<br><span class="pill info">Current</span></div>
+          <div>
+            <div class="row-title">Pivoted <code>system-atlas</code> from shallow Python HTML generation to agent-authored editorial briefs</div>
+            <div class="row-detail">Deleted <code>generate_cockpit.py</code>, <code>generate_pr_review.py</code>, and manual <code>.jstack/factory-metrics.json</code> boilerplate after dogfooding showed regex file-counting produced empty tables and noisy PR diffs. Replaced with read-only <code>gather_facts.py</code> + editorial HTML design guide + this hand-authored brief.</div>
+          </div>
+          <div class="row-meta">Anti-slop pivot</div>
+        </div>
+        <div class="row">
+          <div class="row-lead">Dec 24, 2026<br><code>65fb640</code></div>
+          <div>
+            <div class="row-title">Folded Late-2026 Top-0.1% AI-Native Playbook upgrades across <code>jstack</code></div>
+            <div class="row-detail">Added <code>playbooks/repo-hardening.md</code> (First 2 Weeks trace-driven cleanup), <code>compound</code> <code>SHIFT-LEFT</code> reflex, <em>Evidence Before Edit</em> + <em>Restart on Divergence</em> rules, <code>verify</code> <code>SWARM-QA</code> &amp; <code>REPO-EVAL</code>, <code>orchestrate</code> Topology Selector, <code>Tech Credit</code> triage, and delegated agent identity + write-only OTel kill switches.</div>
+          </div>
+          <div class="row-meta">21 skills · 20 playbooks</div>
+        </div>
+        <div class="row">
+          <div class="row-lead">Dec 24, 2026<br><code>7989bf7</code> · <code>a98c855</code></div>
+          <div>
+            <div class="row-title">Locked the Single-HTML Prototype Contract (+ validator enforcement)</div>
+            <div class="row-detail">Clarified <code>playbooks/prototype.md</code>: always one browser-openable <code>.html</code> file (<code>file://</code>), zero build step, zero local server, CDNs allowed, at least 3 genuinely distinct variants behind a switcher, and interactive state persisted to <code>localStorage</code> or <code>IndexedDB</code> with a Reset / Clear button. Shifted left into <code>validate-jstack.mjs</code> assertions.</div>
+          </div>
+          <div class="row-meta">Shifted left to CI gate</div>
+        </div>
+        <div class="row">
+          <div class="row-lead">Dec 24, 2026<br><code>7eee506</code></div>
+          <div>
+            <div class="row-title">Replaced informal legacy <code>pstack</code> slang with clear professional names</div>
+            <div class="row-detail">Renamed <code>ketchup</code> → <code>catch-up</code>, <code>comment-sicko</code> → <code>comment-auditor</code>, <code>bro</code> → <code>plain-english</code>, <code>Laziness Protocol</code> → <code>Minimal Footprint (Minimum Viable Change)</code>, <code>babysit</code> → <code>ready-pr</code>, and <code>figure-it-out</code> → <code>custom-workflow</code>. Kept <code>show-me-your-work</code> and <code>unslop</code>.</div>
+          </div>
+          <div class="row-meta">Clarity refactor</div>
+        </div>
+        <div class="row">
+          <div class="row-lead">Dec 24, 2026<br><code>200e0d3</code> · <code>f2c03dd</code></div>
+          <div>
+            <div class="row-title">Trimmed fork and rebuilt <code>jstack v1.0.0</code> as a PM + Engineering Software Factory</div>
+            <div class="row-detail">Promoted <code>pstack/</code> to repo root, merged <code>jshearin01/agent-skills</code> (PSP, SDD PRD, AI-Native Org, UX, Security, ML, Chrome, LLM/Prompt) + built new Terraform <code>cloud-dev-env</code> skill, removed Cursor-specific lock-in, and built <code>scripts/validate-jstack.mjs</code>.</div>
+          </div>
+          <div class="row-meta">Foundation</div>
+        </div>
       </div>
-      <div class="card">
-        <h3>Formal Models &amp; Statecharts</h3>
-        <div id="formal-docs-box"></div>
+    </section>
+  </div>
+
+  <!-- TAB 3: GUARDRAILS, LINTS & GAPS -->
+  <div class="panel" data-panel="guardrails" hidden>
+    <section class="sec">
+      <h2>What Is Mechanically Enforced Right Now</h2>
+      <p>Run <code>node scripts/validate-jstack.mjs</code> locally after any edit. Every check below executes deterministically in under 2 seconds:</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Check Layer</th><th>Exact Enforcer</th><th>What It Prevents</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill good">Active</span> Skill &amp; Manifest Parity</td><td><code>scripts/validate-jstack.mjs</code></td><td>Mismatched folder vs. YAML <code>name:</code>, missing frontmatter, drifted versions across <code>plugin.json</code>, <code>.claude-plugin/</code>, and <code>.cursor-plugin/</code>.</td></tr>
+            <tr><td><span class="pill good">Active</span> Link &amp; Index Integrity</td><td><code>scripts/validate-jstack.mjs</code></td><td>Broken relative markdown links across 110+ docs, unindexed playbooks or principles in <code>jstack-mode/SKILL.md</code>.</td></tr>
+            <tr><td><span class="pill good">Active</span> Anti-Leak &amp; Contract Gates</td><td><code>scripts/validate-jstack.mjs</code></td><td>Leftover <code>pstack</code>/<code>poteto</code>/Cursor-only tool leaks; missing single-HTML / zero-local-server / ≥3-variant / persistence rules in <code>prototype.md</code>.</td></tr>
+            <tr><td><span class="pill good">Active</span> Script Syntax (Zero Bytecode)</td><td><code>python3 -B ast.parse()</code> · <code>node --check</code> · <code>bash -n</code></td><td>Syntax errors across all bundled Python, JavaScript, and Bash helpers without polluting the tree with <code>__pycache__</code>.</td></tr>
+            <tr><td><span class="pill good">Active</span> Negative Type Proofs</td><td><code>skills/jstack-mode/scripts/watch-pr/types.compile.ts</code></td><td>4 intentional <code>@ts-expect-error</code> assertions proving illegal PR readiness states fail to compile in TypeScript.</td></tr>
+          </tbody>
+        </table>
       </div>
-    </div>
-    <div class="card">
-      <h2>Visual Gallery (UI Captures &amp; Single-HTML Prototypes)</h2>
-      <div class="gallery" id="visual-gallery"></div>
-    </div>
-  </section>
+    </section>
+
+    <section class="sec">
+      <h2>Actual Code Suppressions Found by <code>gather_facts.py</code></h2>
+      <p class="muted">Out of 6 regex hits across 664 files, 4 are positive negative-type tests in <code>types.compile.ts</code>. Only <strong>2 real script suppressions</strong> exist:</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Location</th><th>Token</th><th>Assessment</th></tr></thead>
+          <tbody>
+            <tr><td><code>skills/machine-learning-engineer/scripts/neural_network_training.py:466</code></td><td><code># noqa: F401</code></td><td>Benign optional dependency probe (<code>import bitsandbytes</code>). Could be replaced with <code>importlib.util.find_spec("bitsandbytes")</code>.</td></tr>
+            <tr><td><code>skills/ux-design/scripts/component_scaffold.py:69</code></td><td><code># type: ignore</code></td><td>Dynamic sibling script import (<code>import token_generator</code>) for standalone CLI invocation. Low risk, worth keeping or typing cleanly.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Honest Gaps &amp; Next High-Leverage Shift-Left Moves</h2>
+      <div class="callout tone-warn">
+        <div class="callout-lead">Top 3 Real Improvements Left for jstack Itself</div>
+        <ol style="margin-bottom:0">
+          <li><strong>Add GitHub Actions CI (<code>.github/workflows/validate.yml</code>):</strong> Right now <code>validate-jstack.mjs</code> runs locally when invoked, not automatically on GitHub pushes/PRs. Adding a 15-line workflow closes Layer 6 completely.</li>
+          <li><strong>Build a 5-Task <code>REPO-EVAL</code> Suite for <code>jstack</code> Skills:</strong> Use <code>playbooks/skill-and-eval.md</code> Track C to measure whether our core skills measurably lift pass rates across frontier models and ablate any prose that doesn't pull its weight.</li>
+          <li><strong>Unlink the GitHub Fork Network (optional):</strong> In GitHub Repo Settings → Danger Zone → <em>Leave fork network</em> so <code>jshearin01/jstack</code> stands as a first-class standalone repository.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 4: SKILL & PLAYBOOK LAUNCHER -->
+  <div class="panel" data-panel="router" hidden>
+    <section class="sec">
+      <h2>Quick-Copy Playbook &amp; Skill Launcher</h2>
+      <p class="muted">Pick what you are doing right now and copy a sharp kickoff prompt for any ADE.</p>
+      <div class="chips" id="router-chips">
+        <button type="button" class="chip-btn" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" class="chip-btn" data-cat="pm" aria-pressed="false">PM &amp; Strategy</button>
+        <button type="button" class="chip-btn" data-cat="eng" aria-pressed="false">Engineering &amp; Architecture</button>
+        <button type="button" class="chip-btn" data-cat="factory" aria-pressed="false">Delivery, Factory &amp; Atlas</button>
+        <button type="button" class="chip-btn" data-cat="specialist" aria-pressed="false">Domain Specialists</button>
+      </div>
+      <input type="search" id="router-search" placeholder="Search playbooks or skills (e.g. prototype, repo-hardening, atlas, shift left, terraform)...">
+      <div class="router-grid" id="router-grid"></div>
+    </section>
+  </div>
 
   <!-- TAB 5: TEAM HABITS & 2 AM OWNERSHIP -->
-  <section class="panel" data-panel="habits" hidden>
-    <div class="grid-2">
-      <div class="card">
-        <h2>2 AM Incident Rule — Cognitive-Ownership Checklist</h2>
-        <p class="muted">Tick a module only when you can explain its data flow, invariants, failure modes, and rollback lever in 60s. Persisted in <code>localStorage</code>.</p>
-        <p><strong id="ownership-score">0 / 0 modules verified</strong></p>
-        <div id="ownership-list"></div>
+  <div class="panel" data-panel="habits" hidden>
+    <section class="sec">
+      <h2>Inverted Pyramid of Constraints</h2>
+      <p>Whenever an agent makes a mistake, move the fix as high up this pyramid as possible—then delete any prose rule the check replaces.</p>
+      <div class="flow flow-v">
+        <div class="node node-good"><div class="node-l">Tier 1 · Codebase Architecture &amp; APIs (Strongest)</div><div class="node-d">Make illegal states unrepresentable; single state owner; delete dead code and legacy patterns agents copy.</div></div>
+        <div class="arrow arrow-up"><span class="arrow-a" aria-hidden="true"></span><span>Design out the failure class</span></div>
+        <div class="node node-accent"><div class="node-l">Tier 2 · Static Analysis, Types, Custom Lints &amp; CI</div><div class="node-d">Reject anti-patterns in milliseconds; ban suppressions repo-wide via AST codemods.</div></div>
+        <div class="arrow arrow-up"><span class="arrow-a" aria-hidden="true"></span><span>Automate behavior proofs</span></div>
+        <div class="node"><div class="node-l">Tier 3 · Behavioral, Property, Formal &amp; Holdout Proofs</div><div class="node-d">Holdout Scenarios, property-based invariants, TLA+/statecharts, Swarm QA, shadow traffic / DST.</div></div>
+        <div class="arrow arrow-up"><span class="arrow-a" aria-hidden="true"></span><span>Promote recurring feedback up</span></div>
+        <div class="node"><div class="node-l">Tier 4 · Short Eval-Gated Prose &amp; Human Review (Last Resort)</div><div class="node-d">Keep root <code>AGENTS.md</code> to ~80–120 lines strictly for irreducible judgment calls.</div></div>
       </div>
-      <div class="card">
-        <h2>Shift-Left Log (Corrections → Permanent Checks)</h2>
-        <div class="form-row">
-          <input type="text" id="sl-mistake" placeholder="Mistake caught in review...">
-          <select id="sl-tier">
-            <option value="Tier 1: Architecture">Tier 1: Architecture</option>
-            <option value="Tier 2: Type / Custom Lint" selected>Tier 2: Type / Custom Lint</option>
-            <option value="Tier 3: Property / E2E Test">Tier 3: Property / E2E Test</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <input type="text" id="sl-enforcer" placeholder="Mechanical check added...">
-          <button type="button" class="btn-primary" id="sl-add">+1 Shift Left</button>
-        </div>
-        <div id="sl-list"></div>
-      </div>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <h2>Tech Credit Ledger (Intentional Deferrals)</h2>
-        <div class="form-row">
-          <input type="text" id="tc-item" placeholder="Deferred edge capability...">
-          <input type="text" id="tc-trigger" placeholder="Revisit trigger (e.g. next frontier drop)">
-          <button type="button" class="btn-primary" id="tc-add">Add Tech Credit</button>
-        </div>
-        <div id="tc-list"></div>
-      </div>
-      <div class="card">
-        <h2>Repo Eval Leaderboard (<code>verify</code> <code>REPO-EVAL</code>)</h2>
-        <div class="form-row">
-          <input type="text" id="ev-model" placeholder="Model + Harness">
-          <input type="number" id="ev-pass" placeholder="Pass %" min="0" max="100">
-          <input type="text" id="ev-cost" placeholder="Cost / Latency">
-          <button type="button" class="btn-primary" id="ev-add">Log Eval</button>
-        </div>
-        <div id="ev-list"></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="foot">Generated by <code>jstack</code> (<code>system-atlas/scripts/generate_cockpit.py</code>) · Zero-server single HTML · Local edits persist in <code>localStorage</code> and export cleanly back to <code>.jstack/factory-metrics.json</code>.</footer>
+    <section class="sec">
+      <h2>Orchestration Topology Selector</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Topology</th><th>jstack Mechanism</th><th>Use When</th><th>Avoid When</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1 High-Context Driver</strong></td><td><code>jstack-mode</code> direct</td><td>Coupled architecture, legacy repo hardening, initial guardrails</td><td>Threads grow polluted — discard branch &amp; restart clean</td></tr>
+            <tr><td><strong>2–5 Parallel Worktrees</strong></td><td><code>orchestrate</code> <code>SWARM</code></td><td>Disjoint vertical slices, clean frontend/backend contracts</td><td>Slices touch overlapping files or shared mutable state</td></tr>
+            <tr><td><strong>Best-of-N Bakeoff</strong></td><td><code>orchestrate</code> <code>ARENA</code> / <code>prototype.md</code></td><td>Ambiguous UX (≥3 HTML variants) or tricky algorithm forks</td><td>Evaluation rubric is vague or cosmetic</td></tr>
+            <tr><td><strong>Headless Swarm QA</strong></td><td><code>verify</code> <code>SWARM-QA</code></td><td>State machines, auth, checkout/billing concurrency fuzzing</td><td>No deterministic replay script is required per defect</td></tr>
+            <tr><td><strong>Ephemeral Cloud Factory</strong></td><td><code>cloud-dev-env</code> + <code>factory-run.md</code></td><td>Full-stack async PRs with Digital Twins, OIDC, write-only OTel</td><td>Deterministic local checks are still slow or flaky</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>2 AM Cognitive-Ownership &amp; AI-Native Readiness Audit</h2>
+      <p class="muted">Tick only what is backed by real habits or live repo checks. Persisted in <code>localStorage</code> under <code>jstack-brief:jstack:v1</code>.</p>
+      <div class="callout" id="audit-callout"><div class="callout-lead" id="audit-score">0 of 10 verified</div><div id="audit-msg" class="muted">Focus on unchecked items below to eliminate cognitive debt and raise deterministic leverage.</div></div>
+      <div id="audit-list"></div>
+    </section>
+  </div>
+
+  <footer class="foot">Agent-authored editorial brief for <code>jshearin01/jstack</code> grounded in <code>skills/system-atlas/scripts/gather_facts.py</code>. Zero local server required.</footer>
 </main>
 
 <script>
-const DATA = {"repo_name": "jstack", "team_name": "jstack Core Maintainers", "generated_at": "2026-12-24 19:32 UTC", "git_branch": "main", "git_sha": "65fb640", "metrics_source": ".jstack/factory-metrics.json", "factory_score": {"pct": 56, "maturity": "L3 \u00b7 Hardened Agent-Ready Repo", "active_stages": 3, "total_stages": 8}, "factory_stages": [{"step": "1. Strategy (PSP)", "skill": "product-strategy-philosophy", "status": "missing", "evidence": "No docs/psp/ or PSP.md", "action": "Use jstack-mode (playbooks/product-strategy.md) to create docs/psp/ with Anti-Goals & Even-Over trade-offs."}, {"step": "2. Triage & Prototypes", "skill": "jstack-mode \u00b7 ux-design", "status": "partial", "evidence": "0 prototype(s) \u00b7 0 Tech Credit items", "action": "Use playbooks/prototype.md (>=3 distinct variants in one HTML) before coding uncertain UX forks."}, {"step": "3. Specs & Holdouts", "skill": "spec-prd", "status": "missing", "evidence": "0 spec file(s) \u00b7 0 holdout scenario(s)", "action": "Use playbooks/spec-and-scenarios.md to create vertical-slice PRDs, feature_list.json, and holdout scenarios."}, {"step": "4. Architecture & Lints", "skill": "architect \u00b7 security-auditor", "status": "partial", "evidence": "0 ADR(s) \u00b7 3 lint/validator config(s) \u00b7 6 suppressions", "action": "Use playbooks/repo-hardening.md to eliminate lint/type suppressions and enforce module boundaries in CI."}, {"step": "5. Ephemeral CDE Sandbox", "skill": "cloud-dev-env", "status": "active", "evidence": "5 Terraform/CDE file(s)", "action": "Use cloud-dev-env to scaffold cloud-agnostic Terraform VM/container sandboxes with env-ctl and OIDC."}, {"step": "6. Deterministic Verification", "skill": "verify \u00b7 formal-verification", "status": "active", "evidence": "1 verify-* harness \u00b7 1 CI/validator \u00b7 52 formal specs", "action": "Use verify (CREATE-HARNESS + REPO-EVAL) so agents have fast hermetic eyes and real repo evals."}, {"step": "7. Visual PR & Cockpit Loop", "skill": "system-atlas \u00b7 communicate", "status": "active", "evidence": "Metrics: .jstack/factory-metrics.json \u00b7 0 PR surface(s) \u00b7 0 trail rows", "action": "Commit .jstack/factory-metrics.json and refresh docs/factory-cockpit.html + .audit/pr-review.html on every PR."}, {"step": "8. Shift-Left Compounding", "skill": "compound", "status": "partial", "evidence": "3 logged Shift-Left check(s) \u00b7 0 repo evals", "action": "Say 'shift left' on every PR correction (compound SHIFT-LEFT) and log checks in .jstack/factory-metrics.json."}], "totals": {"files": 665, "code_files": 121, "test_files": 34, "modules": 29, "edges": 23, "lint_configs": 3, "suppressions": 6, "functional_docs": 0, "lineage_docs": 1, "visual_assets": 1}, "modules": [{"name": "skills/formal-verification", "file_count": 498, "code_files": 80, "test_files": 31, "doc_files": 45, "loc": 19272, "suppressions": 0, "sample_files": ["skills/formal-verification/SKILL.md", "skills/formal-verification/references/render.md", "skills/formal-verification/scripts/ir.ts", "skills/formal-verification/scripts/janitor.ts", "skills/formal-verification/scripts/kill.ts", "skills/formal-verification/scripts/package.json", "skills/formal-verification/scripts/pipeline.ts", "skills/formal-verification/scripts/run.ts", "skills/formal-verification/scripts/statechart", "skills/formal-verification/scripts/statechart.ts", "skills/formal-verification/scripts/tsconfig.json", "skills/formal-verification/scripts/worker.ts"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/jstack-mode", "file_count": 44, "code_files": 12, "test_files": 3, "doc_files": 28, "loc": 4738, "suppressions": 4, "sample_files": ["skills/jstack-mode/SKILL.md", "skills/jstack-mode/worker.md", "skills/jstack-mode/playbooks/bug-fix.md", "skills/jstack-mode/playbooks/custom-workflow.md", "skills/jstack-mode/playbooks/factory-run.md", "skills/jstack-mode/playbooks/feature.md", "skills/jstack-mode/playbooks/investigation.md", "skills/jstack-mode/playbooks/multi-phase-plan.md", "skills/jstack-mode/playbooks/opening-a-pr.md", "skills/jstack-mode/playbooks/performance.md", "skills/jstack-mode/playbooks/pr-delivery.md", "skills/jstack-mode/playbooks/product-discovery.md"], "incoming": [{"source": "(root)", "weight": 22}], "outgoing": [{"target": "docs/harness", "weight": 2}]}, {"name": "skills/chrome-developer", "file_count": 17, "code_files": 8, "test_files": 0, "doc_files": 6, "loc": 5533, "suppressions": 0, "sample_files": ["skills/chrome-developer/SKILL.md", "skills/chrome-developer/references/chrome-builtin-ai.md", "skills/chrome-developer/references/chrome-extensions-mv3.md", "skills/chrome-developer/references/hf-webgpu-models.md", "skills/chrome-developer/references/indexeddb-advanced.md", "skills/chrome-developer/references/webgpu-webnn-webassembly.md", "skills/chrome-developer/scripts/hf-webgpu-inference.js", "skills/chrome-developer/scripts/indexeddb-patterns.js", "skills/chrome-developer/scripts/local-inference-demo.js", "skills/chrome-developer/scripts/webgpu-compute-demo.js", "skills/chrome-developer/scripts/extension-boilerplate/background.js", "skills/chrome-developer/scripts/extension-boilerplate/content.js"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/unslop", "file_count": 10, "code_files": 5, "test_files": 0, "doc_files": 5, "loc": 4002, "suppressions": 0, "sample_files": ["skills/unslop/SKILL.md", "skills/unslop/references/code-slop.md", "skills/unslop/references/comment-auditor.md", "skills/unslop/references/text-slop.md", "skills/unslop/references/ui-slop.md", "skills/unslop/scripts/code-review.js", "skills/unslop/scripts/code_review_checklist.py", "skills/unslop/scripts/css-audit.js", "skills/unslop/scripts/tech_debt_audit.py", "skills/unslop/scripts/text-scanner.js"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/machine-learning-engineer", "file_count": 9, "code_files": 4, "test_files": 0, "doc_files": 5, "loc": 4218, "suppressions": 1, "sample_files": ["skills/machine-learning-engineer/SKILL.md", "skills/machine-learning-engineer/references/deep-learning-and-transformers.md", "skills/machine-learning-engineer/references/feature-engineering-guide.md", "skills/machine-learning-engineer/references/mlops-tools-and-workflow.md", "skills/machine-learning-engineer/references/model-evaluation-and-deployment.md", "skills/machine-learning-engineer/scripts/experiment_tracking.py", "skills/machine-learning-engineer/scripts/feature_pipeline.py", "skills/machine-learning-engineer/scripts/model_evaluation.py", "skills/machine-learning-engineer/scripts/neural_network_training.py"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/ux-design", "file_count": 7, "code_files": 3, "test_files": 0, "doc_files": 4, "loc": 4449, "suppressions": 1, "sample_files": ["skills/ux-design/SKILL.md", "skills/ux-design/references/aesthetic-systems.md", "skills/ux-design/references/component-patterns.md", "skills/ux-design/references/design-tokens.md", "skills/ux-design/scripts/component_scaffold.py", "skills/ux-design/scripts/design_audit.py", "skills/ux-design/scripts/token_generator.py"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/task-as-code", "file_count": 7, "code_files": 3, "test_files": 0, "doc_files": 4, "loc": 3986, "suppressions": 0, "sample_files": ["skills/task-as-code/SKILL.md", "skills/task-as-code/references/pattern-theory.md", "skills/task-as-code/references/sdk-design.md", "skills/task-as-code/references/skill-output-template.md", "skills/task-as-code/scripts/gen_consumer_skill.py", "skills/task-as-code/scripts/scaffold_sdk.py", "skills/task-as-code/scripts/validate_sdk.py"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/architect", "file_count": 10, "code_files": 1, "test_files": 0, "doc_files": 9, "loc": 2634, "suppressions": 0, "sample_files": ["skills/architect/SKILL.md", "skills/architect/references/anti-patterns-deep-dive.md", "skills/architect/references/anti-patterns.md", "skills/architect/references/extensibility.md", "skills/architect/references/patterns.md", "skills/architect/references/scaling.md", "skills/architect/references/security.md", "skills/architect/references/system-design-checklist.md", "skills/architect/scripts/generate_adr.py", "skills/architect/templates/adr-template.md"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/system-atlas", "file_count": 4, "code_files": 2, "test_files": 0, "doc_files": 1, "loc": 1913, "suppressions": 0, "sample_files": ["skills/system-atlas/SKILL.md", "skills/system-atlas/assets/factory-metrics.template.json", "skills/system-atlas/scripts/generate_cockpit.py", "skills/system-atlas/scripts/generate_pr_review.py"], "incoming": [{"source": "(root)", "weight": 2}], "outgoing": []}, {"name": "skills/product-strategy-philosophy", "file_count": 8, "code_files": 0, "test_files": 0, "doc_files": 8, "loc": 1625, "suppressions": 0, "sample_files": ["skills/product-strategy-philosophy/SKILL.md", "skills/product-strategy-philosophy/assets/modular-psp-templates.md", "skills/product-strategy-philosophy/assets/single-file-psp-template.md", "skills/product-strategy-philosophy/assets/triage-report-template.md", "skills/product-strategy-philosophy/references/audit-and-validation.md", "skills/product-strategy-philosophy/references/discovery-and-interview.md", "skills/product-strategy-philosophy/references/frameworks-and-taste.md", "skills/product-strategy-philosophy/references/triage-and-ideation.md"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/ai-native-organization", "file_count": 8, "code_files": 0, "test_files": 0, "doc_files": 8, "loc": 1342, "suppressions": 0, "sample_files": ["skills/ai-native-organization/SKILL.md", "skills/ai-native-organization/assets/governance-and-hiring-templates.md", "skills/ai-native-organization/assets/maturity-assessment-template.md", "skills/ai-native-organization/assets/transformation-roadmap-template.md", "skills/ai-native-organization/references/company-case-studies.md", "skills/ai-native-organization/references/engineering-and-harness-playbook.md", "skills/ai-native-organization/references/governance-finops-and-metrics.md", "skills/ai-native-organization/references/org-design-culture-and-talent.md"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/cloud-dev-env", "file_count": 5, "code_files": 1, "test_files": 0, "doc_files": 4, "loc": 1035, "suppressions": 0, "sample_files": ["skills/cloud-dev-env/SKILL.md", "skills/cloud-dev-env/references/agent-harness-bootstrap.md", "skills/cloud-dev-env/references/security-and-egress.md", "skills/cloud-dev-env/references/terraform-module-contract.md", "skills/cloud-dev-env/scripts/scaffold_cde.py"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/spec-prd", "file_count": 7, "code_files": 0, "test_files": 0, "doc_files": 7, "loc": 1420, "suppressions": 0, "sample_files": ["skills/spec-prd/SKILL.md", "skills/spec-prd/assets/phase-template.md", "skills/spec-prd/assets/prd-template.md", "skills/spec-prd/assets/requirements-template.md", "skills/spec-prd/references/agents-context.md", "skills/spec-prd/references/anti-patterns.md", "skills/spec-prd/references/best-practices.md"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/llm-agent-architect", "file_count": 6, "code_files": 0, "test_files": 0, "doc_files": 6, "loc": 1788, "suppressions": 0, "sample_files": ["skills/llm-agent-architect/SKILL.md", "skills/llm-agent-architect/references/memory-state.md", "skills/llm-agent-architect/references/multi-agent-patterns.md", "skills/llm-agent-architect/references/observability-evals.md", "skills/llm-agent-architect/references/rag-pipeline.md", "skills/llm-agent-architect/references/tool-calling.md"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/communicate", "file_count": 3, "code_files": 1, "test_files": 0, "doc_files": 1, "loc": 130, "suppressions": 0, "sample_files": ["skills/communicate/SKILL.md", "skills/communicate/references/decision-log-template.tsv", "skills/communicate/scripts/log.sh"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/verify", "file_count": 4, "code_files": 0, "test_files": 0, "doc_files": 4, "loc": 275, "suppressions": 0, "sample_files": ["skills/verify/SKILL.md", "skills/verify/references/feature-map-example/README.md", "skills/verify/references/feature-map-example/create-note.md", "skills/verify/references/feature-map-example/search.md"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "scripts", "file_count": 1, "code_files": 1, "test_files": 0, "doc_files": 0, "loc": 256, "suppressions": 0, "sample_files": ["scripts/validate-jstack.mjs"], "incoming": [], "outgoing": []}, {"name": "(root)", "file_count": 4, "code_files": 0, "test_files": 0, "doc_files": 1, "loc": 122, "suppressions": 0, "sample_files": [".gitignore", "LICENSE", "README.md", "plugin.json"], "incoming": [], "outgoing": [{"target": "skills/jstack-mode", "weight": 22}, {"target": "skills/system-atlas", "weight": 2}, {"target": "docs/harness", "weight": 1}, {"target": "skills/product-strategy-philosophy", "weight": 1}, {"target": "skills/spec-prd", "weight": 1}, {"target": "skills/ai-native-organization", "weight": 1}, {"target": "skills/architect", "weight": 1}, {"target": "skills/ux-design", "weight": 1}, {"target": "skills/security-auditor", "weight": 1}, {"target": "skills/cloud-dev-env", "weight": 1}, {"target": "skills/investigate", "weight": 1}, {"target": "skills/orchestrate", "weight": 1}, {"target": "skills/verify", "weight": 1}, {"target": "skills/unslop", "weight": 1}, {"target": "skills/compound", "weight": 1}, {"target": "skills/communicate", "weight": 1}, {"target": "skills/task-as-code", "weight": 1}, {"target": "skills/llm-agent-architect", "weight": 1}, {"target": "skills/prompt-engineering", "weight": 1}, {"target": "skills/machine-learning-engineer", "weight": 1}, {"target": "skills/chrome-developer", "weight": 1}, {"target": "skills/formal-verification", "weight": 1}]}, {"name": "skills/prompt-engineering", "file_count": 3, "code_files": 0, "test_files": 0, "doc_files": 3, "loc": 759, "suppressions": 0, "sample_files": ["skills/prompt-engineering/SKILL.md", "skills/prompt-engineering/references/compression-examples.md", "skills/prompt-engineering/references/techniques.md"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/security-auditor", "file_count": 1, "code_files": 0, "test_files": 0, "doc_files": 1, "loc": 680, "suppressions": 0, "sample_files": ["skills/security-auditor/SKILL.md"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/orchestrate", "file_count": 1, "code_files": 0, "test_files": 0, "doc_files": 1, "loc": 124, "suppressions": 0, "sample_files": ["skills/orchestrate/SKILL.md"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/compound", "file_count": 1, "code_files": 0, "test_files": 0, "doc_files": 1, "loc": 109, "suppressions": 0, "sample_files": ["skills/compound/SKILL.md"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "skills/investigate", "file_count": 1, "code_files": 0, "test_files": 0, "doc_files": 1, "loc": 100, "suppressions": 0, "sample_files": ["skills/investigate/SKILL.md"], "incoming": [{"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "docs/harness", "file_count": 1, "code_files": 0, "test_files": 0, "doc_files": 1, "loc": 67, "suppressions": 0, "sample_files": ["docs/harness/README.md"], "incoming": [{"source": "skills/jstack-mode", "weight": 2}, {"source": "(root)", "weight": 1}], "outgoing": []}, {"name": "agents", "file_count": 1, "code_files": 0, "test_files": 0, "doc_files": 1, "loc": 14, "suppressions": 0, "sample_files": ["agents/jstack-agent.md"], "incoming": [], "outgoing": []}, {"name": ".claude-plugin", "file_count": 1, "code_files": 0, "test_files": 0, "doc_files": 0, "loc": 0, "suppressions": 0, "sample_files": [".claude-plugin/plugin.json"], "incoming": [], "outgoing": []}, {"name": ".cursor-plugin", "file_count": 1, "code_files": 0, "test_files": 0, "doc_files": 0, "loc": 0, "suppressions": 0, "sample_files": [".cursor-plugin/plugin.json"], "incoming": [], "outgoing": []}, {"name": ".jstack", "file_count": 1, "code_files": 0, "test_files": 0, "doc_files": 0, "loc": 0, "suppressions": 0, "sample_files": [".jstack/factory-metrics.json"], "incoming": [], "outgoing": []}, {"name": "assets", "file_count": 1, "code_files": 0, "test_files": 0, "doc_files": 0, "loc": 0, "suppressions": 0, "sample_files": ["assets/logo.png"], "incoming": [], "outgoing": []}], "edges": [{"from": "(root)", "to": "skills/jstack-mode", "weight": 22}, {"from": "(root)", "to": "skills/system-atlas", "weight": 2}, {"from": "skills/jstack-mode", "to": "docs/harness", "weight": 2}, {"from": "(root)", "to": "docs/harness", "weight": 1}, {"from": "(root)", "to": "skills/product-strategy-philosophy", "weight": 1}, {"from": "(root)", "to": "skills/spec-prd", "weight": 1}, {"from": "(root)", "to": "skills/ai-native-organization", "weight": 1}, {"from": "(root)", "to": "skills/architect", "weight": 1}, {"from": "(root)", "to": "skills/ux-design", "weight": 1}, {"from": "(root)", "to": "skills/security-auditor", "weight": 1}, {"from": "(root)", "to": "skills/cloud-dev-env", "weight": 1}, {"from": "(root)", "to": "skills/investigate", "weight": 1}, {"from": "(root)", "to": "skills/orchestrate", "weight": 1}, {"from": "(root)", "to": "skills/verify", "weight": 1}, {"from": "(root)", "to": "skills/unslop", "weight": 1}, {"from": "(root)", "to": "skills/compound", "weight": 1}, {"from": "(root)", "to": "skills/communicate", "weight": 1}, {"from": "(root)", "to": "skills/task-as-code", "weight": 1}, {"from": "(root)", "to": "skills/llm-agent-architect", "weight": 1}, {"from": "(root)", "to": "skills/prompt-engineering", "weight": 1}, {"from": "(root)", "to": "skills/machine-learning-engineer", "weight": 1}, {"from": "(root)", "to": "skills/chrome-developer", "weight": 1}, {"from": "(root)", "to": "skills/formal-verification", "weight": 1}], "lint_configs": ["scripts/validate-jstack.mjs", "skills/formal-verification/scripts/tsconfig.json", "skills/jstack-mode/scripts/watch-pr/tsconfig.json"], "suppressions": [{"file": "skills/jstack-mode/scripts/watch-pr/types.compile.ts", "line": 76, "token": "@ts-expect-error", "snippet": "// @ts-expect-error BLOCKED with a failing rollup is a refusal, not an allowance."}, {"file": "skills/jstack-mode/scripts/watch-pr/types.compile.ts", "line": 79, "token": "@ts-expect-error", "snippet": "// @ts-expect-error CI cannot be clean while GitHub refuses the merge."}, {"file": "skills/jstack-mode/scripts/watch-pr/types.compile.ts", "line": 82, "token": "@ts-expect-error", "snippet": "// @ts-expect-error READY cannot carry the failing-checks exit code."}, {"file": "skills/jstack-mode/scripts/watch-pr/types.compile.ts", "line": 87, "token": "@ts-expect-error", "snippet": "// @ts-expect-error An open READY row must carry positive readiness proof."}, {"file": "skills/machine-learning-engineer/scripts/neural_network_training.py", "line": 466, "token": "# noqa", "snippet": "import bitsandbytes  # noqa: F401"}, {"file": "skills/ux-design/scripts/component_scaffold.py", "line": 69, "token": "# type: ignore", "snippet": "import token_generator  # type: ignore"}], "functional_docs": [], "feature_list": [], "formal_files": ["skills/formal-verification/scripts/statechart", "skills/formal-verification/scripts/statechart.ts", "skills/formal-verification/scripts/lean/Extract.lean", "skills/formal-verification/scripts/test/corpus/Counter/Counter.tla", "skills/formal-verification/scripts/test/corpus/CounterAction/CounterAction.tla", "skills/formal-verification/scripts/test/corpus/CounterDeadlock/CounterDeadlock.tla", "skills/formal-verification/scripts/test/corpus/CounterFan/CounterFan.tla", "skills/formal-verification/scripts/test/corpus/CounterGuard/CounterGuard.tla", "skills/formal-verification/scripts/test/corpus/CounterInitPast/CounterInitPast.tla", "skills/formal-verification/scripts/test/corpus/CounterInitPastHolds/CounterInitPastHolds.tla", "skills/formal-verification/scripts/test/corpus/CounterInstance/CounterInstance.tla", "skills/formal-verification/scripts/test/corpus/CounterInstance/CounterSteps.tla", "skills/formal-verification/scripts/test/corpus/CounterJump/CounterJump.tla", "skills/formal-verification/scripts/test/corpus/CounterLoop/CounterLoop.tla", "skills/formal-verification/scripts/test/corpus/CounterOrder/CounterOrder.tla", "skills/formal-verification/scripts/test/corpus/CounterRules/CounterRules.tla", "skills/formal-verification/scripts/test/corpus/CounterRules/Moves.tla", "skills/formal-verification/scripts/test/corpus/CounterStart/CounterStart.tla", "skills/formal-verification/scripts/test/corpus/CounterStop/CounterStop.tla", "skills/formal-verification/scripts/test/corpus/CounterTie/CounterTie.tla", "skills/formal-verification/scripts/test/corpus/CounterTieInGraph/CounterTieInGraph.tla", "skills/formal-verification/scripts/test/corpus/CounterView/CounterView.tla", "skills/formal-verification/scripts/test/corpus/DieHard/DieHard.tla", "skills/formal-verification/scripts/test/corpus/FirstRule/FirstRule.tla", "skills/formal-verification/scripts/test/corpus/HiddenClock/HiddenClock.tla", "skills/formal-verification/scripts/test/corpus/Login/Login.tla", "skills/formal-verification/scripts/test/corpus/LoginGuarded/LoginGuarded.tla", "skills/formal-verification/scripts/test/corpus/LoginParallel/LoginParallel.tla", "skills/formal-verification/scripts/test/corpus/MediaPlayer/MediaPlayer.tla", "skills/formal-verification/scripts/test/corpus/MediaPlayerFixed/MediaPlayerFixed.tla"], "visual_assets": [{"path": "assets/logo.png", "kind": "image", "name": "logo.png", "data_uri": ""}], "lineage_docs": [{"path": "skills/communicate/references/decision-log-template.tsv", "title": "decision-log-template.tsv (0 decision rows)", "kind": "TRAIL"}], "tsv_rows": [], "recent_commits": [{"sha": "65fb640", "date": "2026-12-24", "author": "John Shearin", "subject": "feat: add system-atlas skill, Operator Cockpit HTML, repo-hardening playbook, and top-0.1% AI-native upgrades"}, {"sha": "a98c855", "date": "2026-12-24", "author": "John Shearin", "subject": "docs(prototype): require at least 3 genuinely distinct variants"}, {"sha": "7989bf7", "date": "2026-12-24", "author": "John Shearin", "subject": "docs(prototype): allow CDNs, keep zero local server, require localStorage/IndexedDB state + reset"}, {"sha": "7eee506", "date": "2026-12-24", "author": "John Shearin", "subject": "refactor: rename informal pstack terms to catch-up, comment-auditor, minimal-footprint, ready-pr, custom-workflow, plain-english"}, {"sha": "f2c03dd", "date": "2026-12-24", "author": "John Shearin", "subject": "feat: rebuild jstack v1.0.0 as ADE-agnostic PM + Engineering Software Factory (20 skills)"}, {"sha": "200e0d3", "date": "2026-12-24", "author": "John Shearin", "subject": "chore: trim jstack fork to pstack contents at repository root"}, {"sha": "3f7f415", "date": "2026-12-24", "author": "Sahasra Vellanki", "subject": "Merge pull request #1603 from cursor/feat/add-hosted-mcp-plugins-dec24-consolidated"}, {"sha": "f33398d", "date": "2026-12-24", "author": "sahasravellanki1", "subject": "feat(third_party): add 38 hosted MCP plugins"}, {"sha": "b4dd223", "date": "2026-12-23", "author": "Danny Jiang", "subject": "Merge pull request #1599 from cursor/djiang/add-concur-plugin"}, {"sha": "ac52f05", "date": "2026-12-24", "author": "Sahasra Vellanki", "subject": "Merge pull request #1600 from cursor/feat/add-freee-plugin"}, {"sha": "bd06da1", "date": "2026-12-23", "author": "djiang-jq", "subject": "Add SAP Concur plugin"}, {"sha": "40d0229", "date": "2026-12-23", "author": "sahasravellanki1", "subject": "feat(third_party): add freee plugin"}, {"sha": "200f831", "date": "2026-12-23", "author": "Sahasra Vellanki", "subject": "Merge pull request #1598 from cursor/feat/add-marketplace-plugins-consolidated-2026-12-23"}, {"sha": "5724227", "date": "2026-12-23", "author": "sahasravellanki1", "subject": "feat(third_party): add 46 hosted MCP plugins"}, {"sha": "48669ee", "date": "2026-12-22", "author": "Sahasra Vellanki", "subject": "Merge pull request #1594 from cursor/remove-duplicate-wonder-plugin"}], "layers_health": [{"layer": "1. Codebase Shape", "status": "strong", "metric": "29 modules \u00b7 121 code files", "detail": "Live bounded modules extracted directly from directory layout & imports."}, {"layer": "2. Static Analysis & Lints", "status": "warn", "metric": "3 lint/check configs \u00b7 6 suppressions", "detail": "Zero suppressions prevents agents from copying escape hatches."}, {"layer": "3. Behavioral & Property Tests", "status": "strong", "metric": "34 test files \u00b7 0 holdout scenarios", "detail": "Prefer integration, E2E, holdout scenarios, and property tests over brittle mocks."}, {"layer": "4. Formal Methods & Statecharts", "status": "strong", "metric": "52 formal/statechart specs", "detail": "Model critical state machines via `formal-verification` (TLA+/Lean/statecharts)."}, {"layer": "5. Runtime & CDE Isolation", "status": "strong", "metric": "5 IaC/CDE files", "detail": "Ephemeral Terraform/container sandboxes + Digital Twins isolate agent runs."}, {"layer": "6. Agent Feedback Loop & CI", "status": "strong", "metric": "1 CI/validators \u00b7 1 verify-* harnesses", "detail": "Cold-start verified harnesses + fast CI give agents deterministic eyes."}, {"layer": "7. Agent Prose Budget (Last Resort)", "status": "strong", "metric": "0B root prose \u00b7 21 skill/rule docs", "detail": "Keep root AGENTS.md concise (~80\u2013120 lines); shift enforceable rules left."}], "team_metrics": {"recent_prs": [{"id": "65fb640", "date": "2026-12-24", "title": "Add system-atlas per-repo Factory Cockpit, repo-hardening playbook, and top-0.1% AI-native upgrades", "summary": "Added zero-server Factory Cockpit & PR Review Surface generators, SHIFT-LEFT, SWARM-QA, REPO-EVAL, Tech Credit, and OTel/delegated-identity guardrails.", "review_surface": ".audit/pr-review.html", "holdout_pass_rate": "100% (validator + cold-start CLI + VM JS checks)", "status": "merged"}, {"id": "a98c855", "date": "2026-12-24", "title": "Require >=3 distinct variants, CDNs allowed, zero local server, and localStorage/IndexedDB + Reset in prototypes", "summary": "Updated prototype.md, jstack-mode, ux-design, core.md, and validate-jstack.mjs assertions.", "review_surface": "", "holdout_pass_rate": "100% (validator)", "status": "merged"}, {"id": "f2c03dd", "date": "2026-12-24", "title": "Rebuild jstack v1.0.0 as ADE-agnostic PM + Engineering Software Factory", "summary": "Consolidated pstack + agent-skills + Terraform cloud-dev-env into a single flat skills/ directory with zero IDE lock-in.", "review_surface": "", "holdout_pass_rate": "100% (validator)", "status": "merged"}], "shift_left_log": [{"id": "sl-1", "date": "2026-12-24", "mistake": "Markdown docs mentioning @ts-ignore were false-flagged as code suppressions in PR diff scanner", "tier": "Tier 2: Type / Custom Lint", "enforcer": "Filtered generate_pr_review.py suppression scan strictly to CODE_EXTS", "pr": "65fb640"}, {"id": "sl-2", "date": "2026-12-24", "mistake": "Prototype contract rules could silently drift across playbooks and skills", "tier": "Tier 2: Type / Custom Lint", "enforcer": "Added deterministic regex assertions in scripts/validate-jstack.mjs for single-HTML, zero local server, >=3 variants, and localStorage/IndexedDB + Reset", "pr": "a98c855"}, {"id": "sl-3", "date": "2026-12-24", "mistake": "Python syntax validation left __pycache__ bytecode artifacts in working tree", "tier": "Tier 2: Type / Custom Lint", "enforcer": "Switched validate-jstack.mjs to python3 -B ast.parse() and added __pycache__/ to .gitignore", "pr": "f2c03dd"}], "tech_credit": [], "repo_evals": []}};
-const MERMAID_SRC = "flowchart LR\n  M0[\"skills/formal-verification (498f)\"]\n  M1[\"skills/jstack-mode (44f)\"]\n  M2[\"skills/chrome-developer (17f)\"]\n  M3[\"skills/unslop (10f)\"]\n  M4[\"skills/machine-learning-engineer (9f)\"]\n  M5[\"skills/ux-design (7f)\"]\n  M6[\"skills/task-as-code (7f)\"]\n  M7[\"skills/architect (10f)\"]\n  M8[\"skills/system-atlas (4f)\"]\n  M9[\"skills/product-strategy-philosophy (8f)\"]\n  M10[\"skills/ai-native-organization (8f)\"]\n  M11[\"skills/cloud-dev-env (5f)\"]\n  M12[\"skills/spec-prd (7f)\"]\n  M13[\"skills/llm-agent-architect (6f)\"]\n  M14[\"skills/communicate (3f)\"]\n  M15[\"skills/verify (4f)\"]\n  M16[\"scripts (1f)\"]\n  M17[\"(root) (4f)\"]\n  M18[\"skills/prompt-engineering (3f)\"]\n  M19[\"skills/security-auditor (1f)\"]\n  M17 -->|22| M1\n  M17 -->|2| M8\n  M17 -->|1| M9\n  M17 -->|1| M12\n  M17 -->|1| M10\n  M17 -->|1| M7\n  M17 -->|1| M5\n  M17 -->|1| M19\n  M17 -->|1| M11\n  M17 -->|1| M15\n  M17 -->|1| M3\n  M17 -->|1| M14\n  M17 -->|1| M6\n  M17 -->|1| M13\n  M17 -->|1| M18\n  M17 -->|1| M4\n  M17 -->|1| M2\n  M17 -->|1| M0";
-const STORAGE_KEY = "jstack-factory-cockpit:jstack:v1";
+const STORAGE_KEY = "jstack-brief:jstack:v1";
 
-const DEFAULT_STATE = () => ({
-  theme: null,
-  tab: "overview",
-  owned: {},
-  shiftLeftLog: JSON.parse(JSON.stringify(DATA.team_metrics.shift_left_log || [])),
-  techCredit: JSON.parse(JSON.stringify(DATA.team_metrics.tech_credit || [])),
-  repoEvals: JSON.parse(JSON.stringify(DATA.team_metrics.repo_evals || []))
-});
+const ROUTES = [
+  { cat: "pm", name: "product-strategy", kind: "Playbook", desc: "Create, evolve, or stress-test a Product Strategy Philosophy (docs/psp/).", prompt: "Use jstack-mode (playbooks/product-strategy.md) to create a Product Strategy Philosophy with Anti-Goals, Even-Over trade-offs, and UX Smell Tests." },
+  { cat: "pm", name: "product-triage", kind: "Playbook", desc: "L0→L3 Abstraction Laddering, 5-way Verdict + Tech Credit deferral lens, or bug intake.", prompt: "Use jstack-mode (playbooks/product-triage.md) to triage this request against our PSP, climbing L0->L3 and evaluating Tech Credit." },
+  { cat: "pm", name: "spec-and-scenarios", kind: "Playbook", desc: "Model interview → vertical-slice PRD, feature_list.json, ADR, and Holdout Scenarios.", prompt: "Use jstack-mode (playbooks/spec-and-scenarios.md) to interview me on edge cases, then produce a vertical-slice PRD, feature_list.json, and holdout scenarios." },
+  { cat: "pm", name: "product-discovery & drift-audit", kind: "Playbook", desc: "Proactive roadmap discovery or auditing PSP vs. shipped codebase for silent drift.", prompt: "Use jstack-mode (playbooks/product-drift-audit.md) to audit our codebase, UI, and backlog against docs/psp/ for silent drift." },
+  { cat: "eng", name: "repo-hardening", kind: "Playbook", desc: "First-2-weeks trace audit, dead code deletion, AST codemod suppression ban, fast verify-<app>.", prompt: "Use jstack-mode (playbooks/repo-hardening.md) to harden this repo: inspect agent traces, eliminate lint suppressions, and build a fast hermetic check." },
+  { cat: "eng", name: "prototype", kind: "Playbook", desc: "Single self-contained HTML mockup (zero local server, CDNs allowed, ≥3 variants, localStorage + Reset).", prompt: "Use jstack-mode (playbooks/prototype.md) to build a single self-contained HTML prototype with at least 3 genuinely distinct variants, persistent state, and a Reset button." },
+  { cat: "eng", name: "feature", kind: "Playbook", desc: "PSP gate, Evidence-Before-Edit, Restart-on-Divergence, Shift-Left, and live verification.", prompt: "Use jstack-mode (playbooks/feature.md) to build this slice: declare the proof artifact before editing, verify on the real surface, and open a clean PR." },
+  { cat: "eng", name: "investigation (TEACH & BLAST-RADIUS)", kind: "Playbook", desc: "Progressive ≤6-box mental-model walkthroughs and executed proof of the one load-bearing safety fact.", prompt: "Use investigate in TEACH + BLAST-RADIUS mode so I can explain this subsystem's data flow, invariants, and rollback path in 60 seconds." },
+  { cat: "factory", name: "system-atlas (BRIEF & PR-REVIEW)", kind: "Skill", desc: "Run gather_facts.py and author a crisp editorial Repo Architecture Brief or Per-PR Review Surface.", prompt: "Use system-atlas to run gather_facts.py and update docs/factory-cockpit.html (or author .audit/pr-review.html) with real architecture flows, proofs, and zero empty tables." },
+  { cat: "factory", name: "cloud-dev-env & factory-run", kind: "Skill / Playbook", desc: "Ephemeral Terraform VM/container sandboxes + env-ctl + Digital Twins + OTel/kill switches + Holdouts.", prompt: "Use cloud-dev-env to scaffold a cloud-agnostic Terraform CDE with env-ctl, OIDC identity, egress allowlist, and SSH agent dispatch." },
+  { cat: "factory", name: "compound (SHIFT-LEFT & PRUNE-PROSE)", kind: "Skill", desc: "Turn any single review correction into a permanent type/lint/test now, and ablate bloated AGENTS.md.", prompt: "Shift left: use compound (SHIFT-LEFT mode) to turn the correction I just gave into a mechanical check and delete any duplicate prose." },
+  { cat: "factory", name: "verify (SWARM-QA & REPO-EVAL)", kind: "Skill", desc: "verify-<app> harnesses, property/mutation/DST tests, Holdout Scenarios, Swarm QA, and real Repo Evals.", prompt: "Use verify (REPO-EVAL mode) to build a 5-ticket eval suite from real git history so we can grade models and skills on this repo." },
+  { cat: "factory", name: "orchestrate & communicate", kind: "Skill", desc: "Topology-matched ARENA/SWARM/INTERROGATE + plain-English CATCH-UP and show-me-your-work TSV trails.", prompt: "Use communicate (CATCH-UP mode) to brief me on what changed since my last message and list only decisions waiting on me." },
+  { cat: "specialist", name: "architect · ux-design · security-auditor", kind: "Skill", desc: "MICRO/SYSTEM ADRs, Anti-AI-Slop WCAG 2.2 UI systems, and 8-phase OWASP/LLM/ASI01-10 pentesting.", prompt: "Use architect, ux-design, and security-auditor to review this design and diff before merge." },
+  { cat: "specialist", name: "formal-verification", kind: "Skill", desc: "TLA+ (TLC), Lean 4, and bundled statechart Mermaid compiler for stateful/distributed invariants.", prompt: "Use formal-verification to model this state machine in TLA+ and render its statechart." },
+  { cat: "specialist", name: "ai-native-org · llm · prompt · ml · chrome · task-as-code", kind: "Skill", desc: "Org transformation, agent platforms, prompt engineering, PyTorch/RLVR, Chrome/WebGPU, and keyless Python SDKs.", prompt: "Load the matching jstack domain specialist skill for this subsystem." }
+];
+
+const AUDIT = [
+  { id: "a1", area: "2 AM Rule", text: "I can explain the end-to-end architecture, boundaries, failure modes, and rollback path of every subsystem merged this week in 60 seconds." },
+  { id: "a2", area: "Visual Clarity", text: "Uncertain UX flows start with a ≥3-variant single-HTML prototype, and UI PRs attach screenshots of populated/empty/loading/error states." },
+  { id: "a3", area: "Functional Truth", text: "Holdout scenarios (scenarios/) and User-POV feature maps (verify-<app>/features/) are co-authored and verified independently of the builder." },
+  { id: "a4", area: "Shift Left", text: "Every repeated agent correction becomes a type, custom lint, AST codemod, or property test — and duplicate prose gets deleted." },
+  { id: "a5", area: "Zero Suppressions", text: "CI blocks new lint/type suppressions (eslint-disable, @ts-ignore, noqa, any) so future agents never copy shortcuts." },
+  { id: "a6", area: "Evidence First", text: "Agents declare the exact proof artifact before editing code, and discard/restart diverged branches instead of sunk-cost patching." },
+  { id: "a7", area: "Topology", text: "We match coupling to topology: 1 driver for coupled architecture, 2–5 worktrees for disjoint slices, Arena for forks — no 30-agent roleplay swarms." },
+  { id: "a8", area: "Repo Evals", text: "We evaluate new frontier models and skill edits against a 5–10 ticket repo eval suite rather than public leaderboards." },
+  { id: "a9", area: "Isolation", text: "Autonomous runs execute inside isolated sandboxes (worktrees/Terraform CDEs) with delegated identities, write-only OTel tracing, and kill switches." },
+  { id: "a10", area: "Strategy & Tech Credit", text: "Features pass the PSP-First Gate (Anti-Goals, L0→L3) and low-urgency complex edge work is intentionally deferred as Tech Credit." }
+];
 
 const store = {
-  load() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return DEFAULT_STATE();
-      return Object.assign(DEFAULT_STATE(), JSON.parse(raw));
-    } catch (_) { return DEFAULT_STATE(); }
-  },
+  load() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (_) { return {}; } },
   save(v) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(v)); } catch (_) {} },
   clear() { try { localStorage.removeItem(STORAGE_KEY); } catch (_) {} }
 };
 
 let state = store.load();
+state.audit = state.audit || {};
+state.tab = state.tab || "arch";
 
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-function copyText(text, btn, label) {
-  const done = () => { btn.textContent = "Copied!"; setTimeout(() => { btn.textContent = label; }, 1400); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done);
-  else { prompt("Copy:", text); done(); }
-}
-
+// Theme
 const root = document.documentElement;
 function applyTheme(t) {
   if (t === "dark" || t === "light") root.setAttribute("data-theme", t);
@@ -305,276 +505,86 @@ document.getElementById("theme-toggle").addEventListener("click", () => {
   store.save(state);
 });
 
+// Tabs
 const tabs = [...document.querySelectorAll(".tab")];
 const panels = [...document.querySelectorAll(".panel")];
+const jump = document.getElementById("jump-select");
 function showTab(id) {
+  if (!tabs.some(t => t.dataset.tab === id)) id = "arch";
   tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.tab === id ? "true" : "false"));
   panels.forEach(p => p.hidden = p.dataset.panel !== id);
+  jump.value = id;
   state.tab = id;
   store.save(state);
 }
 tabs.forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+jump.addEventListener("change", () => showTab(jump.value));
 showTab(state.tab);
 
-function renderHeaderMetrics() {
-  const fs = DATA.factory_score;
-  const mods = DATA.modules.slice(0, 20);
-  const ownedDone = mods.filter(m => state.owned[m.name]).length;
-  document.getElementById("hero-banner").innerHTML = `
-    <div>
-      <span class="pill info">AI-Native Software Factory Operating Status</span>
-      <div style="margin-top:8px;font-size:22px;font-weight:700">${esc(fs.maturity)}</div>
-      <p class="muted" style="margin:6px 0 0">${fs.active_stages} of ${fs.total_stages} jstack factory stages active in this repo · Updated automatically on each PR via <code>system-atlas</code>.</p>
-    </div>
-    <div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline">
-        <span class="score-big">${fs.pct}%</span>
-        <span class="muted">Factory Readiness Score</span>
-      </div>
-      <div class="bar"><span style="width:${fs.pct}%"></span></div>
-      <div class="muted" style="font-size:13px;margin-top:8px">2 AM Cognitive Ownership: <strong>${ownedDone} / ${mods.length}</strong> modules · Suppressions: <strong>${DATA.totals.suppressions}</strong></div>
-    </div>
-  `;
-
-  const T = DATA.totals;
-  document.getElementById("summary-metrics").innerHTML = [
-    [T.modules, "Bounded Modules"],
-    [T.edges, "Live Import Edges"],
-    [T.lint_configs, "Lint & CI Configs"],
-    [T.suppressions, "Lint/Type Suppressions"],
-    [state.shiftLeftLog.length, "Shift-Left Checks"],
-    [state.repoEvals.length, "Repo Eval Runs"]
-  ].map(([v, l]) => `<div class="metric"><div class="metric-v">${esc(v)}</div><div class="metric-l">${esc(l)}</div></div>`).join("");
-}
-
-// Tab 1: Factory Stages + 7-Layer Health
-const stagesBox = document.getElementById("stages-grid");
-stagesBox.innerHTML = DATA.factory_stages.map((s, idx) => `
-  <article class="stage ${esc(s.status)}">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
-      <strong>${esc(s.step)}</strong>
-      <span class="pill ${esc(s.status)}">${esc(s.status.toUpperCase())}</span>
-    </div>
-    <div class="muted" style="font-size:13px">Skill: <code>${esc(s.skill)}</code></div>
-    <div style="font-size:13.5px">${esc(s.evidence)}</div>
-    <div class="muted" style="font-size:12.5px">${esc(s.action)}</div>
-    <div><button type="button" data-stage-copy="${idx}" style="font-size:12.5px;min-height:30px;padding:3px 9px">Copy Next Prompt</button></div>
-  </article>
-`).join("");
-stagesBox.querySelectorAll("[data-stage-copy]").forEach(btn => btn.addEventListener("click", () => {
-  const s = DATA.factory_stages[Number(btn.dataset.stageCopy)];
-  copyText(s.action, btn, "Copy Next Prompt");
-}));
-
-document.getElementById("health-table-box").innerHTML = `<table><thead><tr><th>Layer</th><th>Status</th><th>Measured</th><th>Guidance</th></tr></thead><tbody>` +
-  DATA.layers_health.map(l => `<tr><td><strong>${esc(l.layer)}</strong></td><td><span class="pill ${esc(l.status)}">${esc(l.status.toUpperCase())}</span></td><td><code>${esc(l.metric)}</code></td><td class="muted">${esc(l.detail)}</td></tr>`).join("") +
-  `</tbody></table>`;
-
-// Tab 2: Recent Updates
-const prs = DATA.team_metrics.recent_prs || [];
-document.getElementById("recent-prs-box").innerHTML = prs.length
-  ? `<table><thead><tr><th>PR</th><th>Date</th><th>Update &amp; Summary</th><th>Holdouts</th><th>Status</th></tr></thead><tbody>` +
-    prs.map(p => `<tr><td><code>${esc(p.id)}</code></td><td>${esc(p.date || "")}</td><td><strong>${esc(p.title)}</strong><br><span class="muted">${esc(p.summary || "")}</span>${p.review_surface ? `<br><span class="muted">Surface: <code>${esc(p.review_surface)}</code></span>` : ""}</td><td><code>${esc(p.holdout_pass_rate || "n/a")}</code></td><td><span class="pill ${esc(p.status || "info")}">${esc((p.status || "open").toUpperCase())}</span></td></tr>`).join("") + `</tbody></table>`
-  : `<p class="muted">No PR highlights logged yet in <code>.jstack/factory-metrics.json</code>. <code>playbooks/opening-a-pr.md</code> updates this list on every PR.</p>`;
-
-document.getElementById("commits-box").innerHTML = DATA.recent_commits.length
-  ? `<table><thead><tr><th>SHA</th><th>Date</th><th>Summary</th></tr></thead><tbody>` +
-    DATA.recent_commits.map(c => `<tr><td><code>${esc(c.sha)}</code></td><td>${esc(c.date)}</td><td>${esc(c.subject)}</td></tr>`).join("") + `</tbody></table>`
-  : `<p class="muted">No git history found.</p>`;
-
-document.getElementById("lineage-box").innerHTML = (DATA.lineage_docs.length || DATA.tsv_rows.length)
-  ? (DATA.lineage_docs.length ? `<table><thead><tr><th>Type</th><th>Document</th><th>Path</th></tr></thead><tbody>` + DATA.lineage_docs.slice(0, 15).map(d => `<tr><td><span class="pill info">${esc(d.kind)}</span></td><td>${esc(d.title)}</td><td><code>${esc(d.path)}</code></td></tr>`).join("") + `</tbody></table>` : "") +
-    (DATA.tsv_rows.length ? `<h4 style="margin:12px 0 6px">Latest TSV Decision Trail Rows</h4><table><thead><tr><th>Phase</th><th>Decision</th><th>Result</th></tr></thead><tbody>` + DATA.tsv_rows.map(r => `<tr><td><code>${esc(r.phase)}</code></td><td>${esc(r.decision)}</td><td><code>${esc(r.result)}</code></td></tr>`).join("") + `</tbody></table>` : "")
-  : `<p class="muted">No PSP, ADR, PDR, or TSV decision trails yet.</p>`;
-
-// Tab 3: Architecture & Lints
-document.getElementById("mermaid-fallback").textContent = MERMAID_SRC;
-let selectedMod = DATA.modules[0] ? DATA.modules[0].name : null;
-function renderModDetail(name) {
-  const m = DATA.modules.find(x => x.name === name);
-  const box = document.getElementById("mod-detail");
-  if (!m) { box.innerHTML = "<p class='muted'>No module selected.</p>"; return; }
-  box.innerHTML = `
-    <h3><code>${esc(m.name)}</code></h3>
-    <p class="muted">${m.file_count} files · ${m.code_files} code · ${m.test_files} tests · ${m.loc.toLocaleString()} LOC · ${m.suppressions} suppressions</p>
-    <h4>Depends on (${m.outgoing.length})</h4>
-    <p>${m.outgoing.length ? m.outgoing.map(e => `<span class="pill">${esc(e.target)} (${e.weight})</span>`).join(" ") : "<span class='muted'>None detected</span>"}</p>
-    <h4>Used by (${m.incoming.length})</h4>
-    <p>${m.incoming.length ? m.incoming.map(e => `<span class="pill">${esc(e.source)} (${e.weight})</span>`).join(" ") : "<span class='muted'>None detected</span>"}</p>
-    <h4>Sample files</h4>
-    <ul>${m.sample_files.map(f => `<li><code>${esc(f)}</code></li>`).join("")}</ul>
-  `;
-}
-function renderModList() {
-  const q = (document.getElementById("mod-search").value || "").toLowerCase();
-  const filtered = DATA.modules.filter(m => !q || m.name.toLowerCase().includes(q) || m.sample_files.some(f => f.toLowerCase().includes(q)));
-  document.getElementById("mod-count").textContent = filtered.length;
-  const list = document.getElementById("mod-list");
-  list.innerHTML = filtered.map(m => `
-    <button type="button" class="mod-item" data-mod="${esc(m.name)}" aria-current="${m.name === selectedMod ? "true" : "false"}">
-      <span><strong><code>${esc(m.name)}</code></strong><br><span class="muted">${m.file_count} files · ${m.loc.toLocaleString()} LOC</span></span>
-      <span>${m.suppressions ? `<span class="pill warn">${m.suppressions} supp</span>` : `<span class="pill strong">clean</span>`}</span>
-    </button>
-  `).join("") || "<p class='muted'>No matching modules.</p>";
-  list.querySelectorAll(".mod-item").forEach(btn => btn.addEventListener("click", () => {
-    selectedMod = btn.dataset.mod;
-    renderModList();
-    renderModDetail(selectedMod);
+// Router
+let activeCat = "all";
+function renderRouter() {
+  const q = (document.getElementById("router-search").value || "").trim().toLowerCase();
+  const rows = ROUTES.filter(r =>
+    (activeCat === "all" || r.cat === activeCat) &&
+    (!q || (r.name + " " + r.desc + " " + r.prompt).toLowerCase().includes(q))
+  );
+  const grid = document.getElementById("router-grid");
+  grid.innerHTML = rows.map((r, i) => `
+    <article class="r-card">
+      <div class="r-head"><strong><code>${esc(r.name)}</code></strong><span class="pill info">${esc(r.kind)}</span></div>
+      <div class="muted" style="font-size:14px">${esc(r.desc)}</div>
+      <div class="prompt-box">${esc(r.prompt)}</div>
+      <button type="button" class="copy-btn" data-copy-idx="${i}">Copy Kickoff Prompt</button>
+    </article>
+  `).join("") || `<p class="muted">No matching playbooks or skills.</p>`;
+  grid.querySelectorAll("[data-copy-idx]").forEach(btn => btn.addEventListener("click", () => {
+    const text = rows[Number(btn.dataset.copyIdx)].prompt;
+    const done = () => { btn.textContent = "Copied!"; setTimeout(() => { btn.textContent = "Copy Kickoff Prompt"; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done);
+    else { prompt("Copy prompt:", text); done(); }
   }));
 }
-document.getElementById("mod-search").addEventListener("input", renderModList);
-renderModList();
-if (selectedMod) renderModDetail(selectedMod);
+document.querySelectorAll("#router-chips .chip-btn").forEach(btn => btn.addEventListener("click", () => {
+  activeCat = btn.dataset.cat;
+  document.querySelectorAll("#router-chips .chip-btn").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+  renderRouter();
+}));
+document.getElementById("router-search").addEventListener("input", renderRouter);
+renderRouter();
 
-document.getElementById("lint-configs-box").innerHTML = DATA.lint_configs.length
-  ? `<ul>` + DATA.lint_configs.map(c => `<li><code>${esc(c)}</code></li>`).join("") + `</ul>`
-  : `<p class="muted">No standard linter/typecheck config detected yet. Run <code>playbooks/repo-hardening.md</code>.</p>`;
-
-document.getElementById("supp-count").textContent = DATA.suppressions.length;
-document.getElementById("suppressions-box").innerHTML = DATA.suppressions.length
-  ? `<table><thead><tr><th>Location</th><th>Token</th><th>Code</th></tr></thead><tbody>` +
-    DATA.suppressions.slice(0, 30).map(s => `<tr><td><code>${esc(s.file)}:${s.line}</code></td><td><span class="pill warn">${esc(s.token)}</span></td><td><code>${esc(s.snippet)}</code></td></tr>`).join("") + `</tbody></table>`
-  : `<p class="muted">Zero lint/type suppressions detected across scanned code files.</p>`;
-
-// Tab 4: Visual & Functional Reality
-document.getElementById("feature-list-box").innerHTML = DATA.feature_list.length
-  ? `<table><thead><tr><th>ID</th><th>Description</th><th>Status</th><th>Source</th></tr></thead><tbody>` +
-    DATA.feature_list.map(i => `<tr><td><code>${esc(i.id)}</code></td><td>${esc(i.description)}</td><td><span class="pill ${i.passes ? "strong" : "warn"}">${i.passes ? "PASS" : "PENDING"}</span></td><td><code>${esc(i.source)}</code></td></tr>`).join("") + `</tbody></table>`
-  : `<p class="muted">No <code>feature_list.json</code> discovered yet. Create one via <code>spec-prd</code>.</p>`;
-
-document.getElementById("functional-docs-box").innerHTML = DATA.functional_docs.length
-  ? `<table><thead><tr><th>Type</th><th>Title</th><th>Path</th></tr></thead><tbody>` +
-    DATA.functional_docs.map(d => `<tr><td><span class="pill info">${esc(d.kind)}</span></td><td>${esc(d.title)}</td><td><code>${esc(d.path)}</code></td></tr>`).join("") + `</tbody></table>`
-  : `<p class="muted">No <code>verify-*/features/</code>, <code>scenarios/</code>, or <code>docs/specs/</code> files yet.</p>`;
-
-document.getElementById("formal-docs-box").innerHTML = DATA.formal_files.length
-  ? `<ul>` + DATA.formal_files.map(f => `<li><code>${esc(f)}</code></li>`).join("") + `</ul>`
-  : `<p class="muted">No TLA+, Lean, or statechart models discovered yet.</p>`;
-
-document.getElementById("visual-gallery").innerHTML = DATA.visual_assets.length
-  ? DATA.visual_assets.map(v => v.kind === "image"
-      ? `<div class="shot">${v.data_uri ? `<img src="${v.data_uri}" alt="${esc(v.name)}">` : `<div style="padding:28px;text-align:center" class="muted">Large image</div>`}<div class="shot-body"><strong>${esc(v.name)}</strong><br><code>${esc(v.path)}</code></div></div>`
-      : `<div class="shot"><div style="padding:26px;text-align:center"><strong>Interactive HTML Prototype</strong></div><div class="shot-body"><strong>${esc(v.name)}</strong><br><code>${esc(v.path)}</code></div></div>`
-    ).join("")
-  : `<p class="muted">No UI captures or HTML prototypes found yet. Pass <code>--screenshots-dir</code> or run <code>playbooks/prototype.md</code>.</p>`;
-
-// Tab 5: Team Habits & 2 AM Ownership
-function renderHabits() {
-  const mods = DATA.modules.slice(0, 20);
-  const done = mods.filter(m => state.owned[m.name]).length;
-  document.getElementById("ownership-score").textContent = `${done} / ${mods.length} modules verified for 2 AM readiness`;
-  const oList = document.getElementById("ownership-list");
-  oList.innerHTML = mods.map(m => `
-    <label class="check-item">
-      <input type="checkbox" data-own="${esc(m.name)}" ${state.owned[m.name] ? "checked" : ""}>
-      <span><strong><code>${esc(m.name)}</code></strong> — I can explain its data flow, boundaries, failure modes, and rollback path in 60s.</span>
+// Audit
+function renderAudit() {
+  const done = AUDIT.filter(a => state.audit[a.id]).length;
+  const callout = document.getElementById("audit-callout");
+  document.getElementById("audit-score").textContent = `${done} of ${AUDIT.length} habits & ownership checks verified`;
+  callout.className = "callout " + (done >= 8 ? "tone-good" : (done >= 4 ? "" : "tone-warn"));
+  document.getElementById("audit-msg").textContent = done === AUDIT.length
+    ? "All 10 checks verified — strong 2 AM ownership and deterministic factory leverage."
+    : "Focus on unchecked items below to eliminate cognitive debt and raise deterministic leverage.";
+  const list = document.getElementById("audit-list");
+  list.innerHTML = AUDIT.map(a => `
+    <label class="audit-item">
+      <input type="checkbox" data-audit="${esc(a.id)}" ${state.audit[a.id] ? "checked" : ""}>
+      <span><span class="pill info">${esc(a.area)}</span> ${esc(a.text)}</span>
     </label>
   `).join("");
-  oList.querySelectorAll("input[data-own]").forEach(cb => cb.addEventListener("change", () => {
-    state.owned[cb.dataset.own] = cb.checked;
+  list.querySelectorAll("input[data-audit]").forEach(cb => cb.addEventListener("change", () => {
+    state.audit[cb.dataset.audit] = cb.checked;
     store.save(state);
-    renderHabits();
-    renderHeaderMetrics();
-  }));
-
-  document.getElementById("sl-list").innerHTML = state.shiftLeftLog.length
-    ? `<table><thead><tr><th>Tier</th><th>Mistake → Enforcer</th><th></th></tr></thead><tbody>` +
-      state.shiftLeftLog.map(s => `<tr><td><span class="pill strong">${esc(s.tier)}</span></td><td><strong>${esc(s.mistake)}</strong><br><span class="muted">${esc(s.enforcer)} (${esc(s.date || "")})</span></td><td><button type="button" data-del-sl="${esc(s.id)}">✕</button></td></tr>`).join("") + `</tbody></table>`
-    : `<p class="muted">No Shift-Left entries yet.</p>`;
-  document.querySelectorAll("[data-del-sl]").forEach(b => b.addEventListener("click", () => {
-    state.shiftLeftLog = state.shiftLeftLog.filter(x => x.id !== b.dataset.delSl);
-    store.save(state); renderHabits(); renderHeaderMetrics();
-  }));
-
-  document.getElementById("tc-list").innerHTML = state.techCredit.length
-    ? `<table><thead><tr><th>Status</th><th>Deferred Capability</th><th></th></tr></thead><tbody>` +
-      state.techCredit.map(t => `<tr><td><button type="button" class="pill ${t.status === "Shipped" ? "strong" : "warn"}" data-toggle-tc="${esc(t.id)}">${esc(t.status)}</button></td><td><strong>${esc(t.item)}</strong><br><span class="muted">Revisit: ${esc(t.trigger || "")}</span></td><td><button type="button" data-del-tc="${esc(t.id)}">✕</button></td></tr>`).join("") + `</tbody></table>`
-    : `<p class="muted">No Tech Credit deferrals logged.</p>`;
-  document.querySelectorAll("[data-toggle-tc]").forEach(b => b.addEventListener("click", () => {
-    const order = ["Deferred", "Revisited", "Shipped"];
-    const item = state.techCredit.find(x => x.id === b.dataset.toggleTc);
-    if (item) item.status = order[(order.indexOf(item.status) + 1) % order.length];
-    store.save(state); renderHabits();
-  }));
-  document.querySelectorAll("[data-del-tc]").forEach(b => b.addEventListener("click", () => {
-    state.techCredit = state.techCredit.filter(x => x.id !== b.dataset.delTc);
-    store.save(state); renderHabits();
-  }));
-
-  const sortedEvals = [...state.repoEvals].sort((a, b) => Number(b.pass_rate) - Number(a.pass_rate));
-  document.getElementById("ev-list").innerHTML = sortedEvals.length
-    ? `<table><thead><tr><th>Model &amp; Harness</th><th>Pass %</th><th>Cost / Latency</th><th></th></tr></thead><tbody>` +
-      sortedEvals.map(e => `<tr><td><code>${esc(e.model)}</code></td><td><span class="pill ${Number(e.pass_rate) >= 85 ? "strong" : "warn"}">${esc(e.pass_rate)}%</span></td><td>${esc(e.cost_latency || "n/a")}</td><td><button type="button" data-del-ev="${esc(e.id)}">✕</button></td></tr>`).join("") + `</tbody></table>`
-    : `<p class="muted">No repo eval runs logged yet.</p>`;
-  document.querySelectorAll("[data-del-ev]").forEach(b => b.addEventListener("click", () => {
-    state.repoEvals = state.repoEvals.filter(x => x.id !== b.dataset.delEv);
-    store.save(state); renderHabits(); renderHeaderMetrics();
+    renderAudit();
   }));
 }
+renderAudit();
 
-document.getElementById("sl-add").addEventListener("click", () => {
-  const mistake = document.getElementById("sl-mistake").value.trim();
-  const enforcer = document.getElementById("sl-enforcer").value.trim();
-  const tier = document.getElementById("sl-tier").value;
-  if (!mistake) return;
-  state.shiftLeftLog.unshift({ id: "sl-" + Date.now(), date: new Date().toISOString().slice(0, 10), mistake, tier, enforcer: enforcer || "Mechanical check" });
-  document.getElementById("sl-mistake").value = "";
-  document.getElementById("sl-enforcer").value = "";
-  store.save(state); renderHabits(); renderHeaderMetrics();
-});
-
-document.getElementById("tc-add").addEventListener("click", () => {
-  const item = document.getElementById("tc-item").value.trim();
-  const trigger = document.getElementById("tc-trigger").value.trim();
-  if (!item) return;
-  state.techCredit.unshift({ id: "tc-" + Date.now(), item, trigger: trigger || "Next frontier drop", status: "Deferred" });
-  document.getElementById("tc-item").value = "";
-  document.getElementById("tc-trigger").value = "";
-  store.save(state); renderHabits();
-});
-
-document.getElementById("ev-add").addEventListener("click", () => {
-  const model = document.getElementById("ev-model").value.trim();
-  const pass_rate = Number(document.getElementById("ev-pass").value);
-  const cost_latency = document.getElementById("ev-cost").value.trim();
-  if (!model || Number.isNaN(pass_rate)) return;
-  state.repoEvals.unshift({ id: "ev-" + Date.now(), date: new Date().toISOString().slice(0, 10), model, pass_rate: Math.max(0, Math.min(100, pass_rate)), cost_latency: cost_latency || "n/a" });
-  document.getElementById("ev-model").value = "";
-  document.getElementById("ev-pass").value = "";
-  document.getElementById("ev-cost").value = "";
-  store.save(state); renderHabits(); renderHeaderMetrics();
-});
-
-document.getElementById("export-metrics").addEventListener("click", () => {
-  const out = {
-    schema_version: 1,
-    project_name: DATA.repo_name,
-    team_name: DATA.team_name,
-    updated_at: new Date().toISOString(),
-    recent_prs: DATA.team_metrics.recent_prs || [],
-    shift_left_log: state.shiftLeftLog,
-    tech_credit: state.techCredit,
-    repo_evals: state.repoEvals
-  };
-  const blob = new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "factory-metrics.json";
-  a.click();
-});
-
+// Reset
 document.getElementById("reset-btn").addEventListener("click", () => {
   store.clear();
-  state = DEFAULT_STATE();
+  state = { audit: {}, tab: "arch", theme: null };
   applyTheme(null);
-  showTab("overview");
-  renderHabits();
-  renderHeaderMetrics();
+  showTab("arch");
+  renderAudit();
 });
-
-renderHabits();
-renderHeaderMetrics();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer onload="(function(){ if (!window.mermaid) return; mermaid.initialize({ startOnLoad: false, theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'neutral' }); mermaid.render('cockpit-graph-svg', MERMAID_SRC).then(function(r){ document.getElementById('mermaid-container').innerHTML = r.svg; }).catch(function(){}); })()"></script>
 </body>
 </html>

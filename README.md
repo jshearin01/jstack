@@ -34,17 +34,12 @@ Both [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) and [`.cursor-
 
 ---
 
-## Per-Repo AI-Native Factory Cockpit & PR Review Surfaces (Zero Local Server)
+## Editorial Architecture & Factory Briefs (Zero Local Server)
 
-Every repository using `jstack` maintains a single-file HTML dashboard updated automatically on each PR (`playbooks/opening-a-pr.md` & `playbooks/factory-run.md`):
+Instead of noisy auto-generated file-count dumps or empty tables, [`system-atlas`](./skills/system-atlas/SKILL.md) pairs a read-only fact collector (`gather_facts.py`) with **agent-authored editorial single-HTML briefs**:
 
-- **Per-Repo Factory Cockpit (`docs/factory-cockpit.html` + `.jstack/factory-metrics.json`):** See the live dogfooded example for this repo at [`docs/factory-cockpit.html`](./docs/factory-cockpit.html). Open directly in any browser (`file://`) for a quick glance at:
-  1. **AI-Native Factory Maturity Score (L1–L5) & 8-Stage `jstack` Loop** (showing which factory stages are Active, Partial, or Missing in *this* repo with 1-click next prompts).
-  2. **Recent PR Updates, Commits & Decision Lineage** (PSP, ADR, PDR, TSV trails).
-  3. **Live Architecture Graph & Lint Health** (real AST/import dependency map, active lint configs, and every surviving suppression with `file:line`).
-  4. **Visual & Functional Reality** (`feature_list.json`, `verify-*/features/`, holdout scenarios, statecharts, UI screenshots & prototypes).
-  5. **Team Habits & 2 AM Cognitive Ownership** (per-module 2 AM checklist, Shift-Left log, Tech Credit ledger, Repo Eval leaderboard — persisted in `localStorage` with **Export `factory-metrics.json`** and **Reset / Clear State**).
-- **Per-PR Interactive Review Surface (`.audit/pr-<slug>-review.html`):** Replaces line-by-line boilerplate diff review with touched architecture boundaries, new code suppressions, Blast-Radius safety fact, screenshots/proofs, and `Accept / Shift Left / Block` assumption triage.
+- **Per-Repo Architecture & Factory Brief (`docs/factory-cockpit.html`):** See the live brief for this repo at [`docs/factory-cockpit.html`](./docs/factory-cockpit.html). Open directly via `file://` to inspect how the system actually works (real flow diagrams & trade-offs), plain-English recent updates, active lints/suppressions & honest gaps, a 1-click Skill & Playbook Launcher, and a `localStorage`-persisted **2 AM Ownership Audit** with Reset/Clear. Updated only on meaningful architectural, functional, or guardrail PRs.
+- **Per-PR Interactive Review Surface (`.audit/pr-<slug>-review.html`, gitignored):** Replaces line-by-line boilerplate diff skimming with touched boundaries, executed proofs, screenshots, and `Accept / Shift Left / Block` assumption triage with 1-click verdict export.
 
 ---
 
@@ -54,10 +49,10 @@ Every repository using `jstack` maintains a single-file HTML dashboard updated a
 2. **Start any non-trivial task with [`jstack-mode`](./skills/jstack-mode/SKILL.md):**
    - Product strategy: *"Use `jstack-mode` to create a Product Strategy Philosophy for this repo."*
    - Feature triage: *"Use `jstack-mode` to triage this customer request against our PSP (including Tech Credit)."*
-   - Legacy repo hardening: *"Use `jstack-mode` (`repo-hardening`) to harden this repo and initialize `docs/factory-cockpit.html`."*
+   - Legacy repo hardening: *"Use `jstack-mode` (`repo-hardening`) to harden this repo and author `docs/factory-cockpit.html`."*
    - Prototype a fork: *"Use `jstack-mode` to prototype 3+ onboarding layouts as a single self-contained HTML file with persistent state."*
    - Spec + scenarios: *"Use `jstack-mode` to write an SDD vertical-slice PRD, `feature_list.json`, and holdout scenarios for billing."*
-   - Refresh the team cockpit & PR review: *"Use `system-atlas` to update `.jstack/factory-metrics.json`, regenerate `docs/factory-cockpit.html`, and generate `.audit/pr-review.html`."*
+   - Understand what the factory built: *"Use `system-atlas` to run `gather_facts.py` and author/update `docs/factory-cockpit.html` (or `.audit/pr-review.html`)."*
    - Ephemeral cloud sandbox: *"Use `cloud-dev-env` to scaffold a cloud-agnostic Terraform CDE for AWS and GCP with Claude Code and Codex over SSH."*
 
 ---
@@ -76,7 +71,7 @@ Every repository using `jstack` maintains a single-file HTML dashboard updated a
 | [`ux-design`](./skills/ux-design/SKILL.md) | `DESIGN` + `CRITIQUE`, Anti-AI-Slop Manifesto, 8 aesthetic systems, OKLCH/Tailwind v4/DTCG tokens, AI-native UX patterns, WCAG 2.2 AA + 3 Python scripts. |
 | [`security-auditor`](./skills/security-auditor/SKILL.md) | 8-phase pentest: secrets/git history, OWASP 2025, RSC/Server Actions, OWASP LLM & Agentic ASI01–10 (delegated identities, write-only OTel, kill switches), MCP security, RAG ACLs, supply chain, IaC/CI OIDC. |
 | [`cloud-dev-env`](./skills/cloud-dev-env/SKILL.md) | Cloud-agnostic Terraform/OpenTofu IaC for ephemeral VM/microVM + one-time VPC and container/pod dev environments (AWS, GCP, Azure, K8s, Docker) with `env-ctl` supervisor, Digital Twins, OIDC/egress/OTel kill-switch controls, SSH/CLI agent dispatch, and `scaffold_cde.py`. |
-| [`system-atlas`](./skills/system-atlas/SKILL.md) | Per-repo comprehension & factory visibility updated every PR: `COCKPIT` (`docs/factory-cockpit.html` + `.jstack/factory-metrics.json` via `generate_cockpit.py`) and `PR-REVIEW` (`.audit/pr-review.html` via `generate_pr_review.py`). |
+| [`system-atlas`](./skills/system-atlas/SKILL.md) | Agent-authored single-HTML comprehension briefs backed by read-only `gather_facts.py`: `BRIEF` (`docs/factory-cockpit.html` updated on meaningful PRs) and `PR-REVIEW` (gitignored `.audit/pr-<slug>-review.html`). |
 | [`investigate`](./skills/investigate/SKILL.md) | Read-only codebase & context intelligence: `HOW`, `WHY`, `TEACH` (progressive diagrams), `BLAST-RADIUS` (5-level executed proof ladder), `RECALL`. |
 | [`orchestrate`](./skills/orchestrate/SKILL.md) | ADE-agnostic multi-agent parallelism with Topology Selector & 3-tier cross-vendor fallback: `ARENA` (bakeoff + cross-judge + graft), `SWARM` (slices/races), `INTERROGATE` (execution-proven adversarial review). |
 | [`verify`](./skills/verify/SKILL.md) | `CREATE-HARNESS` & `MAINTAIN-HARNESS` (`verify-<app>` + user-POV feature map), `TDD` (property/mutation/DST/shadow), `BENCHMARK` (7-question vetting), `HOLDOUT-SCENARIOS`, `SWARM-QA`, and `REPO-EVAL`. |

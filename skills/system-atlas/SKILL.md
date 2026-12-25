@@ -1,82 +1,66 @@
 ---
 name: system-atlas
 description: >-
-  Generate and continuously update per-repo, zero-server interactive HTML
-  comprehension dashboards directly from live code, git history, lint configs,
-  specs, and `.jstack/factory-metrics.json`: COCKPIT (per-repo AI-Native
-  Factory Cockpit at docs/factory-cockpit.html updated on every PR showing team
-  L1-L5 AI-native maturity, the 8-stage jstack factory loop, recent PR/commit
-  updates, live AST/import architecture map, active linters and suppressions,
-  visual/functional reality, and 2 AM ownership + Shift-Left/Tech-Credit/Repo-Eval
-  trackers) and PR-REVIEW (per-PR interactive review surface at
-  .audit/pr-<slug>-review.html replacing line-by-line diff review).
+  Defeat cognitive debt in AI-built codebases by authoring crisp, editorial-grade
+  single-file HTML comprehension briefs grounded in real code, linters, specs,
+  and git history (never shallow file-count dumps or empty tables): BRIEF
+  (per-repo Architecture & AI-Native Factory Brief at docs/factory-cockpit.html
+  showing how the system actually works, real recent PR takeaways, active lints
+  and suppressions, honest factory posture, and 2 AM ownership checklists) and
+  PR-REVIEW (gitignored per-PR interactive review surface at
+  .audit/pr-<slug>-review.html showing touched boundaries, executed proofs,
+  visual captures, and Accept/Shift-Left/Block assumption triage).
 ---
 
-# System Atlas & Per-Repo Factory Cockpit (`system-atlas`)
+# System Atlas & Editorial Factory Briefs (`system-atlas`)
 
-> **Separate "reading every line of boilerplate" from "owning the mental model."** Keep every engineer and stakeholder continuously informed of how well the team is operating as an AI-native software factory, what recently shipped, how the architecture and lints look right now, and how it all ties together with `jstack`.
+> **Separate "reading every line of boilerplate" from "owning the mental model."** Never generate shallow folder-count HTML dumps or empty placeholder tables. Read the real code, run [`scripts/gather_facts.py`](scripts/gather_facts.py) for grounded numbers, and author a sharp, human-readable single-HTML brief that a staff engineer actually wants to open.
 
-`system-atlas` turns any repository into a self-updating, **zero-server single-HTML dashboard** (`file://`, CDNs allowed for Mermaid rendering with offline fallback, `localStorage` persistence + **Export `factory-metrics.json`** + **Reset / Clear State**).
+Both outputs follow [`references/html-design-system.md`](references/html-design-system.md): **single self-contained `.html` file**, opens directly via `file://` with **zero local server**, CDNs allowed (with clean offline fallback), and `localStorage` persistence with a visible **Reset / Clear State** button.
 
-| Mode | Output Artifact | When to Run | Generator / Template |
+| Mode | Output Artifact | When to Run | Commit to Git? |
 |---|---|---|---|
-| **`COCKPIT`** | `docs/factory-cockpit.html` + `.jstack/factory-metrics.json` | Repo bootstrap, `playbooks/repo-hardening.md`, and **refreshed automatically on every PR** (`playbooks/opening-a-pr.md` & `playbooks/factory-run.md`) | [`scripts/generate_cockpit.py`](scripts/generate_cockpit.py) + [`assets/factory-metrics.template.json`](assets/factory-metrics.template.json) |
-| **`PR-REVIEW`** | `.audit/pr-<slug>-review.html` (gitignored) | Before opening/merging any non-trivial PR to review architecture delta, lint suppressions, proofs, screenshots, and unresolved assumptions visually | [`scripts/generate_pr_review.py`](scripts/generate_pr_review.py) |
+| **`BRIEF`** | `docs/factory-cockpit.html` | Repo onboarding, `playbooks/repo-hardening.md`, and **after meaningful architectural, functional, or guardrail PRs** (skip tiny refactors/typos so diffs stay clean) | Yes (updated only on meaningful changes) |
+| **`PR-REVIEW`** | `.audit/pr-<slug>-review.html` | Before opening/merging any non-trivial PR (`playbooks/opening-a-pr.md`, `playbooks/factory-run.md`) to review boundaries, proofs, screenshots, and unresolved assumptions visually | No (gitignored under `.audit/`) |
 
 ---
 
-## Mode 1: COCKPIT (Per-Repo AI-Native Factory Cockpit — Updated Every PR)
+## Mode 1: BRIEF (Agent-Authored Per-Repo Architecture & Factory Brief)
 
-### 1. Initialize Once Per Repo (if `.jstack/factory-metrics.json` does not exist)
-Copy [`assets/factory-metrics.template.json`](assets/factory-metrics.template.json) to `.jstack/factory-metrics.json` and fill in `project_name` and `team_name`.
-
-### 2. Update Metrics & Regenerate on Every PR
-Before opening a PR (or at the end of a `factory-run.md` / `repo-hardening.md` cycle):
-1. Append the PR summary to `recent_prs` in `.jstack/factory-metrics.json` (plus any new `shift_left_log` check, `tech_credit` deferral, or `repo_evals` score earned on this branch).
-2. Regenerate the single-file dashboard directly from live repo truth:
+1. **Gather grounded facts first (never guess counts or suppressions):**
    ```bash
-   python3 scripts/generate_cockpit.py \
-     --repo . \
-     --out docs/factory-cockpit.html
+   python3 scripts/gather_facts.py --repo . --mode repo
    ```
-   Optional flags:
-   - `--metrics <path>` — custom path to `factory-metrics.json` (default: `.jstack/factory-metrics.json`).
-   - `--screenshots-dir <path>` — extra Playwright UI screenshot directory to embed in Tab 4.
-   - `--max-modules <N>` — cap graphed module nodes (default `32`).
-
-### What the 5 Tabs Show at a Glance
-1. **Factory Score & `jstack` Loop:** Live **L1–L5 AI-Native Factory Maturity** score computed from real repo artifacts + all **8 stages of the `jstack` loop** (`PSP → Triage/Prototypes → Specs & Holdouts → Architecture & Lints → Ephemeral CDE → Deterministic Verification → Visual PR/Cockpit Loop → Shift-Left Compounding`) marked `ACTIVE`, `PARTIAL`, or `MISSING` with a 1-click **Copy Next Prompt** button to close every gap, plus the **7-Layer Deterministic Verification Stack** scorecard.
-2. **Recent Updates & PRs:** Recent PR highlights (with holdout pass rates and `.audit/pr-*-review.html` links), recent git commits, and PSP/ADR/PDR/TSV decision trails.
-3. **Architecture & Lints:** Real AST/import dependency graph (Mermaid CDN + offline fallback), interactive bounded-module explorer, detected linter/typecheck/CI configs, and every surviving lint/type suppression (`file:line`) ready to shift left.
-4. **Visual & Functional Reality:** `feature_list.json` vertical-slice pass status, `verify-*/features/` user-POV maps, `scenarios/` holdout specs, `*.tla`/`*.lean` statecharts, and Visual Gallery (Playwright screenshots + single-HTML prototypes).
-5. **Team Habits & 2 AM Ownership:** Interactive **2 AM Incident Readiness Checklist** per subsystem (`localStorage`), plus live-editable **Shift-Left Log**, **Tech Credit Ledger**, and **Repo Eval Leaderboard** seeded from `.jstack/factory-metrics.json` with **Export `factory-metrics.json`** and **Reset / Clear State**.
+2. **Read the real system before writing HTML:**
+   - Read the entry points, core modules, data/schema models, CI/linter configs, `docs/psp/` (if present), `docs/adr/`, `verify-*/`, and the last 5–10 meaningful commits/PRs.
+   - Understand *how* the system works end-to-end, *why* its key boundaries exist, what actually changed recently for users, and what mechanical checks protect it today.
+3. **Author or update `docs/factory-cockpit.html`** following [`references/html-design-system.md`](references/html-design-system.md):
+   - **Omit empty sections completely:** Never emit placeholder panels like *"No screenshots found"* or *"No formal specs yet."* Every tab and card must carry real signal for *this* repository.
+   - **Tab 1 — How It Works (Architecture & Flow):** Draw a crisp visual flow diagram (≤6–8 meaningful concepts, plain English labels) showing how real data/requests/workflows move through the system, followed by real bounded modules (responsibilities + `file:line`) and **Key Design Trade-offs** (*why* it's built this way).
+   - **Tab 2 — Recent Updates & Why:** Plain-English digest of recent milestones/PRs (*what changed for users/engineers, what was shifted left, what was intentionally cut*) — never a raw `git log` table.
+   - **Tab 3 — Guardrails, Lints & AI-Native Factory Posture:** What mechanical checks run today (linters, strict types, CI gates, validators, holdouts), exact surviving lint/type suppressions from `gather_facts.py` (`file:line`), honest **Known Gaps & Next Shift-Left Moves**, and how this repo ties into the `jstack` loop. Never invent fake formulaic percentages.
+   - **Tab 4 — Visual/Functional Reality & 2 AM Ownership:** Real UI captures/prototypes or core user workflows (when present) + an interactive **2 AM Cognitive-Ownership Checklist** (saved in `localStorage` with **Reset / Clear State** and light/dark theme toggle) covering the real subsystems an engineer must be able to explain in 60 seconds during an incident.
+4. **Verify the HTML:** Confirm zero inline JavaScript syntax errors (`node` `vm.Script` check or headless browser open) and filter all prose through `unslop` (`PROSE` mode).
 
 ---
 
 ## Mode 2: PR-REVIEW (Per-PR Interactive Review Surface)
 
-Replace line-by-line boilerplate diff skimming with a focused review surface for any non-trivial PR:
-
-```bash
-python3 scripts/generate_pr_review.py \
-  --repo . \
-  --base main \
-  --out .audit/pr-review.html \
-  --title "PR Review: <short title>" \
-  --safety-fact "One load-bearing fact this change is safe because of (from investigate BLAST-RADIUS)" \
-  --proof-file .audit/verification.log \
-  --assumptions-file .audit/assumptions.txt \
-  --screenshots-dir .audit/screenshots
-```
-
-Open `.audit/pr-review.html` directly via `file://`, inspect touched module boundaries, new code-file suppressions, screenshots, and executed proofs, triage each assumption with **`Accept` / `Shift Left` / `Block`** (`localStorage` + Reset/Clear), and click **Copy Review Verdict** to paste back into GitHub or your agent.
+1. **Gather grounded PR diff facts:**
+   ```bash
+   python3 scripts/gather_facts.py --repo . --mode pr --base main
+   ```
+2. **Author `.audit/pr-<slug>-review.html`** (gitignored) following [`references/html-design-system.md`](references/html-design-system.md):
+   - **Blast-Radius Safety Fact:** The one load-bearing fact this change is safe because of (from `investigate` `BLAST-RADIUS` — executed proof, never assertions).
+   - **Architecture & Boundary Delta:** Crisp flow/table showing *only* the boundaries, schemas, APIs, or state transitions touched, plus loud warnings if `gather_facts.py` caught any newly added code suppressions.
+   - **Functional Proof & Visual Captures:** Embedded Playwright screenshots (`populated`/`empty`/`loading`/`error`) or executed verification/holdout transcripts.
+   - **Interactive Assumption Triage:** Every `Unresolved Assumption` rendered with **`Accept`**, **`Shift Left`**, and **`Block`** buttons + optional notes persisted in `localStorage`, a **Reset / Clear State** button, and a **1-click Copy Review Verdict** button exporting crisp Markdown back to GitHub or the coding agent.
 
 ---
 
-## Bundled Scripts & Templates
+## Bundled Resources
 
 | Path | Purpose |
 |---|---|
-| [`scripts/generate_cockpit.py`](scripts/generate_cockpit.py) | Zero-dependency Python 3 generator building the per-repo `docs/factory-cockpit.html` dashboard |
-| [`scripts/generate_pr_review.py`](scripts/generate_pr_review.py) | Zero-dependency Python 3 generator building the per-PR `.audit/pr-<slug>-review.html` review surface |
-| [`assets/factory-metrics.template.json`](assets/factory-metrics.template.json) | Seed template copied to `.jstack/factory-metrics.json` in each repo and updated on every PR |
+| [`scripts/gather_facts.py`](scripts/gather_facts.py) | Read-only Python 3 fact collector (`--mode repo` / `--mode pr`) outputting grounded JSON truth |
+| [`references/html-design-system.md`](references/html-design-system.md) | Editorial precision HTML/CSS craft bar, interactivity rules, and anti-boilerplate checklist |
