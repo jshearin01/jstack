@@ -1,9 +1,11 @@
 # AGENTS.md — `jstack`
 
-Read [`PSP.md`](PSP.md) before adding skills, changing playbooks, or reshaping contracts. Keep this file concise (~80 lines); put enforceable rules in [`scripts/validate-jstack.mjs`](scripts/validate-jstack.mjs), not prose.
+Read [`PSP.md`](PSP.md), [`docs/system-context.md`](docs/system-context.md), and [`docs/code-map.md`](docs/code-map.md) before adding skills, changing playbooks, or reshaping contracts. Keep this file concise (~80 lines); put enforceable rules in [`scripts/validate-jstack.mjs`](scripts/validate-jstack.mjs), not prose.
 
 ## Repository Map
 
+- `docs/system-context.md` — Concise runtime profile, execution surfaces, and non-negotiable invariants for agents.
+- `docs/code-map.md` — Auto-generated module, entry-point, symbol, and dependency map (never hand-edit; regenerate with `gather_facts.py --mode codemap`).
 - `skills/jstack-mode/` — Front-door router (`SKILL.md`), subagent rules (`worker.md`), 30 principles (`principles/`), 20 playbooks (`playbooks/`), `scripts/watch-pr/`, `scripts/worktree-audit.sh`.
 - `skills/<skill>/` — 22 total ADE-agnostic Open Agent Skills (17 core factory + 5 domain specialists).
 - `agents/jstack-agent.md` — Portable delegate subagent contract.
@@ -18,8 +20,9 @@ Read [`PSP.md`](PSP.md) before adding skills, changing playbooks, or reshaping c
 # Primary repo gate (must exit 0 before every commit/PR)
 node scripts/validate-jstack.mjs
 
-# Fact collector smoke check
+# Fact collector & Code Map smoke check (regenerate with --out docs/code-map.md)
 python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode repo > /dev/null
+python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode codemap > /dev/null
 ```
 
 ## Rule-to-Enforcer Table

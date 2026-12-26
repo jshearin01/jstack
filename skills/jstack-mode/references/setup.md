@@ -49,8 +49,8 @@ Inspect the active repository and offer only what is genuinely missing (skip sil
 
 1. **Product Strategy Philosophy (`docs/psp/` or `PSP.md`):**
    *"This repo has no Product Strategy Philosophy yet. Want to create `docs/psp/` using `product-strategy-philosophy` so features, PRDs, and PRs align automatically?"*
-2. **Concise Repo Map (`AGENTS.md`):**
-   *"Want a concise (~80-line) `AGENTS.md` pointing agents to stack commands, `docs/psp/`, `docs/specs/`, and `docs/adr/`?"*
+2. **Concise Repo Map (`AGENTS.md`) + Agent Context & Code Map (`docs/system-context.md`, `docs/code-map.md`):**
+   *"Want a concise (~80-line) `AGENTS.md` paired with a short `docs/system-context.md` (user load, production workers/replicas, invariants) and auto-generated `docs/code-map.md` via `system-atlas` (`CONTEXT-MAP`)?"*
 3. **App Verification Harness (`verify-<app>`):**
    *"Want to generate a project-local verification skill and user-POV feature map using `verify` (`CREATE-HARNESS`)?"*
 4. **Ephemeral Cloud Dev Environment (`infra/cde/`):**
