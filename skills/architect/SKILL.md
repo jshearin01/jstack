@@ -17,7 +17,7 @@ Choose the right scope before writing code or locking in a shape:
 1. **`MICRO` Mode (Code & Module Boundaries)** — Use before writing any code that crosses a function or module boundary.
 2. **`SYSTEM` Mode (Service, Data, Infra & ADRs)** — Use when starting a new app/service, making Type 1 (hard-to-reverse) decisions, designing data models/APIs/auth, scaling, or authoring Architecture Design Docs & ADRs.
 
-If a repo has `docs/psp/` (or `PSP.md`), `docs/system-context.md`, or `docs/code-map.md`, read them first so architectural choices serve real product strategy, current user load, production worker/replica topology, and existing module boundaries rather than speculative scale.
+If a repo has `docs/psp/` (or `PSP.md`), `docs/system-context.md`, or `docs/code-map.md`, read them first (and run any read-only live telemetry script listed in `docs/system-context.md` when making scaling, caching, or DB choices) so architectural choices serve real product strategy, current user load, production worker/replica topology, and existing module boundaries rather than speculative scale.
 
 ---
 
