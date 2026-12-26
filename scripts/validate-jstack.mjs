@@ -176,6 +176,9 @@ if (existsSync(modePath)) {
     if (!cockpitHtml.includes("<svg") || !cockpitHtml.includes("dep-explorer")) {
       errors.push("docs/factory-cockpit.html must include visual SVG architecture/dependency diagrams and an interactive dependency breakdown");
     }
+    if (cockpitHtml.includes("\u2014")) {
+      errors.push("docs/factory-cockpit.html must not contain em-dash characters (U+2014); use plain punctuation");
+    }
     const { Script } = await import("node:vm");
     for (const [, code] of cockpitHtml.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
       if (code.trim()) {
@@ -213,13 +216,30 @@ for (const file of leakTargets) {
   }
 }
 
-// 6. Syntax-check bundled Python, JS, and Bash scripts
+// 6. Syntax-check bundled Python, JS, and Bash scripts & ban real linter bypasses
 const allFiles = walk(SKILLS_DIR);
 const pyScripts = allFiles.filter((p) => p.endsWith(".py"));
 const jsScripts = allFiles.filter(
   (p) => p.endsWith(".js") && !p.includes("/extension-boilerplate/") && !p.includes("/scripts/test/")
 );
 const shScripts = allFiles.filter((p) => p.endsWith(".sh"));
+
+const BYPASS_RE = /(eslint-disable|@ts-ignore|@ts-nocheck|#\s*type:\s*ignore|#\s*noqa\b|#\[allow\(|\/\/\s*nolint\b)/i;
+const codeTargets = allFiles.filter(
+  (p) =>
+    /\.(?:py|js|mjs|ts|tsx|sh)$/.test(p) &&
+    !p.includes("/scripts/test/") &&
+    !p.endsWith("/gather_facts.py")
+);
+for (const file of codeTargets) {
+  const lines = readFileSync(file, "utf8").split("\n");
+  for (let i = 0; i < lines.length; i += 1) {
+    const match = lines[i].match(BYPASS_RE);
+    if (match) {
+      errors.push(`Linter bypass (${match[1]}) in ${relative(ROOT, file)}:${i + 1}; fix root cause instead of silencing`);
+    }
+  }
+}
 
 for (const py of pyScripts) {
   try {

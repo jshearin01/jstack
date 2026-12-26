@@ -62,7 +62,7 @@
 
 ## 4. Active Linter Bypasses
 
-Found 5 linter bypass(es):
+Found 4 linter bypass(es):
 
 | Location | Token | Snippet |
 |---|---|---|
@@ -70,7 +70,6 @@ Found 5 linter bypass(es):
 | `skills/jstack-mode/scripts/watch-pr/types.compile.ts:79` | `@ts-expect-error` | `// @ts-expect-error CI cannot be clean while GitHub refuses the merge.` |
 | `skills/jstack-mode/scripts/watch-pr/types.compile.ts:82` | `@ts-expect-error` | `// @ts-expect-error READY cannot carry the failing-checks exit code.` |
 | `skills/jstack-mode/scripts/watch-pr/types.compile.ts:87` | `@ts-expect-error` | `// @ts-expect-error An open READY row must carry positive readiness proof.` |
-| `skills/ux-design/scripts/component_scaffold.py:69` | `# type: ignore` | `import token_generator  # type: ignore` |
 
 ---
 

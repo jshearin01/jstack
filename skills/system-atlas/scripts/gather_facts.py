@@ -336,7 +336,7 @@ def gather_repo_facts(repo: Path, max_modules: int, skip_ephemeral: bool = False
                 if sym not in m["key_symbols"] and len(m["key_symbols"]) < 6:
                     m["key_symbols"].append(sym)
 
-        if is_code and rel.name != "gather_facts.py":
+        if is_code and rel.name not in {"gather_facts.py", "validate-jstack.mjs"}:
             for idx, ln in enumerate(lines, 1):
                 match = SUPPRESSION_RE.search(ln)
                 if match:
@@ -495,7 +495,7 @@ def gather_pr_facts(repo: Path, base_ref: str) -> dict[str, Any]:
         if ln.startswith("+++ b/"):
             cur_file = ln[6:]
         elif ln.startswith("+") and not ln.startswith("+++"):
-            if Path(cur_file).suffix.lower() not in CODE_EXTS or cur_file.endswith("gather_facts.py"):
+            if Path(cur_file).suffix.lower() not in CODE_EXTS or Path(cur_file).name in {"gather_facts.py", "validate-jstack.mjs"}:
                 continue
             m = SUPPRESSION_RE.search(ln)
             if m and len(new_suppressions) < 40:

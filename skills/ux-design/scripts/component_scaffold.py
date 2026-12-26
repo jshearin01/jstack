@@ -32,6 +32,7 @@ Components:
 """
 
 import argparse
+import importlib.util
 import re
 import sys
 from pathlib import Path
@@ -63,10 +64,12 @@ def _resolve_theme_css(theme: str) -> str:
     if not theme or theme.lower() == "default":
         return ""
     try:
-        scripts_dir = Path(__file__).resolve().parent
-        if str(scripts_dir) not in sys.path:
-            sys.path.insert(0, str(scripts_dir))
-        import token_generator  # type: ignore
+        token_path = Path(__file__).resolve().parent / "token_generator.py"
+        spec = importlib.util.spec_from_file_location("token_generator", token_path)
+        if spec is None or spec.loader is None:
+            return f"/* Theme preset requested: {theme} — import tokens from token_generator.py */\n"
+        token_generator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(token_generator)
 
         found = token_generator.find_aesthetic(theme)
         if not found:
