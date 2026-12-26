@@ -1,6 +1,6 @@
 # jstack
 
-An **ADE-agnostic Product Management, Architecture, Engineering, DevOps, and Software Factory skill stack** — distilled from `pstack` and `agent-skills` into **21 cohesive, progressive-disclosure skills** inside a single flat [`skills/`](./skills/) folder, paired with a zero-server **[Per-Repo AI-Native Factory Cockpit](./docs/factory-cockpit.html)** and **[Per-PR Interactive Review Surface](./skills/system-atlas/SKILL.md)** updated automatically on every PR.
+An **ADE-agnostic Product Management, Architecture, Engineering, DevOps, and Software Factory skill stack** — distilled from `pstack` and `agent-skills` into **22 cohesive, progressive-disclosure skills** inside a single flat [`skills/`](./skills/) folder, paired with a zero-server **[Per-Repo AI-Native Factory Cockpit](./docs/factory-cockpit.html)** and **[Per-PR Interactive Review Surface](./skills/system-atlas/SKILL.md)** updated automatically on every PR.
 
 When AI makes writing code cheap, **product intent, strategy, architecture, environment legibility, cognitive ownership, and independent verification** become the bottleneck. `jstack` connects the full loop:
 
@@ -9,6 +9,7 @@ Product Strategy Philosophy (PSP)
   → Discovery, L0→L3 Triage (+ Tech Credit) & Single-File HTML Prototypes (≥3 Variants)
   → Executable Vertical-Slice Specs (`spec-prd` + `feature_list.json` + Holdout Scenarios)
   → System/Code Architecture (`architect`) + UX (`ux-design`) + Security (`security-auditor`)
+  → Senior Code Implementation (`implement`: FEATURE / TDD / REFACTOR / SCAFFOLD)
   → Ephemeral Terraform Cloud Dev Environments (`cloud-dev-env` + SSH/CLI Agent Dispatch)
   → Parallel Build, Adversarial Proof & Holdout/Swarm Verification (`orchestrate`, `unslop`, `verify`)
   → Per-Repo Factory Cockpit & PR Review Surfaces (`system-atlas`) + Async Decisions (`communicate`) → Shift Left (`compound`)
@@ -18,7 +19,7 @@ Product Strategy Philosophy (PSP)
 
 ## Install (Works Across Every Coding Agent / ADE)
 
-All 21 skills live in one flat [`skills/`](./skills/) directory following the Open Agent Skills (`SKILL.md`) format. Works with **Antigravity, Claude Code, Cursor, OpenAI Codex, OpenCode, Gemini CLI, and Windsurf** — zero generated duplicate trees.
+All 22 skills live in one flat [`skills/`](./skills/) directory following the Open Agent Skills (`SKILL.md`) format. Works with **Antigravity, Claude Code, Cursor, OpenAI Codex, OpenCode, Gemini CLI, and Windsurf** — zero generated duplicate trees.
 
 ```bash
 git clone https://github.com/jshearin01/jstack.git ~/src/jstack
@@ -57,9 +58,9 @@ Instead of noisy auto-generated file-count dumps or empty tables, [`system-atlas
 
 ---
 
-## All 21 Skills (`skills/`)
+## All 22 Skills (`skills/`)
 
-### Core Factory Skills (16)
+### Core Factory Skills (17)
 
 | Skill | Purpose & Modes |
 |---|---|
@@ -68,6 +69,7 @@ Instead of noisy auto-generated file-count dumps or empty tables, [`system-atlas
 | [`spec-prd`](./skills/spec-prd/SKILL.md) | `REFRAME` (domain vocabulary), `SHARPEN` (prompt deepening), `SPEC` (PSP-aligned vertical-slice SDD PRD, `feature_list.json`, independent Holdout Scenarios), and `PLAN`. |
 | [`ai-native-organization`](./skills/ai-native-organization/SKILL.md) | 5-Step AI Maturity Ladder, 11 Swappable Software Factory Primitives, Process Power redesign, system-layer security, bifurcated FinOps, and 25 company case studies. |
 | [`architect`](./skills/architect/SKILL.md) | `MICRO` (code boundaries, types, single state owner) + `SYSTEM` (Stage 0–3 evolution, Type 1/2 doors, DB/service trees, ADRs + `generate_adr.py`). |
+| [`implement`](./skills/implement/SKILL.md) | Senior engineering code craft bridging architecture and verification: `FEATURE` (Make It Work -> Right -> Fast, Rule of Three, defensive defaults, OTel, 2 AM readability), `TDD` (failing test first, behavior/property/mutation tests), `REFACTOR` (Strangler Fig, Dual-Write, subtract-before-add), and `SCAFFOLD` (pure domain core, inward boundaries). |
 | [`ux-design`](./skills/ux-design/SKILL.md) | `DESIGN` + `CRITIQUE`, Anti-AI-Slop Manifesto, 8 aesthetic systems, OKLCH/Tailwind v4/DTCG tokens, AI-native UX patterns, WCAG 2.2 AA + 3 Python scripts. |
 | [`security-auditor`](./skills/security-auditor/SKILL.md) | 8-phase pentest: secrets/git history, OWASP 2025, RSC/Server Actions, OWASP LLM & Agentic ASI01–10 (delegated identities, write-only OTel, kill switches), MCP security, RAG ACLs, supply chain, IaC/CI OIDC. |
 | [`cloud-dev-env`](./skills/cloud-dev-env/SKILL.md) | Cloud-agnostic Terraform/OpenTofu IaC for ephemeral VM/microVM + one-time VPC and container/pod dev environments (AWS, GCP, Azure, K8s, Docker) with `env-ctl` supervisor, Digital Twins, OIDC/egress/OTel kill-switch controls, SSH/CLI agent dispatch, and `scaffold_cde.py`. |

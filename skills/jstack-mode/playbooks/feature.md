@@ -9,7 +9,8 @@
    - **Independent workstreams:** Disjoint files/services/layers that parallelize cleanly.
    - **Shared mutable state:** Eliminate sharing first (`separate-before-serializing-shared-state`); serialize only for true invariants.
    - **Smallest safe decomposition:** If one worker is best, state why.
-4. **Build (Delegated or Arena) & Restart Cleanly on Divergence:**
+4. **Build (`implement` + Delegated or Arena) & Restart Cleanly on Divergence:**
+   - Apply `../../implement/SKILL.md` (`FEATURE` mode for new/changed behavior, `SCAFFOLD` mode for new services/modules): Make It Work -> Make It Right -> Make It Fast, Rule of Three, pure domain core, defensive defaults (timeouts, idempotency, fail-closed errors), structured OTel logs, and 2 AM readable code.
    - Delegate code-writing to a fresh `jstack-agent` (configured `frontier-deep` tier) with exact file paths, named domain structure (`model-the-domain`), explicit exclusions, and the pre-declared proof artifact.
    - When multiple valid shapes exist (abstraction, error model, interaction), use `../../orchestrate/SKILL.md` (`ARENA` mode) so candidates surface alternatives and a cross-vendor judge guards the pick.
    - **Kill & restart on divergence:** If an implementation trajectory gets confused, accumulates workaround patches, or fights the architecture after 2 failed correction loops, **do not sunk-cost patch it**. Discard the polluted branch/worktree, tighten the spec with what you learned, and restart cleanly from trunk.

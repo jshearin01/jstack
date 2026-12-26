@@ -36,6 +36,7 @@ The front-door operating system for a **Product Management + Software Engineerin
    - Strategy / PSP / triage / drift → `product-strategy-philosophy`
    - Fuzzy domain naming, prompt deepening, SDD PRD, or Holdout Scenarios → `spec-prd`
    - Code boundaries (`MICRO`) or Type 1 system/DB/ADR design (`SYSTEM`) → `architect`
+   - Writing, fixing, refactoring, migrating, or scaffolding production code (`FEATURE`, `TDD`, `REFACTOR`, `SCAFFOLD`) → `implement`
    - UI design, tokens, WCAG 2.2, or visual critique → `ux-design`
    - Auth, secrets, permissions, OWASP, IaC, AI/MCP, or dependencies → `security-auditor`
    - Ephemeral cloud dev environments / Terraform sandboxes → `cloud-dev-env`

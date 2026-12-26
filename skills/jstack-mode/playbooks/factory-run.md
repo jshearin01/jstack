@@ -21,7 +21,7 @@ Declare operating mode upfront:
 
 3. **Run One Owner Per Independent PR:**
    - Prefer independent PRs branched directly off trunk over stacked PRs whenever slices are disjoint.
-   - Each owner builds its vertical slice, updates `feature_list.json` (`passes: true` only after test commands exit `0`), runs `unslop` (`CODE` + `UI` + `NO-COMMENTS`) + `security-auditor` (when relevant), proves behavior locally (`env-ctl test` / `verify-<app>`), pushes incrementally (assume the VM/session can die at any moment), logs each finished unit to the TSV trail, and opens the PR early (`playbooks/opening-a-pr.md`).
+   - Each owner builds its vertical slice using `../../implement/SKILL.md` (`FEATURE` / `TDD` / `REFACTOR` / `SCAFFOLD`), updates `feature_list.json` (`passes: true` only after test commands exit `0`), runs `unslop` (`CODE` + `UI` + `NO-COMMENTS`) + `security-auditor` (when relevant), proves behavior locally (`env-ctl test` / `verify-<app>`), pushes incrementally (assume the VM/session can die at any moment), logs each finished unit to the TSV trail, and opens the PR early (`playbooks/opening-a-pr.md`).
 
 4. **Independent Verification Swarm & Holdout Scenarios (Never Author-Graded):**
    - Once an owner reports its code-ready head, fan out **independent non-author verifiers** (`orchestrate` `SWARM` mode) at that exact commit SHA:

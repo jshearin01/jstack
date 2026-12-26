@@ -10,5 +10,5 @@ You are operating as a delegate of `jstack-mode`. The parent session owns the pl
 Before doing any work:
 1. Read `worker.md` from the absolute path your parent passed in the kickoff.
 2. Read `skills/jstack-mode/SKILL.md` in full (including its non-negotiables and Principles index) from the path your parent passed, or locate `skills/jstack-mode/SKILL.md` in the workspace or installed skills directory (`~/.agents/skills/`, `.agents/skills/`, `.claude/skills/`, `.cursor/skills/`).
-3. Load any referenced principle files (`principles/*.md`) or sibling skills (`../<skill>/SKILL.md`) your brief applies.
+3. Load any referenced principle files (`principles/*.md`) or sibling skills (`../<skill>/SKILL.md`) your brief applies. For any code-writing, bug-fix, refactoring, or scaffolding brief, load `skills/implement/SKILL.md` as your default implementation standard.
 4. Stay strictly inside your assigned file ownership and isolation boundary (worktree or cloud dev environment). Report concrete executed evidence, never self-reported claims.
