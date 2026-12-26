@@ -32,11 +32,12 @@ Turn an approved design (`architect`), spec (`spec-prd`), or reproduced bug into
 
 ## Core Implementation Discipline (All Modes)
 
-1. **Declare the proof before editing.** Name the exact command, test, or live-surface check that will prove your change works before modifying code.
-2. **Work in small verifiable units.** Land one atomic vertical slice or refactoring step, verify it passes on the real artifact, then move to the next. Never batch five unverified edits together.
-3. **Respect explicit scope.** If implementing X reveals that Y and Z also need changes, stop and report the scope expansion instead of silently rewriting adjacent subsystems. Never guess around ambiguity; escalate or record it under `Unresolved Assumptions`.
-4. **Kill and restart on divergence.** If an implementation fights the architecture, accumulates workaround patches, or fails the same gate twice, stop patching. Discard the polluted branch/worktree, tighten the design or spec with what you learned, and restart cleanly.
-5. **Write code for the 2 AM incident.** Keep functions short, put guard clauses and error exits early so the happy path reads top-to-bottom, name symbols for *what* they do, and reserve comments for *why* (never restate the code).
+1. **Read system context and code map first (when present).** Check `docs/system-context.md` (actual user load, Architecture Stage, worker/replica counts, and non-negotiable invariants) and `docs/code-map.md` (module entry points and dependency edges) before grepping or choosing locking, caching, or async patterns.
+2. **Declare the proof before editing.** Name the exact command, test, or live-surface check that will prove your change works before modifying code.
+3. **Work in small verifiable units.** Land one atomic vertical slice or refactoring step, verify it passes on the real artifact, then move to the next. Never batch five unverified edits together.
+4. **Respect explicit scope.** If implementing X reveals that Y and Z also need changes, stop and report the scope expansion instead of silently rewriting adjacent subsystems. Never guess around ambiguity; escalate or record it under `Unresolved Assumptions`.
+5. **Kill and restart on divergence.** If an implementation fights the architecture, accumulates workaround patches, or fails the same gate twice, stop patching. Discard the polluted branch/worktree, tighten the design or spec with what you learned, and restart cleanly.
+6. **Write code for the 2 AM incident.** Keep functions short, put guard clauses and error exits early so the happy path reads top-to-bottom, name symbols for *what* they do, and reserve comments for *why* (never restate the code).
 
 ---
 

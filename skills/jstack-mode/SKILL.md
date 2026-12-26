@@ -20,14 +20,14 @@ The front-door operating system for a **Product Management + Software Engineerin
 ## Setup & Help Shortcuts
 
 - **User asks to set up or configure `jstack` / models / repo bootstrap:** Follow [`references/setup.md`](references/setup.md).
-- **User asks for help / which skill or playbook fits:** Inspect what the repo already has (`docs/psp/`, `AGENTS.md`, `verify-*`, `infra/cde/`, `docs/factory-cockpit.html`), answer strictly the part they asked about, name the matching skill or playbook from the tables below, and hand back one crisp prompt to send (do not execute the task unless asked).
+- **User asks for help / which skill or playbook fits:** Inspect what the repo already has (`docs/psp/`, `docs/system-context.md`, `docs/code-map.md`, `AGENTS.md`, `verify-*`, `infra/cde/`, `docs/factory-cockpit.html`), answer strictly the part they asked about, name the matching skill or playbook from the tables below, and hand back one crisp prompt to send (do not execute the task unless asked).
 
 ---
 
 ## Non-Negotiables (Every Task)
 
 1. **First message:** Restate the user's goal and the smallest high-leverage path that meets it in your own words, then proceed. Open every subagent brief, PR `## Why`, and final report with the goal.
-2. **PSP-First Gate (Automatic):** Whenever the workspace has `docs/psp/INDEX.md` (or `PSP.md`), read it before shaping features, authoring specs, or writing code. Enforce Anti-Goals, Even-Over trade-offs, PDR precedents, and Taste bars. If an ask looks like a Level 0 bandaid or violates an Anti-Goal, pause and run `playbooks/product-triage.md`.
+2. **PSP & Context Map Gate (Automatic):** Whenever the workspace has `docs/psp/INDEX.md` (or `PSP.md`), `docs/system-context.md`, or `docs/code-map.md`, read them before shaping features, authoring specs, or writing code. Enforce Anti-Goals, Even-Over trade-offs, current production scale/worker topology, and module invariants. If an ask looks like a Level 0 bandaid or violates an Anti-Goal, pause and run `playbooks/product-triage.md`.
 3. **Match a playbook first:** Copy the matched playbook's steps into your task list before inventing an ad-hoc plan. If no playbook fits, route to `playbooks/custom-workflow.md`.
 4. **Starting any subagent or worker:** The first line of its kickoff MUST be `Read <abs-path-to-this-folder>/worker.md before anything else.` Include this file's absolute path for `jstack-agent` delegates.
 5. **Prototypes are ALWAYS single self-contained `.html` files:** Any UI, product, workflow, or interactive fork settleable by observation runs `playbooks/prototype.md` and outputs **one standalone `.html` file** (zero build step, zero local server, CDNs allowed, **at least 3 distinct variants** behind a built-in variant switcher, interactive state persisted to `localStorage` or `IndexedDB` with a **Reset / Clear** button) that opens directly in any browser via `file://`.
@@ -40,7 +40,7 @@ The front-door operating system for a **Product Management + Software Engineerin
    - UI design, tokens, WCAG 2.2, or visual critique → `ux-design`
    - Auth, secrets, permissions, OWASP, IaC, AI/MCP, or dependencies → `security-auditor`
    - Ephemeral cloud dev environments / Terraform sandboxes → `cloud-dev-env`
-   - Per-Repo Factory Cockpit (`docs/factory-cockpit.html`), PR Review Surfaces, or defeating cognitive debt → `system-atlas`
+   - Per-Repo Factory Cockpit (`docs/factory-cockpit.html`), PR Review Surfaces, or Agent Context & Code Maps (`docs/system-context.md` + `docs/code-map.md`) → `system-atlas`
    - Codebase walkthrough, git history, teaching, blast radius, or context rebuild → `investigate`
    - Competing bakeoff (`ARENA`), parallel slices (`SWARM`), or execution-proven adversarial review (`INTERROGATE`) → `orchestrate`
    - App verification harness, property/mutation/DST TDD, benchmarks, Holdout Scenarios, Swarm QA, or Repo Evals → `verify`

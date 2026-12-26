@@ -259,7 +259,7 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 8h7M8 4.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       jshearin01/jstack
     </span>
-    <span class="pill info">PR #7 · Async, Locking &amp; Linters</span>
+    <span class="pill info">PR #8 · Agent Context &amp; Code Map</span>
     <span class="pill good">Strategy: Aligned</span>
     <span class="pill good">CI: validate PASS</span>
     <span class="pill warn desktop-only">1 real linter bypass</span>
@@ -285,21 +285,21 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
   <section class="v3-deck" aria-label="Latest Pull Request Summary">
     <div class="v3-deck-top">
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0">
-        <span class="pill info">Latest PR #7</span>
-        <strong>Add Concurrency/Locking, Python <code>asyncio</code>/FastAPI &amp; Custom Linter Guides</strong>
+        <span class="pill info">Latest PR #8</span>
+        <strong>Add Agent System Context (<code>docs/system-context.md</code>) &amp; Deterministic Code Map (<code>docs/code-map.md</code>)</strong>
         <span class="pill good">Strategy Aligned</span>
-        <button type="button" class="tip-btn" data-tip-title="Product Strategy Alignment" data-tip="Checked against PSP.md: kept skills lean at 22 total by adding 3 on-demand references inside skills/implement/ instead of creating overlapping top-level skills, plus mechanical linter blueprints." aria-label="Explain Product Strategy Alignment">?</button>
+        <button type="button" class="tip-btn" data-tip-title="Product Strategy Alignment" data-tip="Checked against PSP.md: kept skills lean at 22 total by adding Mode 3 (CONTEXT-MAP) and --mode codemap inside skills/system-atlas/ instead of adding a 23rd skill, with zero-timestamp deterministic output." aria-label="Explain Product Strategy Alignment">?</button>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button type="button" id="v3-toggle-deck" style="min-height:30px;font-size:12px" aria-expanded="true">Details ▴</button>
-        <button type="button" id="v3-jump-arch" style="min-height:30px;font-size:12px">Architecture (PR #7) →</button>
+        <button type="button" id="v3-jump-arch" style="min-height:30px;font-size:12px">Architecture (PR #8) →</button>
         <button type="button" id="v3-jump-proto" style="min-height:30px;font-size:12px">Mockups</button>
       </div>
     </div>
     <div class="v3-deck-grid" id="v3-deck-grid">
-      <div><strong>Modules Changed:</strong> <code>skills/implement/</code> (+3 refs), <code>skills/compound/</code>, <code>performance.md</code></div>
-      <div><strong>Checks Verified:</strong> <code>validate-jstack.mjs</code> (22 skills), <code>gather_facts.py</code>, <code>design_audit.py</code>, <code>css-audit.js</code></div>
-      <div><strong>Repo Footprint:</strong> 675 files, 22 skills (17 core + 5 domain), 3 synced plugin manifests</div>
+      <div><strong>Modules Changed:</strong> <code>skills/system-atlas/</code>, <code>skills/jstack-mode/</code>, <code>skills/implement/</code>, <code>docs/</code></div>
+      <div><strong>Checks Verified:</strong> <code>validate-jstack.mjs</code>, <code>gather_facts.py --mode codemap</code> (idempotent), <code>design_audit.py</code>, <code>css-audit.js</code></div>
+      <div><strong>Repo Footprint:</strong> 676 tracked files, 22 skills (17 core + 5 domain), 3 synced plugin manifests</div>
       <div><strong>Next Checks to Automate:</strong> 3 follow-up lint improvements ready to triage</div>
     </div>
   </section>
@@ -322,8 +322,8 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
 </div>
 
 <script>
-const STORAGE_KEY = "jstack-brief:jshearin01-jstack:v5";
-const LATEST_PR = "PR #7";
+const STORAGE_KEY = "jstack-brief:jshearin01-jstack:v6";
+const LATEST_PR = "PR #8";
 
 const TABS = [
   { id: "status", label: "Factory Status", short: "Status", icon: "◎", badge: LATEST_PR },
@@ -336,36 +336,36 @@ const TABS = [
 // Grounded runtime & deployment layers for jshearin01/jstack (never fake Cloud Run services!)
 const PLANES = [
   { id: "p-ade", idx: 1, short: "1 · ADE & Skills", label: "Layer 1 · Coding Agent Host, Specs & Implementation", desc: "Markdown routers, product strategy (PSP.md), senior coding craft (implement), and agent rules loaded by any coding agent." },
-  { id: "p-cli", idx: 2, short: "2 · Local CLIs", label: "Layer 2 · Local CLI Scripts, Audits & Compilers", desc: "Executable Node 22, Python 3, and TypeScript tools that validate repo contracts, audit UI, and run formal proofs." },
+  { id: "p-cli", idx: 2, short: "2 · Local CLIs", label: "Layer 2 · Local CLI Scripts, Audits & Compilers", desc: "Executable Node 22, Python 3, and TypeScript tools that validate repo contracts, generate code maps, audit UI, and run formal proofs." },
   { id: "p-store", idx: 3, short: "3 · Git & Files", label: "Layer 3 · Git Worktrees & Synced Manifests", desc: "Versioned plugin manifests, isolated git worktrees, and gitignored local review/prototype artifacts." },
   { id: "p-cloud", idx: 4, short: "4 · CI & Cloud", label: "Layer 4 · GitHub Actions CI & Cloud Sandboxes", desc: "External GitHub API/CI runners plus OpenTofu/Terraform templates that spin up temporary cloud test sandboxes." }
 ];
 
 const SUBSYSTEMS = [
-  { id: "jstack-mode", label: "jstack-mode", infra: "browser", runtime: "ADE Host · 20 Playbooks", plane: "p-ade", touched: true, diff: "PR #7 linked implement's concurrency-and-performance.md and python-async-fastapi.md guides directly into playbooks/performance.md.", role: "Front-door router (SKILL.md), 30 principles, 20 playbooks, and subagent contract guiding every task.", entry: "skills/jstack-mode/SKILL.md", scripts: ["SKILL.md", "worker.md", "AGENTS.md"], children: [
-    { name: "Task Classifier", runtime: "SKILL.md Router" },
-    { name: "Playbook Runner", runtime: "20 Playbooks", touched: true, diff: "PR #7 wired concurrency-and-performance.md and python-async-fastapi.md into playbooks/performance.md Step 3." },
-    { name: "Subagent Rules", runtime: "agents/jstack-agent.md" }
+  { id: "jstack-mode", label: "jstack-mode", infra: "browser", runtime: "ADE Host · 20 Playbooks", plane: "p-ade", touched: true, diff: "PR #8 wired docs/system-context.md and docs/code-map.md into jstack-mode SKILL.md, setup.md, feature/bug-fix/repo-hardening playbooks, and agents/jstack-agent.md.", role: "Front-door router (SKILL.md), 30 principles, 20 playbooks, and subagent contract guiding every task.", entry: "skills/jstack-mode/SKILL.md", scripts: ["SKILL.md", "worker.md", "AGENTS.md"], children: [
+    { name: "Task Classifier", runtime: "SKILL.md Router", touched: true, diff: "PR #8 upgraded Non-Negotiable #2 to the PSP & Context Map Gate so agents read docs/system-context.md and docs/code-map.md automatically." },
+    { name: "Playbook Runner", runtime: "20 Playbooks", touched: true, diff: "PR #8 wired docs/system-context.md and docs/code-map.md into feature.md, bug-fix.md, repo-hardening.md, and setup.md." },
+    { name: "Subagent Rules", runtime: "agents/jstack-agent.md", touched: true, diff: "PR #8 updated Step 3 in agents/jstack-agent.md so delegates read docs/system-context.md and docs/code-map.md before grepping." }
   ]},
   { id: "product-strategy", label: "product-strategy", infra: "browser", runtime: "ADE Host · PSP & PRDs", plane: "p-ade", role: "Product Strategy Philosophy (PSP.md), interactive spec interviews (spec-prd), and UX prototype rules.", entry: "PSP.md", scripts: ["PSP.md", "product-strategy-philosophy/SKILL.md", "spec-prd/SKILL.md"], children: [
     { name: "Strategy & Avoid-List", runtime: "PSP.md" },
     { name: "Spec Interview", runtime: "spec-prd" },
     { name: "3-Variant Mockup Gate", runtime: "prototype.md" }
   ]},
-  { id: "implement", label: "implement", infra: "browser", runtime: "ADE Host · 4 Modes + 5 Refs", plane: "p-ade", touched: true, diff: "PR #7 added 3 on-demand reference guides to skills/implement/: concurrency-and-performance.md, python-async-fastapi.md, and custom-linters.md (cross-linked from compound).", role: "Senior engineering implementation skill bridging architect (design) and verify/unslop (proof) for writing resilient, 2 AM readable code.", entry: "skills/implement/SKILL.md", scripts: ["SKILL.md", "concurrency-and-performance.md", "python-async-fastapi.md", "custom-linters.md"], children: [
-    { name: "Concurrency & Perf", runtime: "concurrency-and-performance.md", touched: true, diff: "PR #7 added mutex/lock ordering, no lock-across-I/O, TOCTOU/CAS/SKIP LOCKED, distributed fencing tokens, backpressure, and hot-path perf habits." },
-    { name: "Python Async & FastAPI", runtime: "python-async-fastapi.md", touched: true, diff: "PR #7 added async def vs def event-loop rules, TaskGroup/Semaphore/CancelledError safety, create_task GC fix, lifespan pools, AsyncSession rules, and multi-worker Uvicorn safety." },
-    { name: "Custom Linters Guide", runtime: "custom-linters.md", touched: true, diff: "PR #7 added Ruff ASYNC config, a zero-dependency Python AST concurrency/lock linter blueprint, ast-grep YAML rules, ESLint checks, and SQL migration lints (also linked from compound)." }
+  { id: "implement", label: "implement", infra: "browser", runtime: "ADE Host · 4 Modes + 5 Refs", plane: "p-ade", touched: true, diff: "PR #8 added reading docs/system-context.md and docs/code-map.md as Step 1 of Core Implementation Discipline (and architect/SKILL.md) before picking locking, caching, or async patterns.", role: "Senior engineering implementation skill bridging architect (design) and verify/unslop (proof) for writing resilient, 2 AM readable code.", entry: "skills/implement/SKILL.md", scripts: ["SKILL.md", "concurrency-and-performance.md", "python-async-fastapi.md", "custom-linters.md"], children: [
+    { name: "Context & Discipline", runtime: "implement + architect", touched: true, diff: "PR #8 wired docs/system-context.md (actual load, worker/replica counts, invariants) and docs/code-map.md into implement/SKILL.md and architect/SKILL.md." },
+    { name: "Concurrency & Async", runtime: "concurrency + fastapi refs" },
+    { name: "Custom Linters Guide", runtime: "custom-linters.md" }
   ]},
   { id: "validate-jstack", label: "validate-jstack", infra: "container", runtime: "Node 22 CLI · 6 Gates", plane: "p-cli", role: "Deterministic repository validator checking skill frontmatter, 3 synced manifests, internal links, zero vendor leaks, and inline JS parsing.", entry: "scripts/validate-jstack.mjs", scripts: ["validate-jstack.mjs"], children: [
     { name: "Skill & Manifest Check", runtime: "Sections 1-2" },
     { name: "Link & Cockpit Check", runtime: "Sections 3-4" },
     { name: "Leak & Script Check", runtime: "Sections 5-6" }
   ]},
-  { id: "system-atlas", label: "system-atlas", infra: "container", runtime: "Python 3 + HTML Brief", plane: "p-cli", touched: true, diff: "PR #7 updated docs/factory-cockpit.html to document the 3 new implement reference guides and show PR #7 diff highlights.", role: "Collects grounded repo metrics (gather_facts.py) and powers the plain-English V3 Factory Cockpit (docs/factory-cockpit.html).", entry: "skills/system-atlas/SKILL.md", scripts: ["gather_facts.py", "html-design-system.md", "docs/factory-cockpit.html"], children: [
-    { name: "Fact Collector", runtime: "gather_facts.py" },
-    { name: "Design Contract", runtime: "html-design-system.md" },
-    { name: "Factory Cockpit", runtime: "docs/factory-cockpit.html", touched: true, diff: "PR #7 updated docs/factory-cockpit.html with PR #7 changes (concurrency/locking, Python asyncio/FastAPI, and custom linter guides)." }
+  { id: "system-atlas", label: "system-atlas", infra: "container", runtime: "Python 3 + Context + Brief", plane: "p-cli", touched: true, diff: "PR #8 added Mode 3 (CONTEXT-MAP), templates/system-context-template.md, and gather_facts.py --mode codemap --out docs/code-map.md, then dogfooded both files on jstack.", role: "Collects grounded repo metrics, generates deterministic Markdown Code Maps (gather_facts.py --mode codemap), templates docs/system-context.md, and powers docs/factory-cockpit.html.", entry: "skills/system-atlas/SKILL.md", scripts: ["gather_facts.py", "system-context-template.md", "docs/code-map.md", "docs/factory-cockpit.html"], children: [
+    { name: "Fact & Code Map CLI", runtime: "gather_facts.py", touched: true, diff: "PR #8 added --mode codemap, atomic --out writes, entry-file and exported symbol/route extraction (Python AST, TS/JS, Go, Rust), and deterministic zero-timestamp Markdown output." },
+    { name: "System Context Template", runtime: "system-context-template.md", touched: true, diff: "PR #8 added a concise ~45-line template capturing scale stage, DAU/RPS, worker/replica counts, multi-worker lock warnings, and invariants, plus dogfooded docs/system-context.md." },
+    { name: "Factory Cockpit", runtime: "docs/factory-cockpit.html", touched: true, diff: "PR #8 updated docs/factory-cockpit.html with PR #8 changes and dogfooded docs/system-context.md + docs/code-map.md." }
   ]},
   { id: "formal-verification", label: "formal-verification", infra: "container", runtime: "TypeScript + TLA+ / Lean4", plane: "p-cli", role: "Automated model checking pipeline compiling state machines and running TLC/Lean4 proofs across 80 TypeScript files.", entry: "skills/formal-verification/scripts/run.ts", scripts: ["run.ts", "pipeline.ts", "statechart.ts"], children: [
     { name: "Frontend Parsers", runtime: "frontends/*.ts" },
@@ -406,7 +406,7 @@ const EDGES = [
   { source: "implement", target: "validate-jstack", proto: "Verify Gate" },
   { source: "implement", target: "ux-unslop-audits", proto: "Code / UI Audit" },
   { source: "jstack-mode", target: "validate-jstack", proto: "Node CLI" },
-  { source: "jstack-mode", target: "system-atlas", proto: "Brief Update" },
+  { source: "jstack-mode", target: "system-atlas", proto: "Context & Brief" },
   { source: "jstack-mode", target: "formal-verification", proto: "Proof Run" },
   { source: "validate-jstack", target: "plugin-manifests", proto: "JSON Sync Check" },
   { source: "validate-jstack", target: "github-ci-api", proto: "CI Gate" },
@@ -418,11 +418,11 @@ const EDGES = [
 ];
 
 const PR_LEDGER = [
+  { pr: "#8", title: "Add Agent System Context & Deterministic Code Map (CONTEXT-MAP)", strategy: "Aligned", changed: "system-atlas, jstack-mode, implement, architect, docs/", checks: "gather_facts.py --mode codemap idempotent", sandbox: "Local CLI + CI", skills: "system-atlas, jstack-mode, implement" },
   { pr: "#7", title: "Add Concurrency/Locking, Python Async/FastAPI & Custom Linter Guides", strategy: "Aligned", changed: "skills/implement/ (+3 refs), compound, performance.md", checks: "Python AST linter blueprint + Ruff/ast-grep", sandbox: "Local CLI + CI", skills: "implement, compound, system-atlas" },
   { pr: "#6", title: "Add Senior Software Implementation Skill (skills/implement/)", strategy: "Aligned", changed: "skills/implement/, jstack-mode, jstack-agent.md", checks: "22 skills validated + zero leaks", sandbox: "Local CLI + CI", skills: "jstack-mode, implement, system-atlas" },
   { pr: "#5", title: "Plain-English V3 Cockpit, Tooltips & Real Infra Shapes", strategy: "Aligned", changed: "system-atlas, docs/factory-cockpit.html", checks: "Zero em-dash + 18 tooltips + diff highlights", sandbox: "Local CLI + CI", skills: "system-atlas, prototype, ux-design, unslop" },
-  { pr: "#4", title: "Mobile-First Option C Cockpit & AGENTS.md Gates", strategy: "Aligned", changed: "AGENTS.md, .gitignore, docs/factory-cockpit.html", checks: "Human Merge Gate + prototypes/ rule", sandbox: "Local CLI + CI", skills: "system-atlas, prototype, ready-pr" },
-  { pr: "#3", title: "Separated Plane Diagrams & Granular Graph", strategy: "Aligned", changed: "system-atlas, docs/factory-cockpit.html", checks: "Anti-lumping minimap + drill-down", sandbox: "Local CLI + CI", skills: "system-atlas, ux-design" }
+  { pr: "#4", title: "Mobile-First Option C Cockpit & AGENTS.md Gates", strategy: "Aligned", changed: "AGENTS.md, .gitignore, docs/factory-cockpit.html", checks: "Human Merge Gate + prototypes/ rule", sandbox: "Local CLI + CI", skills: "system-atlas, prototype, ready-pr" }
 ];
 
 const NEXT_CHECKS = [
@@ -460,7 +460,7 @@ const SKILL_GROUPS = [
   { name: "jstack-mode (Router, 30 Principles, 20 Playbooks)", files: 44, pct: 100, path: "skills/jstack-mode/" },
   { name: "implement + architect (Coding Craft, Async/FastAPI, Locking, Linters)", files: 16, pct: 95, path: "skills/implement/ + skills/architect/" },
   { name: "formal-verification (TLA+ / TLC / Lean4 Pipeline)", files: 498, pct: 90, path: "skills/formal-verification/" },
-  { name: "system-atlas (Factory Cockpit & Fact Collector)", files: 4, pct: 86, path: "skills/system-atlas/" },
+  { name: "system-atlas (Factory Cockpit, System Context & Code Map)", files: 4, pct: 92, path: "skills/system-atlas/" },
   { name: "product-strategy-philosophy + spec-prd (PM Factory)", files: 8, pct: 80, path: "PSP.md + skills/spec-prd/" },
   { name: "ux-design + unslop + verify + cloud-dev-env (Audit & Sandboxes)", files: 26, pct: 74, path: "skills/ux-design/ + unslop/ + verify/ + cloud-dev-env/" }
 ];
@@ -473,8 +473,8 @@ const DEFAULT_STATE = () => ({
   tab: "status",
   deckOpen: true,
   archMode: "plane",
-  archPlane: "p-ade",
-  archSub: "implement",
+  archPlane: "p-cli",
+  archSub: "system-atlas",
   highlightPrDelta: true,
   protoOpen: true,
   owned: { "validate-jstack": true, "system-atlas": true, "implement": true },
@@ -529,16 +529,16 @@ function renderStatusTab(stage) {
   stage.innerHTML = `
     <div class="trend-grid">
       <div class="trend-card">
-        <div class="trend-lbl">Automated Checks ${tip("Automated Checks", "Deterministic scripts and CI rules (validate-jstack.mjs, gather_facts.py, design_audit.py, css-audit.js, and GitHub CI) that block broken PRs before human review.")}</div>
-        <div class="trend-top"><span class="trend-val">10</span><span class="pill good">+4 in 5 PRs</span></div>
-        <div class="trend-hint">Repo gates, audits &amp; GitHub CI checks</div>
-        ${sparkSvg([4, 6, 7, 8, 10], P.good)}
+        <div class="trend-lbl">Automated Checks ${tip("Automated Checks", "Deterministic scripts and CI rules (validate-jstack.mjs, gather_facts.py --mode repo/codemap, design_audit.py, css-audit.js, and GitHub CI) that block broken PRs before human review.")}</div>
+        <div class="trend-top"><span class="trend-val">11</span><span class="pill good">+5 in 5 PRs</span></div>
+        <div class="trend-hint">Repo gates, codemap, audits &amp; CI checks</div>
+        ${sparkSvg([6, 7, 8, 10, 11], P.good)}
       </div>
       <div class="trend-card">
         <div class="trend-lbl">Script &amp; Type Checks ${tip("Script & Type Checks", "Every helper script (.ts, .py, .js, .mjs, .sh) and inline cockpit script is syntax-checked and type-checked automatically on every PR.")}</div>
         <div class="trend-top"><span class="trend-val">120 / 120</span><span class="pill good">100% pass</span></div>
         <div class="trend-hint">Code files verified cleanly in CI</div>
-        ${sparkSvg([112, 114, 116, 118, 120], P.accent)}
+        ${sparkSvg([114, 116, 118, 120, 120], P.accent)}
       </div>
       <div class="trend-card">
         <div class="trend-lbl">Linter Bypasses ${tip("Linter Bypasses", "Inline comments like @ts-ignore or # type: ignore that silence warnings without fixing the root issue. This repo has 1 real bypass (component_scaffold.py:69) plus 4 intentional negative type tests in watch-pr.")}</div>
@@ -550,7 +550,7 @@ function renderStatusTab(stage) {
         <div class="trend-lbl">Review-to-Lint Rate ${tip("Review-to-Lint Rate", "Percentage of issues caught during PR reviews (like missing Reset buttons, inline JS errors, or vendor leaks) that were converted into permanent automated checks.")}</div>
         <div class="trend-top"><span class="trend-val">100%</span><span class="pill purple">5 of 5 issues</span></div>
         <div class="trend-hint">Review catches turned into permanent gates</div>
-        ${sparkSvg([60, 75, 85, 95, 100], P.purple)}
+        ${sparkSvg([75, 85, 95, 100, 100], P.purple)}
       </div>
     </div>
 
@@ -559,18 +559,18 @@ function renderStatusTab(stage) {
         <h2><span>Product Strategy Alignment ${tip("Product Strategy (PSP.md)", "Your repo's Product Strategy Philosophy file spells out the main goal, explicit avoid-list, and trade-offs so coding agents stay aligned on every PR.")}</span> <span class="pill good">Aligned · ${LATEST_PR}</span></h2>
         <p class="muted" style="font-size:13px;margin-top:0">Checked against <code>PSP.md</code> main goal: <em>"Run an opinionated, deterministic PM + Architecture + Engineering + DevOps Software Factory in any coding agent without lock-in, cognitive debt, or skill bloat."</em></p>
         <ul style="margin:6px 0 0;padding-left:18px;font-size:13px">
-          <li><strong>Avoid-List Check:</strong> Passed. 0 Cursor/pstack leaks in <code>skills/</code> or <code>agents/</code>, lean 22-skill cap maintained (within 20-22 target), zero shallow file-dump tables.</li>
-          <li><strong>Key Trade-Off:</strong> Added one cohesive multi-mode <code>implement</code> skill (<code>FEATURE</code>, <code>TDD</code>, <code>REFACTOR</code>, <code>SCAFFOLD</code>) to bridge <code>architect</code> and <code>verify</code> without skill sprawl.</li>
+          <li><strong>Avoid-List Check:</strong> Passed. 0 Cursor/pstack leaks in <code>skills/</code> or <code>agents/</code>, lean 22-skill cap maintained by adding Mode 3 (<code>CONTEXT-MAP</code>) to <code>system-atlas</code> instead of adding a new top-level skill.</li>
+          <li><strong>Zero-Drift Context:</strong> Split human-owned production load/worker facts (<code>docs/system-context.md</code>) from deterministically regenerated code navigation (<code>docs/code-map.md</code>).</li>
           <li><strong>Human Merge Gate:</strong> Enforced in <code>AGENTS.md</code>. Every PR waits for CI pass and explicit human approval before merge.</li>
         </ul>
       </section>
       <section class="card">
         <h2>Latest ${LATEST_PR} Summary <span class="pill info">Open for Review</span></h2>
-        <p class="muted" style="font-size:13px;margin-top:0"><strong>Concurrency/Locking, Python <code>asyncio</code>/FastAPI &amp; Custom Linter Guides</strong></p>
+        <p class="muted" style="font-size:13px;margin-top:0"><strong>Agent System Context (<code>docs/system-context.md</code>) &amp; Deterministic Code Map (<code>docs/code-map.md</code>)</strong></p>
         <ul style="margin:6px 0 0;padding-left:18px;font-size:13px">
-          <li><strong>What changed:</strong> Added 3 on-demand references to <code>skills/implement/references/</code>: <code>concurrency-and-performance.md</code>, <code>python-async-fastapi.md</code>, and <code>custom-linters.md</code>.</li>
-          <li><strong>Wired into factory:</strong> Linked custom linter blueprints from <code>skills/compound/SKILL.md</code> (<code>SHIFT-LEFT</code>/<code>CORRECT</code>) and linked concurrency/perf guides from <code>playbooks/performance.md</code>.</li>
-          <li><strong>Verified locally &amp; in CI:</strong> <code>validate-jstack.mjs</code> (22 skills, 121 markdown files), <code>gather_facts.py</code>, <code>design_audit.py --strict</code>, and <code>css-audit.js</code>.</li>
+          <li><strong>What changed:</strong> Added <code>templates/system-context-template.md</code> and <code>gather_facts.py --mode codemap --out</code> (zero-timestamp module, entry-file, symbol/route, and dependency generator) as Mode 3 (<code>CONTEXT-MAP</code>) in <code>system-atlas</code>.</li>
+          <li><strong>Wired into factory:</strong> Linked both files into <code>jstack-mode</code>, <code>setup.md</code>, <code>feature.md</code>, <code>bug-fix.md</code>, <code>repo-hardening.md</code>, <code>implement</code>, <code>architect</code>, and <code>agents/jstack-agent.md</code>.</li>
+          <li><strong>Dogfooded &amp; verified:</strong> Authored honest <code>docs/system-context.md</code>, generated idempotent <code>docs/code-map.md</code>, and verified <code>validate-jstack.mjs</code>, <code>design_audit.py --strict</code>, and <code>css-audit.js</code>.</li>
         </ul>
       </section>
     </div>
@@ -783,7 +783,7 @@ function renderArchTab(stage) {
       else if (ids.has(e.source) && dnMap.has(e.target)) edges.push({ source: e.source, target: e.target, tone: "good" });
     });
     const touchedInPlane = state.highlightPrDelta ? subs.filter(s => s.touched) : [];
-    const primaryTouched = touchedInPlane.find(s => s.id === "implement") || touchedInPlane[0];
+    const primaryTouched = touchedInPlane.find(s => s.id === "system-atlas") || touchedInPlane[0];
     const diffBanner = touchedInPlane.length
       ? `<div class="diff-callout"><div><strong>${esc(LATEST_PR)} Changes in this layer:</strong> ${touchedInPlane.map(s => `<code>${esc(s.label)}</code>: ${esc(s.diff)}`).join(" ")}</div><button type="button" class="btn-primary" id="inspect-pr-sub" data-sub="${esc(primaryTouched.id)}" style="min-height:30px;font-size:12px">Inspect ${esc(primaryTouched.label)} →</button></div>`
       : "";
@@ -983,11 +983,12 @@ function renderOpsTab(stage) {
         <div class="tree-box">jstack/
 ├── AGENTS.md                                  # Cold-start rules &amp; Human Merge Gate
 ├── PSP.md                                     # Product Strategy &amp; Avoid-List
+├── docs/system-context.md                     # Runtime profile, load &amp; invariants
+├── docs/code-map.md                           # Auto-generated module &amp; symbol map
 ├── scripts/validate-jstack.mjs                # 6 deterministic repo gates
 ├── .github/workflows/validate.yml             # Automatic PR CI runner
 ├── skills/implement/SKILL.md                  # Senior engineering coding skill (4 modes)
-├── skills/cloud-dev-env/SKILL.md              # Temporary cloud test sandbox IaC skill
-├── skills/system-atlas/scripts/gather_facts.py # Grounded repo metrics JSON collector
+├── skills/system-atlas/scripts/gather_facts.py # Grounded repo JSON &amp; Code Map CLI
 └── skills/jstack-mode/scripts/worktree-audit.sh # Isolated worktree hygiene check</div>
       </section>
 
@@ -998,7 +999,7 @@ function renderOpsTab(stage) {
           <table class="resp-table">
             <thead><tr><th>Work Item</th><th>How It Runs</th><th>Status</th></tr></thead>
             <tbody>
-              <tr><td data-label="Work Item"><code>PR #7 · Async, Locking &amp; Custom Linters</code></td><td data-label="Execution">3 implement refs + compound/perf wiring + Human Merge</td><td data-label="Status"><span class="pill info">In Review</span></td></tr>
+              <tr><td data-label="Work Item"><code>PR #8 · Agent Context &amp; Code Map</code></td><td data-label="Execution">system-atlas CONTEXT-MAP + codemap CLI + Human Merge</td><td data-label="Status"><span class="pill info">In Review</span></td></tr>
               <tr><td data-label="Work Item"><code>Remove component_scaffold.py:69 bypass</code></td><td data-label="Execution">1 agent (fix import typing)</td><td data-label="Status"><span class="pill warn">Queued</span></td></tr>
               <tr><td data-label="Work Item"><code>Add UI audits to GitHub Actions CI</code></td><td data-label="Execution">1 agent (workflow update)</td><td data-label="Status"><span class="pill warn">Queued</span></td></tr>
             </tbody>
