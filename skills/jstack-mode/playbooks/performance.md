@@ -2,6 +2,8 @@
 
 **Measure before optimizing, profile to prove the real limiter, and vet every number with `verify` (`BENCHMARK` mode). Covers one-off perf fixes, iterative hillclimbing, live runtime forensics, and offline trace forensics.**
 
+If `docs/system-context.md` exists, read its latency budgets and worker/replica counts first, and run any registered read-only live telemetry script (Section 4) to pull current p50/p95/p99, RPS, and table sizes before profiling or tuning.
+
 Pick the matching track (or chain Forensics → Perf Fix / Hillclimb):
 
 ---

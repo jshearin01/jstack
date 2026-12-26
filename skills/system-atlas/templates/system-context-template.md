@@ -4,6 +4,7 @@
 
 ## 1. Current Scale, Stage & Budgets
 
+<!-- PROD-STATS:START -->
 | Metric | Current Reality | 6-Month Target |
 |---|---|---|
 | **Architecture Stage** | Stage 0 (MVP) / Stage 1 (PMF) / Stage 2 (Growth) / Stage 3 (Scale) | `<target stage>` |
@@ -12,6 +13,7 @@
 | **Primary Data Size** | `<e.g. 4 GB Postgres, 12M rows>` | `<e.g. 50 GB>` |
 | **Latency Budget (p50 / p95 / p99)** | `<e.g. 40ms / 200ms / 500ms>` | `<target>` |
 | **Monthly Infra & AI Budget** | `<e.g. $150/mo infra, $100/mo AI>` | `<target>` |
+<!-- PROD-STATS:END -->
 
 **Scale Rule for Agents:** Design and code for the **Current Reality** with 10x headroom. Do not add distributed queues, microservices, or caches for imaginary scale.
 
@@ -35,7 +37,22 @@ List what actually runs in production (including worker and replica counts so lo
 - **Idempotency & money safety:** `<e.g. All payment and webhook endpoints require an Idempotency-Key persisted in the same ACID transaction.>`
 - **Zero-downtime deploy constraint:** `<e.g. Schema changes must be expand-contract / dual-write safe; CREATE INDEX must use CONCURRENTLY.>`
 
-## 4. Pointers for Coding Agents
+## 4. Live Telemetry & Prod Stats Scripts (Optional)
+
+If this repo has production observability or a read-only replica, register reusable read-only CLI scripts here (built with `task-as-code`) so agents can pull live load, p95/p99, error rates, replica counts, and table sizes on demand:
+
+| Command | Returns (Aggregate-Only) | Auth / Source |
+|---|---|---|
+| `<e.g. python3 -B scripts/fetch_prod_stats.py --window 7d>` | DAU/MAU, avg/peak RPS, p50/p95/p99, 5xx rate, active replicas | Ambient OIDC / `gcloud` / metrics API env var |
+| `<e.g. python3 -B scripts/fetch_prod_stats.py --db-sizes>` | Top table row estimates (`pg_stat_user_tables`) & GB sizes | Read-only replica env var |
+| `<e.g. python3 -B scripts/fetch_prod_stats.py --update docs/system-context.md>` | Refreshes only the `PROD-STATS` table above atomically | Run on a cadence (e.g. weekly), not on every feature PR |
+
+**Telemetry Script Guardrails:**
+- **Read-only & zero PII:** Query aggregate metrics APIs or DB catalog stats only; never query user rows or mutate prod state.
+- **Keyless & offline-safe:** Never commit tokens; if prod credentials are absent, exit cleanly with a short notice so local dev and PR CI stay green.
+- **Clean PR diffs:** Run to stdout on demand for architecture, indexing, or performance decisions; commit `--update` refreshes only intentionally.
+
+## 5. Pointers for Coding Agents
 
 - **Auto-generated Code Map:** `docs/code-map.md` (regenerate via `python3 -B skills/system-atlas/scripts/gather_facts.py --repo . --mode codemap --out docs/code-map.md`)
 - **Product Strategy:** `PSP.md` (or `docs/psp/INDEX.md`)

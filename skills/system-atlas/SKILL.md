@@ -72,7 +72,10 @@ Coding agents should not guess user load, production replica counts, or spend 15
    python3 -B skills/system-atlas/scripts/gather_facts.py --repo . --mode codemap --out docs/code-map.md
    ```
    - Extracts module inventory, entry files, scripts, top exported symbols/HTTP routes, internal `depends_on` / `used_by` edges, external manifests, factory surfaces, and active linter bypasses with zero volatile timestamps so diffs stay clean.
-3. **Link both from `AGENTS.md`** so every agent reads `docs/system-context.md` and `docs/code-map.md` before grepping or editing code.
+3. **Optional: Add reusable read-only prod telemetry scripts (for live hosted systems):**
+   - For repos with production observability (Cloud Monitoring, Prometheus, Datadog, PostHog, BigQuery, or Postgres read replicas), scaffold a reusable read-only CLI script (e.g., `scripts/fetch_prod_stats.py`) using [`../task-as-code/SKILL.md`](../task-as-code/SKILL.md) and register its commands in Section 4 of `docs/system-context.md`.
+   - Enforce three guardrails: **strictly read-only & aggregate-only** (zero PII or user rows), **keyless with graceful offline fallback** (ambient OIDC/CLI/env auth; never break local dev or PR CI when offline), and **on-demand stdout by default** (only commit `--update docs/system-context.md` refreshes into the `PROD-STATS` markers on an intentional cadence, never on every feature PR).
+4. **Link both from `AGENTS.md`** so every agent reads `docs/system-context.md` and `docs/code-map.md` before grepping or editing code.
 
 ---
 

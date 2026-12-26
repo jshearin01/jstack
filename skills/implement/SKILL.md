@@ -32,7 +32,7 @@ Turn an approved design (`architect`), spec (`spec-prd`), or reproduced bug into
 
 ## Core Implementation Discipline (All Modes)
 
-1. **Read system context and code map first (when present).** Check `docs/system-context.md` (actual user load, Architecture Stage, worker/replica counts, and non-negotiable invariants) and `docs/code-map.md` (module entry points and dependency edges) before grepping or choosing locking, caching, or async patterns.
+1. **Read system context and code map first (when present).** Check `docs/system-context.md` (actual user load, Architecture Stage, worker/replica counts, invariants, and any registered read-only live telemetry scripts for current p95/RPS/DB sizes) and `docs/code-map.md` (module entry points and dependency edges) before grepping or choosing locking, caching, or async patterns.
 2. **Declare the proof before editing.** Name the exact command, test, or live-surface check that will prove your change works before modifying code.
 3. **Work in small verifiable units.** Land one atomic vertical slice or refactoring step, verify it passes on the real artifact, then move to the next. Never batch five unverified edits together.
 4. **Respect explicit scope.** If implementing X reveals that Y and Z also need changes, stop and report the scope expansion instead of silently rewriting adjacent subsystems. Never guess around ambiguity; escalate or record it under `Unresolved Assumptions`.
