@@ -7,7 +7,7 @@
 
 ## 1. Repository Snapshot
 
-- **Files scanned:** 676
+- **Files scanned:** 677
 - **Code files by extension:** `.ts` (81), `.py` (15), `.js` (11), `.mjs` (10), `.sh` (2), `.java` (1)
 - **Root agent docs:** `AGENTS.md`
 - **Linters & validators:** `scripts/validate-jstack.mjs`, `skills/formal-verification/scripts/tsconfig.json`, `skills/jstack-mode/scripts/watch-pr/tsconfig.json`
@@ -39,7 +39,7 @@
 | `skills/formal-verification` | 498 (80/45) | `skills/formal-verification/SKILL.md`, `skills/formal-verification/scripts/ir.ts`, `skills/formal-verification/scripts/janitor.ts`, +13 | `Value`, `Vars`, `Rule`, `PastState`, `State` | - | `skills/implement`, `(root)` |
 | `skills/implement` | 6 (0/6) | `skills/implement/SKILL.md` | - | `skills/architect`, `skills/formal-verification`, `skills/jstack-mode`, `skills/unslop`, +1 | `skills/jstack-mode`, `skills/compound`, `(root)` |
 | `skills/investigate` | 1 (0/1) | `skills/investigate/SKILL.md` | - | - | `(root)`, `skills/jstack-mode` |
-| `skills/jstack-mode` | 44 (12/28) | `skills/jstack-mode/SKILL.md`, `skills/jstack-mode/scripts/bootstrap.ts`, `skills/jstack-mode/scripts/worktree-audit.sh`, +7 | `ensureDependenciesInstalled`, `CliOptions`, `parseArgs`, `CliRuntime`, `main` | `skills/implement`, `skills/system-atlas`, `skills/architect`, `skills/compound`, +10 | `(root)`, `skills/implement`, `docs/harness` |
+| `skills/jstack-mode` | 45 (12/29) | `skills/jstack-mode/SKILL.md`, `skills/jstack-mode/scripts/bootstrap.ts`, `skills/jstack-mode/scripts/worktree-audit.sh`, +7 | `ensureDependenciesInstalled`, `CliOptions`, `parseArgs`, `CliRuntime`, `main` | `skills/implement`, `skills/system-atlas`, `skills/architect`, `skills/compound`, +10 | `(root)`, `skills/implement`, `docs/harness` |
 | `skills/llm-agent-architect` | 6 (0/6) | `skills/llm-agent-architect/SKILL.md` | - | - | `(root)` |
 | `skills/machine-learning-engineer` | 9 (4/5) | `skills/machine-learning-engineer/SKILL.md`, `skills/machine-learning-engineer/scripts/experiment_tracking.py`, `skills/machine-learning-engineer/scripts/feature_pipeline.py`, +2 | `get_git_hash`, `get_dvc_hash`, `load_params`, `compute_metrics`, `train_and_log` | - | `(root)` |
 | `skills/orchestrate` | 1 (0/1) | `skills/orchestrate/SKILL.md` | - | - | `skills/jstack-mode`, `(root)` |
