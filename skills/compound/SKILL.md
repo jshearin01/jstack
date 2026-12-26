@@ -31,7 +31,7 @@ Triggered whenever the operator says **"shift left"** or corrects an agent mista
 
 1. **Classify the correction** against the Inverted Pyramid of Constraints:
    - **Tier 1 (Architecture / API shape):** Can we make the wrong call impossible by changing the API, hiding internals, or deleting the legacy pattern agents keep copying?
-   - **Tier 2 (Types, Custom Lint & CI):** Can a strict type, import-boundary rule, or lint check reject it in milliseconds with an error message naming the exact replacement? Ban lint/type suppressions (`eslint-disable`, `@ts-ignore`, `noqa`, `any`) and clean all existing repo-wide violations via an AST codemod rather than leaving "just one" exception for future agents to copy.
+   - **Tier 2 (Types, Custom Lint & CI):** Can a strict type, import-boundary rule, or lint check reject it in milliseconds with an error message naming the exact replacement? See [`../implement/references/custom-linters.md`](../implement/references/custom-linters.md) for Ruff, Python AST, `ast-grep`, ESLint, and SQL migration linter templates. Ban lint/type suppressions (`eslint-disable`, `@ts-ignore`, `noqa`, `any`) and clean all existing repo-wide violations via an AST codemod rather than leaving "just one" exception for future agents to copy.
    - **Tier 3 (Behavioral / Property Test):** Can a property-based test or integration assertion catch the entire failure class?
    - **Tier 4 (Prose — Last Resort Only):** Only if Tiers 1–3 genuinely cannot decide it, add a concise, eval-worthy rule to `AGENTS.md` or a skill.
 2. **Prove & delete duplicate prose:** Run the new check against the broken code (confirming it fails loudly), confirm it passes after the fix, and **delete any overlapping prose rule** it replaces.
@@ -47,7 +47,7 @@ Inspect recent commits, reverts, PR review comments, agent instruction files (`A
 
 ### 2. Fix Each Class at the Highest Tier That Works
 1. **Architecture:** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete legacy patterns and dead code an agent would copy.
-2. **Types, Lints & CI:** Make bad states unrepresentable in types. Where bad code still compiles, add a lint or CI check whose **error message names the exact file, type, or function to use instead**. Eliminate existing violations with AST codemods and ban suppressions (`eslint-disable`, `@ts-ignore`, `# type: ignore`) in CI; if legacy violations are too large for one PR, ratchet CI to fail on newly added violations while tracking cleanup.
+2. **Types, Lints & CI:** Make bad states unrepresentable in types. Where bad code still compiles, add a lint or CI check (see [`../implement/references/custom-linters.md`](../implement/references/custom-linters.md)) whose **error message names the exact file, type, or function to use instead**. Eliminate existing violations with AST codemods and ban suppressions (`eslint-disable`, `@ts-ignore`, `# type: ignore`) in CI; if legacy violations are too large for one PR, ratchet CI to fail on newly added violations while tracking cleanup.
 3. **Behavior & Property Tests:** Add or harden behavior-focused and property-based tests (delete tests that pass when behavior breaks or break on internal refactors).
 4. **Docs / Agent Rules (Last Resort Only):** Write prose strictly for irreducible judgment calls — nothing fails when an agent skips prose.
 

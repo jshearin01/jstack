@@ -4,13 +4,17 @@ description: >-
   Language-agnostic senior software engineering implementation skill bridging
   architecture/specs and verification. Covers four execution modes: FEATURE
   (Make It Work -> Make It Right -> Make It Fast, Rule of Three, defensive
-  defaults, OTel observability, 2 AM readable code, explicit scope discipline),
-  TDD (failing regression test first, root-cause fix, behavior-first and
-  property/mutation testing), REFACTOR (Strangler Fig, rollback-safe Dual-Write
-  migrations, subtract-before-add, migrate callers and delete legacy in one
-  wave), and SCAFFOLD (pure domain core, inward boundary dependencies, strict
-  table ownership, health endpoints, feature flags). Use whenever writing,
-  fixing, refactoring, migrating, or scaffolding production code.
+  defaults, concurrency and mutex/locking safety, code-level performance, OTel
+  observability, 2 AM readable code, explicit scope discipline), TDD (failing
+  regression test first, root-cause fix, behavior-first and property/mutation
+  testing), REFACTOR (Strangler Fig, rollback-safe Dual-Write migrations,
+  subtract-before-add, migrate callers and delete legacy in one wave), and
+  SCAFFOLD (pure domain core, inward boundary dependencies, strict table
+  ownership, health endpoints, feature flags, custom linters). Includes
+  on-demand references for concurrency/locking/performance, Python asyncio and
+  FastAPI, and creating custom linters (Ruff, Python AST, ast-grep, ESLint, SQL).
+  Use whenever writing, fixing, optimizing, refactoring, migrating, or
+  scaffolding production code.
 ---
 
 # Senior Software Implementation (`implement`)
@@ -19,10 +23,10 @@ Turn an approved design (`architect`), spec (`spec-prd`), or reproduced bug into
 
 | Mode | When to Use | Load Reference |
 |---|---|---|
-| **`FEATURE`** | Building new or changed product behavior from a spec or design | [`references/patterns-and-reliability.md`](references/patterns-and-reliability.md) |
+| **`FEATURE`** | Building new or changed product behavior from a spec or design | [`references/patterns-and-reliability.md`](references/patterns-and-reliability.md), [`references/concurrency-and-performance.md`](references/concurrency-and-performance.md) |
 | **`TDD`** | Fixing a reproduced bug or locking down an invariant with a failing test first | [`references/tdd-and-testing.md`](references/tdd-and-testing.md) |
 | **`REFACTOR`** | Restructuring code, removing tech debt, or replacing legacy systems/schemas safely | [`references/patterns-and-reliability.md`](references/patterns-and-reliability.md) |
-| **`SCAFFOLD`** | Creating a new service, package, or module with clean boundaries from day one | [`references/patterns-and-reliability.md`](references/patterns-and-reliability.md) |
+| **`SCAFFOLD`** | Creating a new service, package, or module with clean boundaries and linters from day one | [`references/patterns-and-reliability.md`](references/patterns-and-reliability.md), [`references/custom-linters.md`](references/custom-linters.md) |
 
 ---
 
@@ -41,7 +45,7 @@ Turn an approved design (`architect`), spec (`spec-prd`), or reproduced bug into
 1. **Make It Work -> Make It Right -> Make It Fast (always in that order):**
    - **Make it work:** Write the simplest concrete implementation that satisfies the contract and passes behavior tests.
    - **Make it right:** Refactor for clarity, single state ownership, and clean boundaries once tests are green.
-   - **Make it fast:** Measure first. Never add caches, queues, or clever micro-optimizations without profiling an actual bottleneck.
+   - **Make it fast:** Measure first via [`../jstack-mode/playbooks/performance.md`](../jstack-mode/playbooks/performance.md). Never add caches, queues, or micro-optimizations without profiling an actual bottleneck.
 2. **Apply the Rule of Three and Design for Deletability:**
    - One occurrence: write concrete code. Two: tolerate small duplication. Three: extract a shared abstraction. Never create interfaces with one implementation or speculative plugin hooks.
    - Keep modules small with narrow interfaces so a feature can be disabled or deleted cleanly. Wrap risky launches in feature flags (prefer vendor-neutral OpenFeature SDKs) to separate deployment from release.
@@ -49,12 +53,14 @@ Turn an approved design (`architect`), spec (`spec-prd`), or reproduced bug into
    - Validate and parse untrusted inputs (HTTP, CLI, env, webhooks, external APIs, DB rows) once at the boundary into validated domain types or branded primitives.
    - Keep core business logic in pure domain functions that test without booting servers or databases.
    - Handle variants/unions exhaustively and derive types from authoritative schemas (OpenAPI, SQL, JSON Schema, Protobuf) rather than hand-rolling parallel definitions.
-4. **Ship Defensive Defaults and Observability by Default:**
+4. **Ship Defensive Defaults, Concurrency Safety, and Observability by Default:**
    - Put explicit timeouts on every network, DB, and subprocess call.
    - Use idempotency keys on every write or side effect that may be retried (payments, webhooks, emails, jobs).
+   - Separate mutable state before locking; enforce consistent lock ordering, never hold a mutex across I/O or `await`, eliminate TOCTOU races with atomic DB updates (`CAS` / `FOR UPDATE SKIP LOCKED`), and never rely on in-process locks across multi-worker or multi-replica deployments (see [`references/concurrency-and-performance.md`](references/concurrency-and-performance.md)).
+   - For Python `async`/`asyncio` and FastAPI services, load [`references/python-async-fastapi.md`](references/python-async-fastapi.md) before coding (event-loop blocking, `TaskGroup`/`Semaphore`/`CancelledError`, `lifespan`, `AsyncSession`, multi-worker safety).
    - Fail closed on errors: propagate typed errors and return clear status codes. Never swallow exceptions in silent `try/catch` blocks or return hardcoded mock/fallback data in production code.
    - Emit structured JSON logs carrying request/trace IDs and OpenTelemetry (OTel) hooks so an operator can answer "is this healthy?" without SSHing into a host.
-5. **Run pre-review quality checks before handoff:** Run `unslop` (`CODE` + `NO-COMMENTS`) and prove behavior on the real surface (`verify`).
+5. **Run pre-review quality checks and lock down repeated mistakes:** Run `unslop` (`CODE` + `NO-COMMENTS`), prove behavior on the real surface (`verify`), and encode recurring bugs as permanent linters via [`references/custom-linters.md`](references/custom-linters.md) + `compound`.
 
 ---
 
@@ -92,12 +98,12 @@ Use when starting a new service, package, or major vertical module after `archit
    - `domain/`: Pure business rules, state machines, invariants, and domain types. Zero HTTP, ORM, or cloud SDK imports; runs fast in unit tests with no external services.
    - `adapters/` or `api/` + `data/`: Thin shells translating HTTP/RPC/CLI requests and DB/queue/third-party calls to and from `domain/` interfaces.
    - **Strict data ownership:** Each module owns its own tables or storage keys. Cross-module communication goes through explicit module interfaces or events, never direct cross-module table queries.
-2. **Wire operational readiness on day one:**
+2. **Wire operational readiness and mechanical linters on day one:**
    - Health endpoints (`/health` liveness and `/ready` dependency readiness)
    - Externalized configuration validated at startup (fail fast on missing required env vars) plus `.env.example`
    - Structured logging + trace context propagation
    - Local reproducible dev/test entry point (`Makefile`, package scripts, or `cloud-dev-env` `env-ctl`)
-   - Fast unified lint/format gate (`ruff` for Python, `biome` or strict ESLint/TS for JS/TS, native formatter/linter for Go/Rust)
+   - Fast unified lint/format gate (`ruff` with `ASYNC`/`BLE`/`S` for Python, `biome` or strict ESLint/TS for JS/TS, native formatter/linter for Go/Rust) plus repo-specific AST rules from [`references/custom-linters.md`](references/custom-linters.md)
 3. **Keep infrastructure boring and reversible.** Default to a modular monolith + PostgreSQL until proven scaling or team boundaries justify extracting a service. Place Type 1 architectural choices in an ADR (`../architect/scripts/generate_adr.py`).
 
 ---
@@ -106,7 +112,10 @@ Use when starting a new service, package, or major vertical module after `archit
 
 Load on demand when implementing matching patterns:
 
-| Path | Purpose |
+| Path | Load When |
 |---|---|
-| [`references/patterns-and-reliability.md`](references/patterns-and-reliability.md) | Concrete implementation recipes: defensive defaults, idempotency, circuit breakers, transactional outbox, DLQ, Strangler Fig, Dual-Write migrations, OpenFeature flags, OTel logging |
-| [`references/tdd-and-testing.md`](references/tdd-and-testing.md) | Failing-test-first TDD protocol, behavior-first testing pyramid, property-based & mutation testing, and anti-gamed-test guardrails |
+| [`references/patterns-and-reliability.md`](references/patterns-and-reliability.md) | Defensive defaults, idempotency, circuit breakers, transactional outbox, DLQ, Strangler Fig, Dual-Write migrations, OpenFeature flags, OTel logging |
+| [`references/tdd-and-testing.md`](references/tdd-and-testing.md) | Failing-test-first TDD protocol, behavior-first testing pyramid, property-based & mutation testing, anti-gamed-test guardrails |
+| [`references/concurrency-and-performance.md`](references/concurrency-and-performance.md) | Mutex/locking safety, deadlock prevention, TOCTOU/CAS/DB row locks, distributed fencing tokens, backpressure, graceful shutdown, and hot-path performance |
+| [`references/python-async-fastapi.md`](references/python-async-fastapi.md) | Writing Python `async`/`asyncio` or FastAPI code (event-loop blocking, `TaskGroup`/`Semaphore`/`CancelledError`, `lifespan`, `AsyncSession`, `httpx.AsyncClient`, multi-worker Uvicorn) |
+| [`references/custom-linters.md`](references/custom-linters.md) | Creating custom mechanical linters (`ruff` `ASYNC`, Python `ast` concurrency checks, `ast-grep` YAML rules, ESLint, SQL migration checks) and wiring them into CI |

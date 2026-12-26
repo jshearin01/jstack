@@ -24,7 +24,7 @@ Use for live symptoms (CPU spin, memory leak, idle drift, UI hitch) or captured 
    5. Do unseen (precompute/async/background)
    6. Do concurrently (parallelize independent work)
    7. Do cheaper (better algorithm, data layout, or lower-level primitive)
-3. **Implement & re-measure:** Run `architect` (`MICRO`) if structural, implement the smallest clean fix, capture post-fix trace & ≥5 alternating A/B runs, and vet again with `verify` (`BENCHMARK`).
+3. **Implement & re-measure:** Run `architect` (`MICRO`) if structural, apply `../../implement/references/concurrency-and-performance.md` (and `python-async-fastapi.md` for Python async services) to implement the smallest clean fix, capture post-fix trace & ≥5 alternating A/B runs, and vet again with `verify` (`BENCHMARK`).
 4. **Ship:** Run `unslop` + `playbooks/opening-a-pr.md` with baseline vs. treatment table (median, spread, run count, limiter).
 
 ---
