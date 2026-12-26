@@ -10,9 +10,10 @@ Declare operating mode upfront:
 
 ## Steps
 
-1. **Operator Gates & Scope Lock:**
+1. **Operator Gates, Scope Lock & Mechanical Merge/Deploy Locks:**
    - Confirm the approved spec (`docs/specs/<slug>-prd.md` + `feature_list.json`), PSP alignment (`docs/psp/INDEX.md`), holdout scenarios (`scenarios/<slug>.md`), and explicit list of authorized queue items.
-   - Any item not in the authorized queue — or touching security/billing/migrations/customer messaging — automatically stops at merge-ready.
+   - Any item not in the authorized queue (or touching security, billing, migrations, or customer messaging) automatically stops at merge-ready.
+   - Before running `factory-full` or concurrent multi-agent shipping, verify mechanical merge/deploy locks per [`../references/merge-and-deploy-safety.md`](../references/merge-and-deploy-safety.md): trunk branch protection (`strict: true` / GitHub Merge Queue), CAS `--match-head-commit` landing, trunk-only serialized CI deploys (`cancel-in-progress: false`), monotonic SHA fencing, and remote IaC state locking.
    - Initialize an append-only decision trail via `../../communicate/SKILL.md` (`TRAIL` mode: `scripts/log.sh .audit/<slug>.tsv ...`).
 
 2. **Choose Execution Environment (Graduated Ladder):**

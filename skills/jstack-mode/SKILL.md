@@ -84,7 +84,7 @@ Read the relevant file under [`principles/`](principles/) before applying:
 | **Engineering** | [`visual-parity.md`](playbooks/visual-parity.md) | Pixel-exact UI migration against a frozen screenshot baseline. |
 | **Engineering** | [`multi-phase-plan.md`](playbooks/multi-phase-plan.md) | Turn specs into an ordered PR dependency graph with disjoint ownership and verification boxes. |
 | **Delivery & Factory** | [`opening-a-pr.md`](playbooks/opening-a-pr.md) | Pre-PR sweep (`unslop`, `security-auditor`), ≤40-line briefing, Per-PR HTML Review Surface, ready PR. |
-| **Delivery & Factory** | [`pr-delivery.md`](playbooks/pr-delivery.md) | Drive PR to ready (`ready-pr`: conflicts/threads/CI, max 2 automated rounds) and independently verified bottom-up landing. |
+| **Delivery & Factory** | [`pr-delivery.md`](playbooks/pr-delivery.md) | Drive PR to ready (`ready-pr`, conflict preservation, max 2 CI rounds), CAS bottom-up landing, and serialized/fenced trunk deploys (`references/merge-and-deploy-safety.md`). |
 | **Delivery & Factory** | [`factory-run.md`](playbooks/factory-run.md) | Graduated autonomous delivery: parallel worktrees or `cloud-dev-env` Terraform sandboxes + Holdout Scenarios + Atlas + `catch-up`. |
 | **Delivery & Factory** | [`session-handoff.md`](playbooks/session-handoff.md) | Cold-start session pickup, clean `wip:` pause, or safe git worktree cleanup. |
 | **Delivery & Factory** | [`custom-workflow.md`](playbooks/custom-workflow.md) | Design a custom auditable playbook when no bundled playbook matches. |
