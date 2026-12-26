@@ -5,7 +5,7 @@ Read [`PSP.md`](PSP.md) before adding skills, changing playbooks, or reshaping c
 ## Repository Map
 
 - `skills/jstack-mode/` — Front-door router (`SKILL.md`), subagent rules (`worker.md`), 30 principles (`principles/`), 20 playbooks (`playbooks/`), `scripts/watch-pr/`, `scripts/worktree-audit.sh`.
-- `skills/<skill>/` — 21 total ADE-agnostic Open Agent Skills (16 core factory + 5 domain specialists).
+- `skills/<skill>/` — 22 total ADE-agnostic Open Agent Skills (17 core factory + 5 domain specialists).
 - `agents/jstack-agent.md` — Portable delegate subagent contract.
 - `docs/harness/README.md` — Capability mapping across 7 ADEs.
 - `docs/factory-cockpit.html` — Agent-authored editorial Architecture & Factory Brief (update only on meaningful architectural, functional, or guardrail PRs).

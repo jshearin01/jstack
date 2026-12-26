@@ -27,7 +27,7 @@
 ## `Even Over` Trade-Offs
 
 - **Deterministic & formal proof** *even over* persuasive prose or adversarial LLM review chatter.
-- **21 cohesive multi-mode skills in one flat `skills/` directory** *even over* 60 granular skills or per-ADE generated duplicate trees.
+- **22 cohesive multi-mode skills in one flat `skills/` directory** *even over* 60 granular skills or per-ADE generated duplicate trees.
 - **Human mental-model ownership (2 AM Incident Rule)** *even over* raw PR merge velocity.
 - **Zero-server single-HTML prototypes & editorial briefs (`file://`)** *even over* hosted web dashboards requiring local dev servers or build pipelines.
 - **Plain, direct teammate prose** *even over* cutesy inside-joke jargon or corporate marketing fluff.

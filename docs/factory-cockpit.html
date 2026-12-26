@@ -259,11 +259,11 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 8h7M8 4.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       jshearin01/jstack
     </span>
-    <span class="pill info">PR #5 · V3 Cockpit</span>
+    <span class="pill info">PR #6 · Implement Skill</span>
     <span class="pill good">Strategy: Aligned</span>
     <span class="pill good">CI: validate PASS</span>
     <span class="pill warn desktop-only">1 real linter bypass</span>
-    <span class="pill desktop-only" id="pulse-owned">2 AM Ready: 0/10</span>
+    <span class="pill desktop-only" id="pulse-owned">2 AM Ready: 0/11</span>
   </div>
   <div class="desktop-ctrl">
     <button type="button" data-theme-btn="1">Theme</button>
@@ -273,7 +273,7 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
 </header>
 
 <div class="mobile-drawer" id="mobile-drawer" hidden>
-  <span class="pill" id="mobile-owned">2 AM Ready: 0/10</span>
+  <span class="pill" id="mobile-owned">2 AM Ready: 0/11</span>
   <button type="button" data-theme-btn="1">Theme</button>
   <button type="button" class="btn-danger" data-reset-btn="1">Reset / Clear State</button>
 </div>
@@ -285,21 +285,21 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
   <section class="v3-deck" aria-label="Latest Pull Request Summary">
     <div class="v3-deck-top">
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0">
-        <span class="pill info">Latest PR #5</span>
-        <strong>Plain-English V3 Factory Cockpit &amp; Real Infra Diagrams</strong>
+        <span class="pill info">Latest PR #6</span>
+        <strong>Add Senior Software Implementation Skill (<code>skills/implement/</code>)</strong>
         <span class="pill good">Strategy Aligned</span>
-        <button type="button" class="tip-btn" data-tip-title="Product Strategy Alignment" data-tip="Checked against PSP.md: zero ADE lock-in, 21 cohesive skills, plain teammate prose without jargon or em-dashes, and zero shallow auto-generated boilerplate." aria-label="Explain Product Strategy Alignment">?</button>
+        <button type="button" class="tip-btn" data-tip-title="Product Strategy Alignment" data-tip="Checked against PSP.md: 22 cohesive skills (within the 20-22 budget), zero ADE lock-in, bridges architect and verify with FEATURE, TDD, REFACTOR, and SCAFFOLD modes." aria-label="Explain Product Strategy Alignment">?</button>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button type="button" id="v3-toggle-deck" style="min-height:30px;font-size:12px" aria-expanded="true">Details ▴</button>
-        <button type="button" id="v3-jump-arch" style="min-height:30px;font-size:12px">Architecture (4 layers) →</button>
+        <button type="button" id="v3-jump-arch" style="min-height:30px;font-size:12px">Architecture (PR #6) →</button>
         <button type="button" id="v3-jump-proto" style="min-height:30px;font-size:12px">Mockups</button>
       </div>
     </div>
     <div class="v3-deck-grid" id="v3-deck-grid">
-      <div><strong>Modules Changed:</strong> <code>docs/factory-cockpit.html</code>, <code>skills/system-atlas/</code></div>
-      <div><strong>Checks Verified:</strong> <code>validate-jstack.mjs</code>, <code>gather_facts.py</code>, <code>design_audit.py</code>, <code>css-audit.js</code></div>
-      <div><strong>Repo Footprint:</strong> 669 files, 21 skills (16 core + 5 domain), 3 synced plugin manifests</div>
+      <div><strong>Modules Changed:</strong> <code>skills/implement/</code> (new), <code>skills/jstack-mode/</code>, <code>agents/jstack-agent.md</code></div>
+      <div><strong>Checks Verified:</strong> <code>validate-jstack.mjs</code> (22 skills), <code>gather_facts.py</code>, <code>design_audit.py</code>, <code>css-audit.js</code></div>
+      <div><strong>Repo Footprint:</strong> 672 files, 22 skills (17 core + 5 domain), 3 synced plugin manifests</div>
       <div><strong>Next Checks to Automate:</strong> 3 follow-up lint improvements ready to triage</div>
     </div>
   </section>
@@ -322,44 +322,50 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
 </div>
 
 <script>
-const STORAGE_KEY = "jstack-brief:jshearin01-jstack:v3";
+const STORAGE_KEY = "jstack-brief:jshearin01-jstack:v4";
+const LATEST_PR = "PR #6";
 
 const TABS = [
-  { id: "status", label: "Factory Status", short: "Status", icon: "◎", badge: "PR #5" },
+  { id: "status", label: "Factory Status", short: "Status", icon: "◎", badge: LATEST_PR },
   { id: "arch", label: "Architecture", short: "Arch", icon: "◫", badge: "4 layers" },
   { id: "guardrails", label: "Checks & Lints", short: "Checks", icon: "✓", badge: "3 next" },
-  { id: "ops", label: "Infra & Tasks", short: "Ops", icon: "⌘", badge: "21 skills" },
+  { id: "ops", label: "Infra & Tasks", short: "Ops", icon: "⌘", badge: "22 skills" },
   { id: "prototypes", label: "Prototypes", short: "Proto", icon: "◧", badge: "Live" }
 ];
 
 // Grounded runtime & deployment layers for jshearin01/jstack (never fake Cloud Run services!)
 const PLANES = [
-  { id: "p-ade", idx: 1, short: "1 · ADE & Specs", label: "Layer 1 · Coding Agent Host & Strategy Specs", desc: "Markdown routers, product strategy (PSP.md), and agent rules loaded by any coding agent or IDE." },
+  { id: "p-ade", idx: 1, short: "1 · ADE & Skills", label: "Layer 1 · Coding Agent Host, Specs & Implementation", desc: "Markdown routers, product strategy (PSP.md), senior coding craft (implement), and agent rules loaded by any coding agent." },
   { id: "p-cli", idx: 2, short: "2 · Local CLIs", label: "Layer 2 · Local CLI Scripts, Audits & Compilers", desc: "Executable Node 22, Python 3, and TypeScript tools that validate repo contracts, audit UI, and run formal proofs." },
   { id: "p-store", idx: 3, short: "3 · Git & Files", label: "Layer 3 · Git Worktrees & Synced Manifests", desc: "Versioned plugin manifests, isolated git worktrees, and gitignored local review/prototype artifacts." },
   { id: "p-cloud", idx: 4, short: "4 · CI & Cloud", label: "Layer 4 · GitHub Actions CI & Cloud Sandboxes", desc: "External GitHub API/CI runners plus OpenTofu/Terraform templates that spin up temporary cloud test sandboxes." }
 ];
 
 const SUBSYSTEMS = [
-  { id: "jstack-mode", label: "jstack-mode", infra: "browser", runtime: "ADE Host · 20 Playbooks", plane: "p-ade", role: "Front-door router (SKILL.md), 30 principles, 20 playbooks, and subagent contract guiding every task.", entry: "skills/jstack-mode/SKILL.md", scripts: ["SKILL.md", "worker.md", "AGENTS.md"], children: [
-    { name: "Task Classifier", runtime: "SKILL.md Router" },
-    { name: "Playbook Runner", runtime: "20 Playbooks" },
-    { name: "Subagent Rules", runtime: "agents/jstack-agent.md" }
+  { id: "jstack-mode", label: "jstack-mode", infra: "browser", runtime: "ADE Host · 20 Playbooks", plane: "p-ade", touched: true, diff: "PR #6 wired skills/implement/ into the automatic trigger list in SKILL.md, into feature.md, bug-fix.md, refactoring.md, and factory-run.md playbooks, and into agents/jstack-agent.md.", role: "Front-door router (SKILL.md), 30 principles, 20 playbooks, and subagent contract guiding every task.", entry: "skills/jstack-mode/SKILL.md", scripts: ["SKILL.md", "worker.md", "AGENTS.md"], children: [
+    { name: "Task Classifier", runtime: "SKILL.md Router", touched: true, diff: "PR #6 added an automatic trigger routing coding, bug-fix, refactoring, and scaffolding tasks to skills/implement/." },
+    { name: "Playbook Runner", runtime: "20 Playbooks", touched: true, diff: "PR #6 wired implement (FEATURE, TDD, REFACTOR, SCAFFOLD) into feature.md, bug-fix.md, refactoring.md, and factory-run.md." },
+    { name: "Subagent Rules", runtime: "agents/jstack-agent.md", touched: true, diff: "PR #6 set skills/implement/SKILL.md as the default coding craft for all delegated implementation subagents." }
   ]},
   { id: "product-strategy", label: "product-strategy", infra: "browser", runtime: "ADE Host · PSP & PRDs", plane: "p-ade", role: "Product Strategy Philosophy (PSP.md), interactive spec interviews (spec-prd), and UX prototype rules.", entry: "PSP.md", scripts: ["PSP.md", "product-strategy-philosophy/SKILL.md", "spec-prd/SKILL.md"], children: [
     { name: "Strategy & Avoid-List", runtime: "PSP.md" },
     { name: "Spec Interview", runtime: "spec-prd" },
     { name: "3-Variant Mockup Gate", runtime: "prototype.md" }
   ]},
+  { id: "implement", label: "implement", infra: "browser", runtime: "ADE Host · 4 Code Modes", plane: "p-ade", touched: true, diff: "PR #6 created skills/implement/ unifying senior-software-engineer, software-architect, and pstack coding craft into FEATURE, TDD, REFACTOR, and SCAFFOLD modes plus 2 reference guides.", role: "Senior engineering implementation skill bridging architect (design) and verify/unslop (proof) for writing resilient, 2 AM readable code.", entry: "skills/implement/SKILL.md", scripts: ["SKILL.md", "patterns-and-reliability.md", "tdd-and-testing.md"], children: [
+    { name: "FEATURE & SCAFFOLD", runtime: "SKILL.md + patterns", touched: true, diff: "PR #6 added Make It Work -> Right -> Fast, Rule of Three, pure domain core, defensive defaults (timeouts/idempotency/fail-closed), OTel logging, and /health + /ready." },
+    { name: "TDD & Testing Craft", runtime: "tdd-and-testing.md", touched: true, diff: "PR #6 restored failing-test-first TDD, behavior-first tests, property-based testing (Hypothesis/fast-check), mutation testing, and anti-gamed-test rules." },
+    { name: "REFACTOR & Migrate", runtime: "patterns-and-reliability.md", touched: true, diff: "PR #6 added Strangler Fig legacy replacement, rollback-safe Dual-Write migrations, subtract-before-add, and migrate-then-delete in one wave." }
+  ]},
   { id: "validate-jstack", label: "validate-jstack", infra: "container", runtime: "Node 22 CLI · 6 Gates", plane: "p-cli", role: "Deterministic repository validator checking skill frontmatter, 3 synced manifests, internal links, zero vendor leaks, and inline JS parsing.", entry: "scripts/validate-jstack.mjs", scripts: ["validate-jstack.mjs"], children: [
     { name: "Skill & Manifest Check", runtime: "Sections 1-2" },
     { name: "Link & Cockpit Check", runtime: "Sections 3-4" },
     { name: "Leak & Script Check", runtime: "Sections 5-6" }
   ]},
-  { id: "system-atlas", label: "system-atlas", infra: "container", runtime: "Python 3 + HTML Brief", plane: "p-cli", touched: true, diff: "PR #5 updated SKILL.md and html-design-system.md for the V3 PR Deck contract, and rebuilt docs/factory-cockpit.html with plain-English labels, interactive tooltips, real runtime shapes, and zero em-dashes.", role: "Collects grounded repo metrics (gather_facts.py) and powers the plain-English V3 Factory Cockpit (docs/factory-cockpit.html).", entry: "skills/system-atlas/SKILL.md", scripts: ["gather_facts.py", "html-design-system.md", "docs/factory-cockpit.html"], children: [
+  { id: "system-atlas", label: "system-atlas", infra: "container", runtime: "Python 3 + HTML Brief", plane: "p-cli", touched: true, diff: "PR #6 updated docs/factory-cockpit.html to reflect 22 skills, add the implement subsystem, and show PR #6 diff highlights.", role: "Collects grounded repo metrics (gather_facts.py) and powers the plain-English V3 Factory Cockpit (docs/factory-cockpit.html).", entry: "skills/system-atlas/SKILL.md", scripts: ["gather_facts.py", "html-design-system.md", "docs/factory-cockpit.html"], children: [
     { name: "Fact Collector", runtime: "gather_facts.py" },
-    { name: "Design Contract", runtime: "html-design-system.md", touched: true, diff: "PR #5 codified the 5-tab V3 PR Deck, real infrastructure SVG shapes, hover/mobile-tap tooltips, PR diff highlighting, and zero em-dashes in SKILL.md and html-design-system.md." },
-    { name: "Factory Cockpit", runtime: "docs/factory-cockpit.html", touched: true, diff: "PR #5 rebuilt docs/factory-cockpit.html with plain-English KPI labels, interactive hover/tap tooltips, real runtime-typed SVG shapes, PR change highlights in drill-down, and zero em-dashes (100/100 design audit)." }
+    { name: "Design Contract", runtime: "html-design-system.md" },
+    { name: "Factory Cockpit", runtime: "docs/factory-cockpit.html", touched: true, diff: "PR #6 updated docs/factory-cockpit.html with the new implement skill, 22-skill footprint, and PR #6 Architecture diff highlights." }
   ]},
   { id: "formal-verification", label: "formal-verification", infra: "container", runtime: "TypeScript + TLA+ / Lean4", plane: "p-cli", role: "Automated model checking pipeline compiling state machines and running TLC/Lean4 proofs across 80 TypeScript files.", entry: "skills/formal-verification/scripts/run.ts", scripts: ["run.ts", "pipeline.ts", "statechart.ts"], children: [
     { name: "Frontend Parsers", runtime: "frontends/*.ts" },
@@ -395,10 +401,13 @@ const SUBSYSTEMS = [
 
 const EDGES = [
   { source: "jstack-mode", target: "product-strategy", proto: "Strategy Gate" },
+  { source: "jstack-mode", target: "implement", proto: "Code Execution" },
+  { source: "product-strategy", target: "implement", proto: "Approved Spec" },
+  { source: "implement", target: "validate-jstack", proto: "Verify Gate" },
+  { source: "implement", target: "ux-unslop-audits", proto: "Code / UI Audit" },
   { source: "jstack-mode", target: "validate-jstack", proto: "Node CLI" },
   { source: "jstack-mode", target: "system-atlas", proto: "Brief Update" },
   { source: "jstack-mode", target: "formal-verification", proto: "Proof Run" },
-  { source: "product-strategy", target: "ux-unslop-audits", proto: "Mockup Audit" },
   { source: "validate-jstack", target: "plugin-manifests", proto: "JSON Sync Check" },
   { source: "validate-jstack", target: "github-ci-api", proto: "CI Gate" },
   { source: "system-atlas", target: "git-worktrees", proto: "Git / File Scan" },
@@ -409,7 +418,8 @@ const EDGES = [
 ];
 
 const PR_LEDGER = [
-  { pr: "#5", title: "Plain-English V3 Cockpit, Tooltips & Real Infra Shapes", strategy: "Aligned", changed: "system-atlas, docs/factory-cockpit.html", checks: "Zero em-dash + 18 tooltips + infra SVG", sandbox: "Local CLI + CI", skills: "system-atlas, prototype, ux-design, unslop" },
+  { pr: "#6", title: "Add Senior Software Implementation Skill (skills/implement/)", strategy: "Aligned", changed: "skills/implement/, jstack-mode, jstack-agent.md", checks: "22 skills validated + zero leaks", sandbox: "Local CLI + CI", skills: "jstack-mode, implement, system-atlas" },
+  { pr: "#5", title: "Plain-English V3 Cockpit, Tooltips & Real Infra Shapes", strategy: "Aligned", changed: "system-atlas, docs/factory-cockpit.html", checks: "Zero em-dash + 18 tooltips + diff highlights", sandbox: "Local CLI + CI", skills: "system-atlas, prototype, ux-design, unslop" },
   { pr: "#4", title: "Mobile-First Option C Cockpit & AGENTS.md Gates", strategy: "Aligned", changed: "AGENTS.md, .gitignore, docs/factory-cockpit.html", checks: "Human Merge Gate + prototypes/ rule", sandbox: "Local CLI + CI", skills: "system-atlas, prototype, ready-pr" },
   { pr: "#3", title: "Separated Plane Diagrams & Granular Graph", strategy: "Aligned", changed: "system-atlas, docs/factory-cockpit.html", checks: "Anti-lumping minimap + drill-down", sandbox: "Local CLI + CI", skills: "system-atlas, ux-design" },
   { pr: "#2", title: "Visual Architecture Diagrams & Dependency Explorer", strategy: "Aligned", changed: "scripts/validate-jstack.mjs, system-atlas", checks: "+2 SVG/dep-explorer gates in validator", sandbox: "Local CLI + CI", skills: "system-atlas, verify" },
@@ -443,17 +453,17 @@ button.ok{background:#1a6b3a;border-color:#1a6b3a}
 </body></html>`;
 
 const PROTOTYPES_LIST = [
-  { id: "proto-5", pr: "PR #5", name: "ledgerflow-factory-cockpit-prototype.html", picked: "V3 (PR Deck + Plain-English Tooltips + Infra Shapes)", status: "Approved & Shipped", date: "2026-12-26", html: SAMPLE_PROTOTYPE_HTML },
+  { id: "proto-5", pr: "PR #5", name: "ledgerflow-factory-cockpit-prototype.html", picked: "V3 (PR Deck + Plain-English Tooltips + Infra Shapes)", status: "Merged in PR #5", date: "2026-12-26", html: SAMPLE_PROTOTYPE_HTML },
   { id: "proto-4", pr: "PR #4", name: "factory-cockpit-prototype.html", picked: "Option C (Pinned Minimap + Full-Width Stage)", status: "Merged in PR #4", date: "2026-12-25", html: "<!DOCTYPE html><html><body style='font-family:sans-serif;padding:20px'><h2>PR #4 Mockup: Option C Mobile-First Minimap</h2><p>Merged into docs/factory-cockpit.html in PR #4 (30234d6).</p></body></html>" }
 ];
 
 const SKILL_GROUPS = [
   { name: "jstack-mode (Router, 30 Principles, 20 Playbooks)", files: 44, pct: 100, path: "skills/jstack-mode/" },
-  { name: "formal-verification (TLA+ / TLC / Lean4 Pipeline)", files: 498, pct: 95, path: "skills/formal-verification/" },
-  { name: "system-atlas (Factory Cockpit & Fact Collector)", files: 4, pct: 88, path: "skills/system-atlas/" },
-  { name: "product-strategy-philosophy + spec-prd (PM Factory)", files: 8, pct: 82, path: "PSP.md + skills/spec-prd/" },
-  { name: "ux-design + unslop (HTML Mockups, UI & CSS Audits)", files: 14, pct: 76, path: "skills/ux-design/ + skills/unslop/" },
-  { name: "cloud-dev-env + verify + compound (Sandboxes & Proof)", files: 12, pct: 70, path: "skills/cloud-dev-env/ + verify/ + compound/" }
+  { name: "implement + architect (Senior Coding Craft & System Design)", files: 13, pct: 94, path: "skills/implement/ + skills/architect/" },
+  { name: "formal-verification (TLA+ / TLC / Lean4 Pipeline)", files: 498, pct: 90, path: "skills/formal-verification/" },
+  { name: "system-atlas (Factory Cockpit & Fact Collector)", files: 4, pct: 86, path: "skills/system-atlas/" },
+  { name: "product-strategy-philosophy + spec-prd (PM Factory)", files: 8, pct: 80, path: "PSP.md + skills/spec-prd/" },
+  { name: "ux-design + unslop + verify + cloud-dev-env (Audit & Sandboxes)", files: 26, pct: 74, path: "skills/ux-design/ + unslop/ + verify/ + cloud-dev-env/" }
 ];
 
 const SUB_MAP = Object.fromEntries(SUBSYSTEMS.map(s => [s.id, s]));
@@ -464,11 +474,11 @@ const DEFAULT_STATE = () => ({
   tab: "status",
   deckOpen: true,
   archMode: "plane",
-  archPlane: "p-cli",
-  archSub: "system-atlas",
+  archPlane: "p-ade",
+  archSub: "implement",
   highlightPrDelta: true,
   protoOpen: true,
-  owned: { "validate-jstack": true, "system-atlas": true },
+  owned: { "validate-jstack": true, "system-atlas": true, "implement": true },
   slStatus: { "chk-1": "queued" }
 });
 
@@ -547,27 +557,27 @@ function renderStatusTab(stage) {
 
     <div class="two-col">
       <section class="card">
-        <h2><span>Product Strategy Alignment ${tip("Product Strategy (PSP.md)", "Your repo's Product Strategy Philosophy file spells out the main goal, explicit avoid-list, and trade-offs so coding agents stay aligned on every PR.")}</span> <span class="pill good">Aligned · PR #5</span></h2>
+        <h2><span>Product Strategy Alignment ${tip("Product Strategy (PSP.md)", "Your repo's Product Strategy Philosophy file spells out the main goal, explicit avoid-list, and trade-offs so coding agents stay aligned on every PR.")}</span> <span class="pill good">Aligned · ${LATEST_PR}</span></h2>
         <p class="muted" style="font-size:13px;margin-top:0">Checked against <code>PSP.md</code> main goal: <em>"Run an opinionated, deterministic PM + Architecture + Engineering + DevOps Software Factory in any coding agent without lock-in, cognitive debt, or skill bloat."</em></p>
         <ul style="margin:6px 0 0;padding-left:18px;font-size:13px">
-          <li><strong>Avoid-List Check:</strong> Passed. 0 Cursor/pstack leaks in <code>skills/</code> or <code>agents/</code>, lean 21-skill cap maintained, zero shallow file-dump tables.</li>
-          <li><strong>Key Trade-Off:</strong> Plain, direct teammate prose even over inside-joke jargon (removed holdout/suppression jargon and em-dashes in PR #5).</li>
+          <li><strong>Avoid-List Check:</strong> Passed. 0 Cursor/pstack leaks in <code>skills/</code> or <code>agents/</code>, lean 22-skill cap maintained (within 20-22 target), zero shallow file-dump tables.</li>
+          <li><strong>Key Trade-Off:</strong> Added one cohesive multi-mode <code>implement</code> skill (<code>FEATURE</code>, <code>TDD</code>, <code>REFACTOR</code>, <code>SCAFFOLD</code>) to bridge <code>architect</code> and <code>verify</code> without skill sprawl.</li>
           <li><strong>Human Merge Gate:</strong> Enforced in <code>AGENTS.md</code>. Every PR waits for CI pass and explicit human approval before merge.</li>
         </ul>
       </section>
       <section class="card">
-        <h2>Latest PR #5 Summary <span class="pill info">Open for Review</span></h2>
-        <p class="muted" style="font-size:13px;margin-top:0"><strong>Plain-English V3 Factory Cockpit &amp; Real Infra Diagrams</strong></p>
+        <h2>Latest ${LATEST_PR} Summary <span class="pill info">Open for Review</span></h2>
+        <p class="muted" style="font-size:13px;margin-top:0"><strong>Add Senior Software Implementation Skill (<code>skills/implement/</code>)</strong></p>
         <ul style="margin:6px 0 0;padding-left:18px;font-size:13px">
-          <li><strong>What changed:</strong> Upgraded <code>docs/factory-cockpit.html</code> and <code>skills/system-atlas/</code> to the 5-tab V3 PR Command Deck with hover/tap tooltips and real runtime shapes.</li>
-          <li><strong>Mockup approved first:</strong> Tested 3 shell variants in <code>prototypes/ledgerflow-factory-cockpit-prototype.html</code> before editing production files.</li>
-          <li><strong>Verified locally &amp; in CI:</strong> <code>validate-jstack.mjs</code>, <code>gather_facts.py</code>, <code>design_audit.py --strict</code>, <code>css-audit.js</code>, plus desktop &amp; mobile tests.</li>
+          <li><strong>What changed:</strong> Created <code>skills/implement/</code> (<code>SKILL.md</code> + 2 reference guides) unifying senior engineering code craft, TDD, refactoring/migrations, and language-agnostic scaffolding.</li>
+          <li><strong>Wired into factory:</strong> Connected into <code>jstack-mode/SKILL.md</code>, <code>feature.md</code>, <code>bug-fix.md</code>, <code>refactoring.md</code>, <code>factory-run.md</code>, and <code>agents/jstack-agent.md</code>.</li>
+          <li><strong>Verified locally &amp; in CI:</strong> <code>validate-jstack.mjs</code> (22 skills), <code>gather_facts.py</code>, <code>design_audit.py --strict</code>, and <code>css-audit.js</code>.</li>
         </ul>
       </section>
     </div>
 
     <section class="card">
-      <h2><span>Recent PR History ${tip("Recent PR History", "Tracks every meaningful PR in jshearin01/jstack: strategy alignment, touched modules, new automated checks, and skills used.")}</span> <span class="pill">PR #1 to #5</span></h2>
+      <h2><span>Recent PR History ${tip("Recent PR History", "Tracks every meaningful PR in jshearin01/jstack: strategy alignment, touched modules, new automated checks, and skills used.")}</span> <span class="pill">PR #1 to #6</span></h2>
       <div class="table-wrap">
         <table class="resp-table">
           <thead><tr><th>PR</th><th>Change</th><th>Strategy</th><th>Modules Changed</th><th>Checks Added</th><th>Run Mode</th><th>Skills Used</th></tr></thead>
@@ -645,10 +655,10 @@ function drawInfraShape(n, b, P) {
   }).join("");
 
   const badgeSvg = isDelta
-    ? `<rect x="${b.x + b.w - 44}" y="${b.y - 8}" width="40" height="16" rx="6" fill="${P.warn}"/><text x="${b.x + b.w - 24}" y="${b.y + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">PR #5</text>`
+    ? `<rect x="${b.x + b.w - 44}" y="${b.y - 8}" width="40" height="16" rx="6" fill="${P.warn}"/><text x="${b.x + b.w - 24}" y="${b.y + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">${esc(LATEST_PR)}</text>`
     : "";
   const tipAttrs = isDelta && n.diff
-    ? ` data-tip-title="${esc(lines[0] + " (PR #5 Change)")}" data-tip="${esc(n.diff)}"`
+    ? ` data-tip-title="${esc(lines[0] + " (" + LATEST_PR + " Change)")}" data-tip="${esc(n.diff)}"`
     : "";
 
   return `<g class="svg-node" data-nid="${esc(n.id)}"${tipAttrs}>${shapeSvg}${textSvg}${badgeSvg}</g>`;
@@ -661,10 +671,10 @@ function renderArchTab(stage) {
   stage.innerHTML = `
     <section class="minimap">
       <div class="minimap-head">
-        <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted)">System Topology (ADE Host → Local CLIs → Git &amp; Manifests → CI &amp; Cloud) ${tip("System Topology", "Pick any runtime layer on top to see what runs there, or click a subsystem chip / SVG shape to zoom into its internal pipeline and files. Hover or tap amber PR #5 nodes to read what changed.")}</span>
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted)">System Topology (ADE Host → Local CLIs → Git &amp; Manifests → CI &amp; Cloud) ${tip("System Topology", "Pick any runtime layer on top to see what runs there, or click a subsystem chip / SVG shape to zoom into its internal pipeline and files. Hover or tap amber " + LATEST_PR + " nodes to read what changed.")}</span>
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
           <input type="checkbox" id="delta-toggle" ${state.highlightPrDelta ? "checked" : ""}>
-          <span>Highlight PR #5 changes</span>
+          <span>Highlight ${esc(LATEST_PR)} changes</span>
         </label>
       </div>
       <div class="minimap-flow" id="arch-minimap"></div>
@@ -684,7 +694,7 @@ function renderArchTab(stage) {
         <span class="leg-item" style="color:var(--teal)"><i class="leg-swatch db"></i>Git / JSON Storage</span>
         <span class="leg-item" style="color:var(--purple)"><i class="leg-swatch queue"></i>Cloud IaC Pipeline</span>
         <span class="leg-item" style="color:var(--good)"><i class="leg-swatch ext"></i>External GitHub API / CI</span>
-        <span class="leg-item" style="color:var(--warn)"><i class="leg-swatch"></i>PR #5 Changed (hover/tap for diff)</span>
+        <span class="leg-item" style="color:var(--warn)"><i class="leg-swatch"></i>${esc(LATEST_PR)} Changed (hover/tap for diff)</span>
       </div>
       <div class="canvas-wrap"><svg id="arch-svg" class="svg-graph" role="img" aria-label="jstack runtime architecture diagram"></svg></div>
       <div class="detail-strip" id="arch-detail"></div>
@@ -705,7 +715,7 @@ function renderArchTab(stage) {
           <span>${esc(p.short)}</span><span class="pill">${subs.length}</span>
         </button>
         <div class="mini-chips">
-          ${subs.map(s => `<button type="button" class="mini-chip" data-as="${esc(s.id)}" aria-current="${state.archMode === "sub" && state.archSub === s.id}" data-touched="${state.highlightPrDelta && !!s.touched}">${esc(s.label)}${state.highlightPrDelta && s.touched ? " · PR #5" : ""}</button>`).join("")}
+          ${subs.map(s => `<button type="button" class="mini-chip" data-as="${esc(s.id)}" aria-current="${state.archMode === "sub" && state.archSub === s.id}" data-touched="${state.highlightPrDelta && !!s.touched}">${esc(s.label)}${state.highlightPrDelta && s.touched ? " · " + LATEST_PR : ""}</button>`).join("")}
         </div>
       </div>
       ${idx < PLANES.length - 1 ? `<div class="flow-sep">→</div>` : ""}
@@ -724,7 +734,7 @@ function renderArchTab(stage) {
   const shortKind = { browser: "ADE Host", container: "Local CLI", queue: "Cloud IaC", db: "Git / File", external: "GitHub HTTPS" };
 
   if (state.archMode === "plane") {
-    const p = PLANE_MAP[state.archPlane] || PLANES[1];
+    const p = PLANE_MAP[state.archPlane] || PLANES[0];
     const subs = SUBSYSTEMS.filter(s => s.plane === p.id);
     const ids = new Set(subs.map(s => s.id));
     titleEl.innerHTML = `<span class="pill info">Layer ${p.idx}</span><strong>${esc(p.label.split("·")[1].trim())}</strong>`;
@@ -774,17 +784,18 @@ function renderArchTab(stage) {
       else if (ids.has(e.source) && dnMap.has(e.target)) edges.push({ source: e.source, target: e.target, tone: "good" });
     });
     const touchedInPlane = state.highlightPrDelta ? subs.filter(s => s.touched) : [];
+    const primaryTouched = touchedInPlane.find(s => s.id === "implement") || touchedInPlane[0];
     const diffBanner = touchedInPlane.length
-      ? `<div class="diff-callout"><div><strong>PR #5 Change in this layer:</strong> ${touchedInPlane.map(s => `<code>${esc(s.label)}</code> ${esc(s.diff)}`).join(" ")}</div><button type="button" class="btn-primary" id="inspect-pr-sub" data-sub="${esc(touchedInPlane[0].id)}" style="min-height:30px;font-size:12px">Inspect ${esc(touchedInPlane[0].label)} →</button></div>`
+      ? `<div class="diff-callout"><div><strong>${esc(LATEST_PR)} Changes in this layer:</strong> ${touchedInPlane.map(s => `<code>${esc(s.label)}</code>: ${esc(s.diff)}`).join(" ")}</div><button type="button" class="btn-primary" id="inspect-pr-sub" data-sub="${esc(primaryTouched.id)}" style="min-height:30px;font-size:12px">Inspect ${esc(primaryTouched.label)} →</button></div>`
       : "";
     detailEl.innerHTML = `${diffBanner}<div><strong>${esc(p.label)}:</strong> <span class="muted">${esc(p.desc)} Click any shape to zoom into its internal pipeline and see component-level PR changes.</span></div>`;
     const inspBtn = document.getElementById("inspect-pr-sub");
     if (inspBtn) inspBtn.addEventListener("click", () => { state.archMode = "sub"; state.archSub = inspBtn.dataset.sub; store.save(state); renderArchTab(stage); });
   } else {
-    const sub = SUB_MAP[state.archSub] || SUBSYSTEMS[3];
+    const sub = SUB_MAP[state.archSub] || SUBSYSTEMS[2];
     const p = PLANE_MAP[sub.plane];
     const prBadge = sub.touched
-      ? `<span class="pill warn">PR #5 Changed</span>${sub.diff ? tip(`${sub.label} (PR #5 Change)`, sub.diff) : ""}`
+      ? `<span class="pill warn">${esc(LATEST_PR)} Changed</span>${sub.diff ? tip(`${sub.label} (${LATEST_PR} Change)`, sub.diff) : ""}`
       : "";
     titleEl.innerHTML = `<button type="button" id="a-back" class="btn-primary" style="min-height:30px;font-size:12.5px">← ${esc(p.short)}</button><strong><code>${esc(sub.label)}</code></strong><span class="pill teal">${esc(sub.runtime)}</span>${prBadge}`;
     document.getElementById("a-back").addEventListener("click", () => { state.archMode = "plane"; store.save(state); renderArchTab(stage); });
@@ -816,7 +827,7 @@ function renderArchTab(stage) {
     }
     const isOwned = !!(state.owned && state.owned[sub.id]);
     const subDiffCallout = state.highlightPrDelta && sub.touched && sub.diff
-      ? `<div class="diff-callout"><div><strong>PR #5 Change Summary:</strong> ${esc(sub.diff)} <span class="muted">(Hover or tap any amber PR #5 box above for component-level details.)</span></div></div>`
+      ? `<div class="diff-callout"><div><strong>${esc(LATEST_PR)} Change Summary:</strong> ${esc(sub.diff)} <span class="muted">(Hover or tap any amber ${esc(LATEST_PR)} box above for component-level details.)</span></div></div>`
       : "";
     detailEl.innerHTML = `
       ${subDiffCallout}
@@ -975,6 +986,7 @@ function renderOpsTab(stage) {
 ├── PSP.md                                     # Product Strategy &amp; Avoid-List
 ├── scripts/validate-jstack.mjs                # 6 deterministic repo gates
 ├── .github/workflows/validate.yml             # Automatic PR CI runner
+├── skills/implement/SKILL.md                  # Senior engineering coding skill (4 modes)
 ├── skills/cloud-dev-env/SKILL.md              # Temporary cloud test sandbox IaC skill
 ├── skills/system-atlas/scripts/gather_facts.py # Grounded repo metrics JSON collector
 └── skills/jstack-mode/scripts/worktree-audit.sh # Isolated worktree hygiene check</div>
@@ -987,7 +999,7 @@ function renderOpsTab(stage) {
           <table class="resp-table">
             <thead><tr><th>Work Item</th><th>How It Runs</th><th>Status</th></tr></thead>
             <tbody>
-              <tr><td data-label="Work Item"><code>PR #5 · Plain-English V3 Cockpit</code></td><td data-label="Execution">3-option HTML mockup + CI + Human Merge</td><td data-label="Status"><span class="pill info">In Review</span></td></tr>
+              <tr><td data-label="Work Item"><code>PR #6 · Add skills/implement/</code></td><td data-label="Execution">Design interview + validate-jstack + Human Merge</td><td data-label="Status"><span class="pill info">In Review</span></td></tr>
               <tr><td data-label="Work Item"><code>Remove component_scaffold.py:69 bypass</code></td><td data-label="Execution">1 agent (fix import typing)</td><td data-label="Status"><span class="pill warn">Queued</span></td></tr>
               <tr><td data-label="Work Item"><code>Add UI audits to GitHub Actions CI</code></td><td data-label="Execution">1 agent (workflow update)</td><td data-label="Status"><span class="pill warn">Queued</span></td></tr>
             </tbody>
@@ -997,7 +1009,7 @@ function renderOpsTab(stage) {
     </div>
 
     <section class="card">
-      <h2><span>21 Active Skills in jstack ${tip("21 Active Skills", "16 core factory skills plus 5 domain specialists living in one flat skills/ directory, synchronized across 3 plugin manifests.")}</span> <span class="pill">16 Core + 5 Domain</span></h2>
+      <h2><span>22 Active Skills in jstack ${tip("22 Active Skills", "17 core factory skills plus 5 domain specialists living in one flat skills/ directory, synchronized across 3 plugin manifests.")}</span> <span class="pill">17 Core + 5 Domain</span></h2>
       <div class="two-col">
         ${SKILL_GROUPS.map(sk => `<div>
           <div style="display:flex;justify-content:space-between;font-size:13px"><strong>${esc(sk.name)}</strong><span class="muted">${sk.files} files</span></div>
