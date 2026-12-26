@@ -33,10 +33,10 @@ python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode 
 | All 3 plugin manifests share version & pointers | `scripts/validate-jstack.mjs` (§2) |
 | All internal relative markdown links resolve | `scripts/validate-jstack.mjs` (§3) |
 | All playbooks & principles indexed in `jstack-mode/SKILL.md` | `scripts/validate-jstack.mjs` (§4) |
-| Prototype contract (single HTML, zero local server, ≥3 variants, persistence + Reset) | `scripts/validate-jstack.mjs` (§4) |
+| Prototype & cockpit contract (single HTML, zero local server, ≥3 variants, persistence + Reset, zero em-dashes) | `scripts/validate-jstack.mjs` (§4) |
 | Zero `pstack`/`poteto`/Cursor-only leaks in `skills/` & `agents/` | `scripts/validate-jstack.mjs` (§5) |
-| All Python/JS/Bash scripts parse cleanly without `__pycache__` | `scripts/validate-jstack.mjs` (§6) + `.gitignore` |
-| Every PR passes CI automatically | `.github/workflows/validate.yml` |
+| All Python/JS/Bash scripts parse cleanly with zero real linter bypasses & zero `__pycache__` | `scripts/validate-jstack.mjs` (§6) + `.gitignore` |
+| Every PR passes repo validator, cockpit UI/CSS audits & `docs/code-map.md` freshness in CI | `.github/workflows/validate.yml` |
 
 ## Default Workflow (`jstack-mode` Dogfooding)
 
