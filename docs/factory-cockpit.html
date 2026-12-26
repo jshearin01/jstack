@@ -201,6 +201,11 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
 .svg-node { cursor: pointer; }
 .detail-strip { padding: 13px 15px; border-top: 1px solid var(--border); background: var(--surface); font-size: 13px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .own-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--canvas); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.diff-callout {
+  width: 100%; padding: 9px 11px; border-radius: 9px;
+  border: 1px solid var(--warn); background: var(--warn-soft); color: var(--text);
+  font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+}
 
 /* Checks, Ops & Prototypes */
 .sl-item { border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; margin-bottom: 8px; background: var(--canvas); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
@@ -351,17 +356,17 @@ const SUBSYSTEMS = [
     { name: "Link & Cockpit Check", runtime: "Sections 3-4" },
     { name: "Leak & Script Check", runtime: "Sections 5-6" }
   ]},
-  { id: "system-atlas", label: "system-atlas", infra: "container", runtime: "Python 3 + HTML Brief", plane: "p-cli", touched: true, role: "Collects grounded repo metrics (gather_facts.py) and powers the plain-English V3 Factory Cockpit (docs/factory-cockpit.html).", entry: "skills/system-atlas/SKILL.md", scripts: ["gather_facts.py", "html-design-system.md", "docs/factory-cockpit.html"], children: [
+  { id: "system-atlas", label: "system-atlas", infra: "container", runtime: "Python 3 + HTML Brief", plane: "p-cli", touched: true, diff: "PR #5 updated SKILL.md and html-design-system.md for the V3 PR Deck contract, and rebuilt docs/factory-cockpit.html with plain-English labels, interactive tooltips, real runtime shapes, and zero em-dashes.", role: "Collects grounded repo metrics (gather_facts.py) and powers the plain-English V3 Factory Cockpit (docs/factory-cockpit.html).", entry: "skills/system-atlas/SKILL.md", scripts: ["gather_facts.py", "html-design-system.md", "docs/factory-cockpit.html"], children: [
     { name: "Fact Collector", runtime: "gather_facts.py" },
-    { name: "Design Contract", runtime: "html-design-system.md" },
-    { name: "Factory Cockpit", runtime: "docs/factory-cockpit.html" }
+    { name: "Design Contract", runtime: "html-design-system.md", touched: true, diff: "PR #5 codified the 5-tab V3 PR Deck, real infrastructure SVG shapes, hover/mobile-tap tooltips, PR diff highlighting, and zero em-dashes in SKILL.md and html-design-system.md." },
+    { name: "Factory Cockpit", runtime: "docs/factory-cockpit.html", touched: true, diff: "PR #5 rebuilt docs/factory-cockpit.html with plain-English KPI labels, interactive hover/tap tooltips, real runtime-typed SVG shapes, PR change highlights in drill-down, and zero em-dashes (100/100 design audit)." }
   ]},
   { id: "formal-verification", label: "formal-verification", infra: "container", runtime: "TypeScript + TLA+ / Lean4", plane: "p-cli", role: "Automated model checking pipeline compiling state machines and running TLC/Lean4 proofs across 80 TypeScript files.", entry: "skills/formal-verification/scripts/run.ts", scripts: ["run.ts", "pipeline.ts", "statechart.ts"], children: [
     { name: "Frontend Parsers", runtime: "frontends/*.ts" },
     { name: "IR & Worker Pool", runtime: "pipeline.ts / worker.ts" },
     { name: "TLC & Lean4 Backends", runtime: "backends/*.ts" }
   ]},
-  { id: "ux-unslop-audits", label: "ux-unslop-audits", infra: "container", runtime: "Python 3 + Node Audits", plane: "p-cli", touched: true, role: "Automated UI quality grader (design_audit.py --strict) and anti-AI-slop CSS checker (css-audit.js) run on every HTML cockpit and mockup.", entry: "skills/ux-design/scripts/design_audit.py", scripts: ["design_audit.py", "css-audit.js", "component_scaffold.py"], children: [
+  { id: "ux-unslop-audits", label: "ux-unslop-audits", infra: "container", runtime: "Python 3 + Node Audits", plane: "p-cli", role: "Automated UI quality grader (design_audit.py --strict) and anti-AI-slop CSS checker (css-audit.js) run on every HTML cockpit and mockup.", entry: "skills/ux-design/scripts/design_audit.py", scripts: ["design_audit.py", "css-audit.js", "component_scaffold.py"], children: [
     { name: "UI / A11y Grader", runtime: "design_audit.py" },
     { name: "CSS Slop Scanner", runtime: "css-audit.js" },
     { name: "Prose Cleanup Rules", runtime: "unslop/SKILL.md" }
@@ -639,7 +644,14 @@ function drawInfraShape(n, b, P) {
     return `<text x="${b.cx}" y="${yPos}" text-anchor="middle" font-size="${i === 0 ? 12.5 : 11.5}" font-weight="${i === 0 ? 700 : 500}" fill="${i === 0 ? P.text : P.muted}">${esc(ln)}</text>`;
   }).join("");
 
-  return `<g class="svg-node" data-nid="${esc(n.id)}">${shapeSvg}${textSvg}</g>`;
+  const badgeSvg = isDelta
+    ? `<rect x="${b.x + b.w - 44}" y="${b.y - 8}" width="40" height="16" rx="6" fill="${P.warn}"/><text x="${b.x + b.w - 24}" y="${b.y + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">PR #5</text>`
+    : "";
+  const tipAttrs = isDelta && n.diff
+    ? ` data-tip-title="${esc(lines[0] + " (PR #5 Change)")}" data-tip="${esc(n.diff)}"`
+    : "";
+
+  return `<g class="svg-node" data-nid="${esc(n.id)}"${tipAttrs}>${shapeSvg}${textSvg}${badgeSvg}</g>`;
 }
 
 function renderArchTab(stage) {
@@ -649,7 +661,7 @@ function renderArchTab(stage) {
   stage.innerHTML = `
     <section class="minimap">
       <div class="minimap-head">
-        <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted)">System Topology (ADE Host → Local CLIs → Git &amp; Manifests → CI &amp; Cloud) ${tip("System Topology", "Pick any runtime layer on top to see what runs there, or click a subsystem chip / SVG shape to zoom into its internal pipeline and files.")}</span>
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted)">System Topology (ADE Host → Local CLIs → Git &amp; Manifests → CI &amp; Cloud) ${tip("System Topology", "Pick any runtime layer on top to see what runs there, or click a subsystem chip / SVG shape to zoom into its internal pipeline and files. Hover or tap amber PR #5 nodes to read what changed.")}</span>
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
           <input type="checkbox" id="delta-toggle" ${state.highlightPrDelta ? "checked" : ""}>
           <span>Highlight PR #5 changes</span>
@@ -672,7 +684,7 @@ function renderArchTab(stage) {
         <span class="leg-item" style="color:var(--teal)"><i class="leg-swatch db"></i>Git / JSON Storage</span>
         <span class="leg-item" style="color:var(--purple)"><i class="leg-swatch queue"></i>Cloud IaC Pipeline</span>
         <span class="leg-item" style="color:var(--good)"><i class="leg-swatch ext"></i>External GitHub API / CI</span>
-        <span class="leg-item" style="color:var(--warn)"><i class="leg-swatch"></i>PR #5 Changed</span>
+        <span class="leg-item" style="color:var(--warn)"><i class="leg-swatch"></i>PR #5 Changed (hover/tap for diff)</span>
       </div>
       <div class="canvas-wrap"><svg id="arch-svg" class="svg-graph" role="img" aria-label="jstack runtime architecture diagram"></svg></div>
       <div class="detail-strip" id="arch-detail"></div>
@@ -693,7 +705,7 @@ function renderArchTab(stage) {
           <span>${esc(p.short)}</span><span class="pill">${subs.length}</span>
         </button>
         <div class="mini-chips">
-          ${subs.map(s => `<button type="button" class="mini-chip" data-as="${esc(s.id)}" aria-current="${state.archMode === "sub" && state.archSub === s.id}" data-touched="${state.highlightPrDelta && !!s.touched}">${esc(s.label)}${state.highlightPrDelta && s.touched ? " · changed" : ""}</button>`).join("")}
+          ${subs.map(s => `<button type="button" class="mini-chip" data-as="${esc(s.id)}" aria-current="${state.archMode === "sub" && state.archSub === s.id}" data-touched="${state.highlightPrDelta && !!s.touched}">${esc(s.label)}${state.highlightPrDelta && s.touched ? " · PR #5" : ""}</button>`).join("")}
         </div>
       </div>
       ${idx < PLANES.length - 1 ? `<div class="flow-sep">→</div>` : ""}
@@ -726,34 +738,34 @@ function renderArchTab(stage) {
     if (!mobile) {
       lanes.push({ x: 325, y: 20, w: 340, h: Math.max(240, subs.length * 94 + 56), label: `${p.label}` });
       subs.forEach((s, i) => nodes.push({
-        id: s.id, infra: s.infra, delta: state.highlightPrDelta && !!s.touched,
+        id: s.id, infra: s.infra, delta: state.highlightPrDelta && !!s.touched, diff: s.diff,
         label: `${s.label}\n${s.runtime}`, x: 495, y: 86 + i * 94, w: 278, h: 60
       }));
       upList.forEach(([id, proto], i) => {
         const s = SUB_MAP[id];
-        nodes.push({ id, infra: s.infra, label: `${s.label}\n${shortKind[s.infra]} · ${proto} →`, x: 140, y: 86 + i * 90, w: 248, h: 58 });
+        nodes.push({ id, infra: s.infra, delta: state.highlightPrDelta && !!s.touched, diff: s.diff, label: `${s.label}\n${shortKind[s.infra]} · ${proto} →`, x: 140, y: 86 + i * 90, w: 248, h: 58 });
       });
       dnList.forEach(([id, proto], i) => {
         const s = SUB_MAP[id];
-        nodes.push({ id, infra: s.infra, label: `${s.label}\n← ${proto} · ${shortKind[s.infra]}`, x: 850, y: 86 + i * 90, w: 248, h: 58 });
+        nodes.push({ id, infra: s.infra, delta: state.highlightPrDelta && !!s.touched, diff: s.diff, label: `${s.label}\n← ${proto} · ${shortKind[s.infra]}`, x: 850, y: 86 + i * 90, w: 248, h: 58 });
       });
     } else {
       let y = 34;
       upList.forEach(([id, proto], i) => {
         const s = SUB_MAP[id], col = i % 2, row = Math.floor(i / 2);
-        nodes.push({ id, infra: s.infra, label: `${s.label}\n${proto} ↓`, x: upList.length === 1 ? 210 : (col === 0 ? 108 : 312), y: y + row * 72, w: upList.length === 1 ? 260 : 192, h: 56 });
+        nodes.push({ id, infra: s.infra, delta: state.highlightPrDelta && !!s.touched, diff: s.diff, label: `${s.label}\n${proto} ↓`, x: upList.length === 1 ? 210 : (col === 0 ? 108 : 312), y: y + row * 72, w: upList.length === 1 ? 260 : 192, h: 56 });
       });
       if (upList.length) y += Math.ceil(upList.length / 2) * 72 + 26;
       const lt = y, lh = subs.length * 76 + 52;
       lanes.push({ x: 20, y: lt, w: 380, h: lh, label: p.label });
       subs.forEach((s, i) => nodes.push({
-        id: s.id, infra: s.infra, delta: state.highlightPrDelta && !!s.touched,
+        id: s.id, infra: s.infra, delta: state.highlightPrDelta && !!s.touched, diff: s.diff,
         label: `${s.label}\n${s.runtime}`, x: 210, y: lt + 66 + i * 76, w: 320, h: 58
       }));
       y = lt + lh + 44;
       dnList.forEach(([id, proto], i) => {
         const s = SUB_MAP[id], col = i % 2, row = Math.floor(i / 2);
-        nodes.push({ id, infra: s.infra, label: `${s.label}\n↓ ${proto}`, x: dnList.length === 1 ? 210 : (col === 0 ? 108 : 312), y: y + row * 72, w: dnList.length === 1 ? 260 : 192, h: 56 });
+        nodes.push({ id, infra: s.infra, delta: state.highlightPrDelta && !!s.touched, diff: s.diff, label: `${s.label}\n↓ ${proto}`, x: dnList.length === 1 ? 210 : (col === 0 ? 108 : 312), y: y + row * 72, w: dnList.length === 1 ? 260 : 192, h: 56 });
       });
     }
     EDGES.forEach(e => {
@@ -761,34 +773,53 @@ function renderArchTab(stage) {
       else if (ids.has(e.target) && upMap.has(e.source)) edges.push({ source: e.source, target: e.target, tone: "purple" });
       else if (ids.has(e.source) && dnMap.has(e.target)) edges.push({ source: e.source, target: e.target, tone: "good" });
     });
-    detailEl.innerHTML = `<div><strong>${esc(p.label)}:</strong> <span class="muted">${esc(p.desc)} Click any shape to inspect its internal scripts and mark it 2 AM Ready.</span></div>`;
+    const touchedInPlane = state.highlightPrDelta ? subs.filter(s => s.touched) : [];
+    const diffBanner = touchedInPlane.length
+      ? `<div class="diff-callout"><div><strong>PR #5 Change in this layer:</strong> ${touchedInPlane.map(s => `<code>${esc(s.label)}</code> ${esc(s.diff)}`).join(" ")}</div><button type="button" class="btn-primary" id="inspect-pr-sub" data-sub="${esc(touchedInPlane[0].id)}" style="min-height:30px;font-size:12px">Inspect ${esc(touchedInPlane[0].label)} →</button></div>`
+      : "";
+    detailEl.innerHTML = `${diffBanner}<div><strong>${esc(p.label)}:</strong> <span class="muted">${esc(p.desc)} Click any shape to zoom into its internal pipeline and see component-level PR changes.</span></div>`;
+    const inspBtn = document.getElementById("inspect-pr-sub");
+    if (inspBtn) inspBtn.addEventListener("click", () => { state.archMode = "sub"; state.archSub = inspBtn.dataset.sub; store.save(state); renderArchTab(stage); });
   } else {
     const sub = SUB_MAP[state.archSub] || SUBSYSTEMS[3];
     const p = PLANE_MAP[sub.plane];
-    titleEl.innerHTML = `<button type="button" id="a-back" class="btn-primary" style="min-height:30px;font-size:12.5px">← ${esc(p.short)}</button><strong><code>${esc(sub.label)}</code></strong><span class="pill teal">${esc(sub.runtime)}</span>${sub.touched ? `<span class="pill warn">PR #5 Changed</span>` : ""}`;
+    const prBadge = sub.touched
+      ? `<span class="pill warn">PR #5 Changed</span>${sub.diff ? tip(`${sub.label} (PR #5 Change)`, sub.diff) : ""}`
+      : "";
+    titleEl.innerHTML = `<button type="button" id="a-back" class="btn-primary" style="min-height:30px;font-size:12.5px">← ${esc(p.short)}</button><strong><code>${esc(sub.label)}</code></strong><span class="pill teal">${esc(sub.runtime)}</span>${prBadge}`;
     document.getElementById("a-back").addEventListener("click", () => { state.archMode = "plane"; store.save(state); renderArchTab(stage); });
     const inE = EDGES.filter(e => e.target === sub.id), outE = EDGES.filter(e => e.source === sub.id);
 
     if (!mobile) {
       const pipeW = sub.children.length * 195 + 28, lx = 275;
       lanes.push({ x: lx, y: 30, w: pipeW, h: 170, label: `${sub.label} (${sub.runtime})` });
-      sub.children.forEach((c, i) => nodes.push({ id: "k" + i, infra: sub.infra, label: `${c.name}\n${c.runtime}`, x: lx + 110 + i * 195, y: 120, w: 175, h: 56 }));
+      sub.children.forEach((c, i) => nodes.push({
+        id: "k" + i, infra: sub.infra, delta: state.highlightPrDelta && !!c.touched, diff: c.diff,
+        label: `${c.name}\n${c.runtime}`, x: lx + 110 + i * 195, y: 120, w: 175, h: 56
+      }));
       for (let i = 0; i < sub.children.length - 1; i++) edges.push({ source: "k" + i, target: "k" + (i + 1), tone: "default" });
-      inE.forEach((e, i) => { const s = SUB_MAP[e.source]; nodes.push({ id: e.source, infra: s.infra, label: `${s.label}\n${e.proto} →`, x: 120, y: 80 + i * 86, w: 220, h: 56 }); edges.push({ source: e.source, target: "k0", tone: "purple" }); });
-      outE.forEach((e, i) => { const s = SUB_MAP[e.target]; nodes.push({ id: e.target, infra: s.infra, label: `${s.label}\n← ${e.proto}`, x: lx + pipeW + 150, y: 80 + i * 86, w: 220, h: 56 }); edges.push({ source: "k" + (sub.children.length - 1), target: e.target, tone: "good" }); });
+      inE.forEach((e, i) => { const s = SUB_MAP[e.source]; nodes.push({ id: e.source, infra: s.infra, delta: state.highlightPrDelta && !!s.touched, diff: s.diff, label: `${s.label}\n${e.proto} →`, x: 120, y: 80 + i * 86, w: 220, h: 56 }); edges.push({ source: e.source, target: "k0", tone: "purple" }); });
+      outE.forEach((e, i) => { const s = SUB_MAP[e.target]; nodes.push({ id: e.target, infra: s.infra, delta: state.highlightPrDelta && !!s.touched, diff: s.diff, label: `${s.label}\n← ${e.proto}`, x: lx + pipeW + 150, y: 80 + i * 86, w: 220, h: 56 }); edges.push({ source: "k" + (sub.children.length - 1), target: e.target, tone: "good" }); });
     } else {
       let y = 34;
-      inE.forEach((e, i) => { const s = SUB_MAP[e.source], col = i % 2, row = Math.floor(i / 2); nodes.push({ id: e.source, infra: s.infra, label: `${s.label}\n${e.proto} ↓`, x: inE.length === 1 ? 210 : (col === 0 ? 108 : 312), y: y + row * 72, w: inE.length === 1 ? 260 : 192, h: 56 }); edges.push({ source: e.source, target: "k0", tone: "purple" }); });
+      inE.forEach((e, i) => { const s = SUB_MAP[e.source], col = i % 2, row = Math.floor(i / 2); nodes.push({ id: e.source, infra: s.infra, delta: state.highlightPrDelta && !!s.touched, diff: s.diff, label: `${s.label}\n${e.proto} ↓`, x: inE.length === 1 ? 210 : (col === 0 ? 108 : 312), y: y + row * 72, w: inE.length === 1 ? 260 : 192, h: 56 }); edges.push({ source: e.source, target: "k0", tone: "purple" }); });
       if (inE.length) y += Math.ceil(inE.length / 2) * 72 + 24;
       const lt = y, lh = sub.children.length * 72 + 52;
       lanes.push({ x: 20, y: lt, w: 380, h: lh, label: `${sub.label} (${sub.runtime})` });
-      sub.children.forEach((c, i) => nodes.push({ id: "k" + i, infra: sub.infra, label: `${c.name}\n${c.runtime}`, x: 210, y: lt + 64 + i * 72, w: 315, h: 54 }));
+      sub.children.forEach((c, i) => nodes.push({
+        id: "k" + i, infra: sub.infra, delta: state.highlightPrDelta && !!c.touched, diff: c.diff,
+        label: `${c.name}\n${c.runtime}`, x: 210, y: lt + 64 + i * 72, w: 315, h: 54
+      }));
       for (let i = 0; i < sub.children.length - 1; i++) edges.push({ source: "k" + i, target: "k" + (i + 1), tone: "default" });
       y = lt + lh + 44;
-      outE.forEach((e, i) => { const s = SUB_MAP[e.target], col = i % 2, row = Math.floor(i / 2); nodes.push({ id: e.target, infra: s.infra, label: `${s.label}\n↓ ${e.proto}`, x: outE.length === 1 ? 210 : (col === 0 ? 108 : 312), y: y + row * 72, w: outE.length === 1 ? 260 : 192, h: 56 }); edges.push({ source: "k" + (sub.children.length - 1), target: e.target, tone: "good" }); });
+      outE.forEach((e, i) => { const s = SUB_MAP[e.target], col = i % 2, row = Math.floor(i / 2); nodes.push({ id: e.target, infra: s.infra, delta: state.highlightPrDelta && !!s.touched, diff: s.diff, label: `${s.label}\n↓ ${e.proto}`, x: outE.length === 1 ? 210 : (col === 0 ? 108 : 312), y: y + row * 72, w: outE.length === 1 ? 260 : 192, h: 56 }); edges.push({ source: "k" + (sub.children.length - 1), target: e.target, tone: "good" }); });
     }
     const isOwned = !!(state.owned && state.owned[sub.id]);
+    const subDiffCallout = state.highlightPrDelta && sub.touched && sub.diff
+      ? `<div class="diff-callout"><div><strong>PR #5 Change Summary:</strong> ${esc(sub.diff)} <span class="muted">(Hover or tap any amber PR #5 box above for component-level details.)</span></div></div>`
+      : "";
     detailEl.innerHTML = `
+      ${subDiffCallout}
       <div style="flex:1 1 320px;min-width:0">
         <div style="margin-bottom:4px"><strong>Runtime:</strong> <span class="pill teal">${esc(sub.runtime)}</span> · ${esc(sub.role)}</div>
         <div><strong>Entry:</strong> <code>${esc(sub.entry)}</code> · <strong>Files:</strong> ${sub.scripts.map(f => `<code>${esc(f)}</code>`).join(" ")}</div>
@@ -845,8 +876,10 @@ function renderArchTab(stage) {
   window.addEventListener("pointerup", onUp);
   svg.addEventListener("wheel", onWheel, { passive: false });
   svg.querySelectorAll(".svg-node").forEach(el => el.addEventListener("click", e => {
-    e.stopPropagation(); const id = el.getAttribute("data-nid");
-    if (SUB_MAP[id]) { state.archMode = "sub"; state.archSub = id; state.archPlane = SUB_MAP[id].plane; store.save(state); renderArchTab(stage); }
+    e.stopPropagation();
+    const id = el.getAttribute("data-nid");
+    if (SUB_MAP[id]) { hideTip(); state.archMode = "sub"; state.archSub = id; state.archPlane = SUB_MAP[id].plane; store.save(state); renderArchTab(stage); }
+    else if (el.getAttribute("data-tip")) { showTip(el); }
   }));
   stageCtrl = {
     fit: () => { vb = Object.assign({}, baseBox); applyVb(); },
@@ -1015,26 +1048,33 @@ function renderPrototypesTab(stage) {
 }
 
 /* ================= ACCESSIBLE TOOLTIP ENGINE (DESKTOP HOVER + MOBILE TAP) ================= */
-let activeTipBtn = null;
+let activeTipEl = null;
 function hideTip() {
   const pop = document.getElementById("tip-popover");
   if (pop) pop.hidden = true;
-  if (activeTipBtn) { activeTipBtn.setAttribute("aria-expanded", "false"); activeTipBtn = null; }
+  if (activeTipEl) {
+    if (activeTipEl.classList && activeTipEl.classList.contains("tip-btn")) activeTipEl.setAttribute("aria-expanded", "false");
+    activeTipEl = null;
+  }
 }
-function showTip(btn) {
+function showTip(el) {
   const pop = document.getElementById("tip-popover");
-  if (!pop || !btn) return;
-  if (activeTipBtn && activeTipBtn !== btn) activeTipBtn.setAttribute("aria-expanded", "false");
-  activeTipBtn = btn;
-  btn.setAttribute("aria-expanded", "true");
-  document.getElementById("tip-pop-title").textContent = btn.dataset.tipTitle || "Explanation";
-  document.getElementById("tip-pop-body").textContent = btn.dataset.tip || "";
+  if (!pop || !el) return;
+  const body = el.getAttribute("data-tip");
+  if (!body) return;
+  if (activeTipEl && activeTipEl !== el && activeTipEl.classList && activeTipEl.classList.contains("tip-btn")) {
+    activeTipEl.setAttribute("aria-expanded", "false");
+  }
+  activeTipEl = el;
+  if (el.classList && el.classList.contains("tip-btn")) el.setAttribute("aria-expanded", "true");
+  document.getElementById("tip-pop-title").textContent = el.getAttribute("data-tip-title") || "Explanation";
+  document.getElementById("tip-pop-body").textContent = body;
   pop.hidden = false;
   if (!isMobile()) {
-    const r = btn.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
     const pw = Math.min(310, window.innerWidth - 24);
     const left = Math.max(12, Math.min(window.innerWidth - pw - 12, r.left - pw / 2 + r.width / 2));
-    const top = r.bottom + 8 + 110 > window.innerHeight ? Math.max(12, r.top - 108) : r.bottom + 8;
+    const top = r.bottom + 8 + 115 > window.innerHeight ? Math.max(12, r.top - 115) : r.bottom + 8;
     pop.style.left = left + "px";
     pop.style.top = top + "px";
   }
@@ -1043,7 +1083,7 @@ document.addEventListener("click", e => {
   const btn = e.target.closest ? e.target.closest(".tip-btn") : null;
   if (btn) {
     e.stopPropagation();
-    if (activeTipBtn === btn && !document.getElementById("tip-popover").hidden) hideTip();
+    if (activeTipEl === btn && !document.getElementById("tip-popover").hidden) hideTip();
     else showTip(btn);
     return;
   }
@@ -1051,13 +1091,16 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("mouseover", e => {
   if (isMobile()) return;
-  const btn = e.target.closest ? e.target.closest(".tip-btn") : null;
-  if (btn) showTip(btn);
+  const target = e.target.closest ? e.target.closest(".tip-btn, .svg-node[data-tip]") : null;
+  if (target) showTip(target);
 });
 document.addEventListener("mouseout", e => {
   if (isMobile()) return;
-  const btn = e.target.closest ? e.target.closest(".tip-btn") : null;
-  if (btn && activeTipBtn === btn) hideTip();
+  const target = e.target.closest ? e.target.closest(".tip-btn, .svg-node[data-tip]") : null;
+  if (target && activeTipEl === target) {
+    const next = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".tip-btn, .svg-node[data-tip]") : null;
+    if (next !== target) hideTip();
+  }
 });
 document.getElementById("tip-pop-close").addEventListener("click", hideTip);
 

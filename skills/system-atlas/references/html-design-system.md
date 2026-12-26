@@ -32,6 +32,7 @@ Use this craft bar whenever authoring a **Repo Architecture & Factory Brief** (`
   - **Pub/Sub / Queue / Event Stream:** Stadium/pill pipe shape
   - **Database / Git / File Storage:** True SVG cylinder (`<path>` + `<ellipse>`)
   - **External 3rd-Party HTTPS API / Cloud Service:** Dashed external boundary
+  - **PR Change Highlighting & Diff Tooltips:** Highlight changed subsystems in layer view AND changed internal child nodes in drill-down view with an amber `PR #N` badge, attach hover/tap tooltips describing the exact difference on every highlighted SVG node, and display a concise PR change summary callout in the bottom detail strip.
   - Automatically switch the SVG layout from horizontal (Left -> Center -> Right) to vertical (Top -> Center -> Bottom) at `<= 640px`.
 - **Tab 3 (`Checks & Lints`):** Recently added lints/verifications, past bugs converted into permanent checks, and an interactive *Suggested Next Checks to Automate* triage queue persisted to `localStorage`.
 - **Tab 4 (`Infra & Tasks`):** Repo infrastructure / Cloud Test Sandbox tree, Planned Task Specs outline, and active repo skills/playbooks usage meters.
