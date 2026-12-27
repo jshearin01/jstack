@@ -7,12 +7,12 @@
 
 ## 1. Repository Snapshot
 
-- **Files scanned:** 677
+- **Files scanned:** 678
 - **Code files by extension:** `.ts` (81), `.py` (15), `.js` (11), `.mjs` (10), `.sh` (2), `.java` (1)
 - **Root agent docs:** `AGENTS.md`
 - **Linters & validators:** `scripts/validate-jstack.mjs`, `skills/formal-verification/scripts/tsconfig.json`, `skills/jstack-mode/scripts/watch-pr/tsconfig.json`
 - **CI & task runners:** `.github/workflows/validate.yml`
-- **Circular internal dependencies:** `(root)` <-> `docs`, `docs/harness` <-> `skills/jstack-mode`, `skills/implement` <-> `skills/jstack-mode`
+- **Circular internal dependencies:** `(root)` <-> `docs`, `docs/harness` <-> `skills/jstack-mode`, `skills/implement` <-> `skills/jstack-mode`, `skills/jstack-mode` <-> `skills/verify`
 - **External dependency manifests:**
   - `skills/formal-verification/scripts/package.json` (npm/js): `fast-check`
   - `skills/jstack-mode/scripts/package.json` (npm/js): `commander`, `bun-types`, `typescript`
@@ -33,13 +33,13 @@
 | `skills/ai-native-organization` | 8 (0/8) | `skills/ai-native-organization/SKILL.md` | - | - | `(root)` |
 | `skills/architect` | 10 (1/9) | `skills/architect/SKILL.md`, `skills/architect/scripts/generate_adr.py` | `find_next_adr_number`, `slugify`, `generate_adr_content`, `update_index`, `interactive_mode` | - | `skills/implement`, `skills/jstack-mode`, `(root)` |
 | `skills/chrome-developer` | 17 (8/6) | `skills/chrome-developer/SKILL.md`, `skills/chrome-developer/scripts/hf-webgpu-inference.js`, `skills/chrome-developer/scripts/indexeddb-patterns.js`, +6 | `MODELS`, `detectGPUCapabilities`, `selectBestModel`, `TransformersBackend`, `WebLLMBackend` | - | `(root)` |
-| `skills/cloud-dev-env` | 5 (1/4) | `skills/cloud-dev-env/SKILL.md`, `skills/cloud-dev-env/scripts/scaffold_cde.py` | `write_file`, `render_root_variables`, `render_root_main`, `render_root_outputs`, `render_provider_stub` | - | `(root)` |
+| `skills/cloud-dev-env` | 5 (1/4) | `skills/cloud-dev-env/SKILL.md`, `skills/cloud-dev-env/scripts/scaffold_cde.py` | `write_file`, `render_root_variables`, `render_root_main`, `render_root_outputs`, `render_provider_stub` | - | `skills/verify`, `(root)` |
 | `skills/communicate` | 3 (1/1) | `skills/communicate/SKILL.md`, `skills/communicate/scripts/log.sh` | - | - | `(root)`, `skills/jstack-mode` |
 | `skills/compound` | 1 (0/1) | `skills/compound/SKILL.md` | - | `skills/implement` | `skills/jstack-mode`, `(root)` |
 | `skills/formal-verification` | 498 (80/45) | `skills/formal-verification/SKILL.md`, `skills/formal-verification/scripts/ir.ts`, `skills/formal-verification/scripts/janitor.ts`, +13 | `Value`, `Vars`, `Rule`, `PastState`, `State` | - | `skills/implement`, `(root)` |
 | `skills/implement` | 6 (0/6) | `skills/implement/SKILL.md` | - | `skills/architect`, `skills/formal-verification`, `skills/jstack-mode`, `skills/unslop`, +1 | `skills/jstack-mode`, `skills/compound`, `(root)` |
 | `skills/investigate` | 1 (0/1) | `skills/investigate/SKILL.md` | - | - | `(root)`, `skills/jstack-mode` |
-| `skills/jstack-mode` | 45 (12/29) | `skills/jstack-mode/SKILL.md`, `skills/jstack-mode/scripts/bootstrap.ts`, `skills/jstack-mode/scripts/worktree-audit.sh`, +7 | `ensureDependenciesInstalled`, `CliOptions`, `parseArgs`, `CliRuntime`, `main` | `skills/implement`, `skills/system-atlas`, `skills/architect`, `skills/compound`, +10 | `(root)`, `skills/implement`, `docs/harness` |
+| `skills/jstack-mode` | 45 (12/29) | `skills/jstack-mode/SKILL.md`, `skills/jstack-mode/scripts/bootstrap.ts`, `skills/jstack-mode/scripts/worktree-audit.sh`, +7 | `ensureDependenciesInstalled`, `CliOptions`, `parseArgs`, `CliRuntime`, `main` | `skills/implement`, `skills/system-atlas`, `skills/architect`, `skills/compound`, +10 | `(root)`, `skills/implement`, `docs/harness`, `skills/verify` |
 | `skills/llm-agent-architect` | 6 (0/6) | `skills/llm-agent-architect/SKILL.md` | - | - | `(root)` |
 | `skills/machine-learning-engineer` | 9 (4/5) | `skills/machine-learning-engineer/SKILL.md`, `skills/machine-learning-engineer/scripts/experiment_tracking.py`, `skills/machine-learning-engineer/scripts/feature_pipeline.py`, +2 | `get_git_hash`, `get_dvc_hash`, `load_params`, `compute_metrics`, `train_and_log` | - | `(root)` |
 | `skills/orchestrate` | 1 (0/1) | `skills/orchestrate/SKILL.md` | - | - | `skills/jstack-mode`, `(root)` |
@@ -51,7 +51,7 @@
 | `skills/task-as-code` | 7 (3/4) | `skills/task-as-code/SKILL.md`, `skills/task-as-code/scripts/gen_consumer_skill.py`, `skills/task-as-code/scripts/scaffold_sdk.py`, +1 | `FunctionInfo`, `ModuleInfo`, `detect_package_name`, `extract_module_info`, `generate_skill_md` | - | `skills/system-atlas`, `(root)` |
 | `skills/unslop` | 10 (5/5) | `skills/unslop/SKILL.md`, `skills/unslop/scripts/code-review.js`, `skills/unslop/scripts/code_review_checklist.py`, +3 | `Finding`, `ReviewResult`, `check_secrets`, `check_error_handling`, `check_logging` | - | `skills/implement`, `skills/jstack-mode`, `(root)` |
 | `skills/ux-design` | 7 (3/4) | `skills/ux-design/SKILL.md`, `skills/ux-design/scripts/component_scaffold.py`, `skills/ux-design/scripts/design_audit.py`, +1 | `scaffold_button`, `scaffold_input`, `scaffold_form_field`, `scaffold_stat_card`, `scaffold_data_table` | - | `skills/jstack-mode`, `(root)` |
-| `skills/verify` | 4 (0/4) | `skills/verify/SKILL.md` | - | - | `skills/implement`, `skills/jstack-mode`, `(root)` |
+| `skills/verify` | 5 (0/5) | `skills/verify/SKILL.md` | - | `skills/cloud-dev-env`, `skills/jstack-mode` | `skills/implement`, `skills/jstack-mode`, `(root)` |
 
 ## 3. Factory & Verification Surfaces
 

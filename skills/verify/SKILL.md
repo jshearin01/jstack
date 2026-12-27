@@ -1,7 +1,7 @@
 ---
 name: verify
 description: >-
-  End-to-end verification, testing, and empirical proof skill with seven modes:
+  End-to-end verification, testing, and empirical proof skill with eight modes:
   CREATE-HARNESS (generate a project-local verify-<app> skill and user-POV
   feature map for any language or platform), MAINTAIN-HARNESS (anti-drift audit
   and live re-verification of an existing verify-<app> skill), TDD (pragmatic
@@ -10,8 +10,11 @@ description: >-
   measured speedup, latency, or eval number), HOLDOUT-SCENARIOS (independent
   behavioral scenario evaluation against the running app or Digital Twins),
   SWARM-QA (headless adversarial bot fuzzing/griefing with deterministic
-  replay), and REPO-EVAL (lightweight repo-specific & personal transcript eval
-  suite grading models, prompts, and skills against real historical tickets).
+  replay), REPO-EVAL (lightweight repo-specific & personal transcript eval
+  suite grading models, prompts, and skills against real historical tickets),
+  and LOAD-TEST (open-loop baseline, ramp/breakpoint, spike, and soak load
+  testing grounded in docs/system-context.md against isolated sandboxes and
+  Digital Twins using k6 or Locust).
 ---
 
 # Verify (`verify`)
@@ -26,7 +29,8 @@ Compilation, typechecks, lint, and self-reports are never proof that software wo
 | **`BENCHMARK`** | Vetting any measured speedup, regression, throughput, latency, or eval number |
 | **`HOLDOUT-SCENARIOS`** | Evaluating a built feature/slice independently against holdout user stories (`scenarios/`) |
 | **`SWARM-QA`** | Unleashing headless agents/bots to fuzz, stress, and break user flows until invariants fail |
-| **`REPO-EVAL`** | Grading frontier models, prompts, or skills on 5–10 real tickets & past failure transcripts from this repo |
+| **`REPO-EVAL`** | Grading frontier models, prompts, or skills on 5-10 real tickets & past failure transcripts from this repo |
+| **`LOAD-TEST`** | Proving RPS headroom, p95/p99 latency, and leak/pool stability via open-loop baseline, ramp, spike, or soak tests (`k6` / `Locust`) |
 
 ---
 
@@ -139,6 +143,18 @@ Stop choosing frontier models, prompts, or skills from public leaderboards. Meas
 
 ---
 
+## Mode 8: LOAD-TEST (Baseline, Ramp/Breakpoint, Spike & Soak Testing)
+
+Prove capacity, tail latency, connection-pool headroom, and leak stability before shipping high-traffic changes or stage transitions. Read [`references/load-testing.md`](references/load-testing.md) for drop-in `k6` and `Locust` blueprints.
+
+1. **Ground targets in `docs/system-context.md`:** Pull current avg/peak RPS, p50/p95/p99 latency budgets, error-rate ceilings, DB size, and worker/replica counts (plus live telemetry scripts when present). Never invent arbitrary RPS numbers.
+2. **Isolate strictly (zero accidental prod DDoS):** Run against an ephemeral `cloud-dev-env` or staging stack with third-party APIs routed to **Digital Twins** and realistic seeded data volumes (skewed/Zipfian keys, not an empty 10-row DB). Refuse production targets unless explicitly authorized with an automated kill switch.
+3. **Pick the matching profile & use open-loop traffic:** Run **Baseline** (1x peak, 30-90s PR smoke), **Ramp/Breakpoint** (1x -> 2x -> 5x peak), **Spike** (instant 5x-10x burst), or **Soak** (30-120m sustained load for memory/FD/pool leaks). Prefer **open-loop arrival rates** (`k6` `ramping-arrival-rate` / `constant-arrival-rate`) over closed-loop VU loops to prevent coordinated omission.
+4. **Monitor both sides & vet with Mode 4 (`BENCHMARK`):** Fail on hard `thresholds` (`p(95)`, `p(99)`, `http_req_failed`, `dropped_iterations == 0`), inspect both client saturation and server CPU/memory/event-loop/DB pool metrics, and confirm errors did not disguise themselves as throughput (`BENCHMARK` Q1 & Q4). Hand bottlenecks directly to `playbooks/performance.md`.
+
+---
+
 ## Bundled References
 
 - [`references/feature-map-example/`](references/feature-map-example/) — Canonical user-POV feature map template (`README.md`, `create-note.md`, `search.md`).
+- [`references/load-testing.md`](references/load-testing.md) — Open-loop load, spike, and soak testing guide with coordinated-omission guardrails and drop-in `k6` and `Locust` blueprints.
