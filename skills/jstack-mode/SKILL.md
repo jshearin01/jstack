@@ -43,7 +43,7 @@ The front-door operating system for a **Product Management + Software Engineerin
    - Per-Repo Factory Cockpit (`docs/factory-cockpit.html`), PR Review Surfaces, or Agent Context & Code Maps (`docs/system-context.md` + `docs/code-map.md`) → `system-atlas`
    - Codebase walkthrough, git history, teaching, blast radius, or context rebuild → `investigate`
    - Competing bakeoff (`ARENA`), parallel slices (`SWARM`), or execution-proven adversarial review (`INTERROGATE`) → `orchestrate`
-   - App verification harness, property/mutation/DST TDD, benchmarks, Holdout Scenarios, Swarm QA, or Repo Evals → `verify`
+   - App verification harness, property/mutation/DST TDD, benchmarks, load/spike/soak tests (`LOAD-TEST`), Holdout Scenarios, Swarm QA, or Repo Evals → `verify`
    - Pre-commit / pre-review cleanup, prose, UI, code slop, or comments → `unslop`
    - Shift-left checks, recurring mistakes, session learnings, or bloated markdown → `compound`
    - Async human catch-up, TSV decision trails, or docs/PR writing → `communicate`
