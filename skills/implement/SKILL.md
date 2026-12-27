@@ -12,9 +12,9 @@ description: >-
   SCAFFOLD (pure domain core, inward boundary dependencies, strict table
   ownership, health endpoints, feature flags, custom linters). Includes
   on-demand references for concurrency/locking/performance, Python asyncio and
-  FastAPI, and creating custom linters (Ruff, Python AST, ast-grep, ESLint, SQL).
-  Use whenever writing, fixing, optimizing, refactoring, migrating, or
-  scaffolding production code.
+  FastAPI, TypeScript constructive typing, and creating custom linters (Ruff,
+  Python AST, ast-grep, ESLint, SQL). Use whenever writing, fixing, optimizing,
+  refactoring, migrating, or scaffolding production code.
 ---
 
 # Senior Software Implementation (`implement`)
@@ -53,7 +53,7 @@ Turn an approved design (`architect`), spec (`spec-prd`), or reproduced bug into
 3. **Enforce Boundary and Type Discipline (Language-Agnostic):**
    - Validate and parse untrusted inputs (HTTP, CLI, env, webhooks, external APIs, DB rows) once at the boundary into validated domain types or branded primitives.
    - Keep core business logic in pure domain functions that test without booting servers or databases.
-   - Handle variants/unions exhaustively and derive types from authoritative schemas (OpenAPI, SQL, JSON Schema, Protobuf) rather than hand-rolling parallel definitions.
+   - Handle variants/unions exhaustively and derive types from authoritative schemas (OpenAPI, SQL, JSON Schema, Protobuf) rather than hand-rolling parallel definitions. For `.ts`/`.tsx` codebases, load [`references/typescript-patterns.md`](references/typescript-patterns.md) (constructive types, branded types, `satisfies` over `as`, verifying type guards, `never` exhaustiveness).
 4. **Ship Defensive Defaults, Concurrency Safety, and Observability by Default:**
    - Put explicit timeouts on every network, DB, and subprocess call.
    - Use idempotency keys on every write or side effect that may be retried (payments, webhooks, emails, jobs).
@@ -119,4 +119,5 @@ Load on demand when implementing matching patterns:
 | [`references/tdd-and-testing.md`](references/tdd-and-testing.md) | Failing-test-first TDD protocol, behavior-first testing pyramid, property-based & mutation testing, anti-gamed-test guardrails |
 | [`references/concurrency-and-performance.md`](references/concurrency-and-performance.md) | Mutex/locking safety, deadlock prevention, TOCTOU/CAS/DB row locks, distributed fencing tokens, backpressure, graceful shutdown, and hot-path performance |
 | [`references/python-async-fastapi.md`](references/python-async-fastapi.md) | Writing Python `async`/`asyncio` or FastAPI code (event-loop blocking, `TaskGroup`/`Semaphore`/`CancelledError`, `lifespan`, `AsyncSession`, `httpx.AsyncClient`, multi-worker Uvicorn) |
+| [`references/typescript-patterns.md`](references/typescript-patterns.md) | Writing or refactoring `.ts`/`.tsx` code (constructive types, branded types, discriminated unions, schemas before hand-rolled guards, `satisfies` over `as`, `never` exhaustiveness) |
 | [`references/custom-linters.md`](references/custom-linters.md) | Creating custom mechanical linters (`ruff` `ASYNC`, Python `ast` concurrency checks, `ast-grep` YAML rules, ESLint, SQL migration checks) and wiring them into CI |
