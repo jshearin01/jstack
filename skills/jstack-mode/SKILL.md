@@ -40,7 +40,7 @@ The front-door operating system for a **Product Management + Software Engineerin
    - UI design, tokens, WCAG 2.2, or visual critique → `ux-design`
    - Auth, secrets, permissions, OWASP, IaC, AI/MCP, or dependencies → `security-auditor`
    - Ephemeral cloud dev environments / Terraform sandboxes → `cloud-dev-env`
-   - Per-Repo Factory Cockpit (`docs/factory-cockpit.html`), PR Review Surfaces, or Agent Context & Code Maps (`docs/system-context.md` + `docs/code-map.md`) → `system-atlas`
+   - Per-Repo Factory Cockpit (`docs/factory-cockpit.html`), PR Review Surfaces, Interactive Visual Explainers (with `statechart`), or Agent Context & Code Maps (`docs/system-context.md` + `docs/code-map.md`) → `system-atlas`
    - Codebase walkthrough, git history, teaching, blast radius, or context rebuild → `investigate`
    - Competing bakeoff (`ARENA`), parallel slices (`SWARM`), or execution-proven adversarial review (`INTERROGATE`) → `orchestrate`
    - App verification harness, property/mutation/DST TDD, benchmarks, load/spike/soak tests (`LOAD-TEST`), Holdout Scenarios, Swarm QA, or Repo Evals → `verify`
