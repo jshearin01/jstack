@@ -10,7 +10,7 @@ Pick the matching track (or chain Forensics → Perf Fix / Hillclimb):
 
 ### Track A: Runtime or Offline Trace Forensics (Read-Only Diagnosis)
 Use for live symptoms (CPU spin, memory leak, idle drift, UI hitch) or captured artifacts (`.cpuprofile`, `.heapsnapshot`, `.json.gz` trace, spindump, `perf.data`):
-1. **Capture or ingest:** Capture a clean live profile/snapshot/trace (or load the captured artifact). Route bulk parsing to a subagent (load large JSON traces into queryable `sqlite3` rather than pasting raw dumps into context).
+1. **Capture or ingest:** Capture a clean live profile/snapshot/trace (or load the captured artifact). Route noisy bulk parsing to a `ROLE: SCOUT` subagent (load large JSON traces into queryable `sqlite3` rather than pasting raw dumps into context), while reading the hot target source files directly in the main agent.
 2. **Walk the mechanism:** Trace hot stacks, GC retainer chains, blocked threads, or frame drops back to exact `file:line` symbols. Diff paired before/after captures when available.
 3. **Prove live (runtime forensics):** Confirm the mechanism via a live probe/instrumentation before proposing a fix. Hand off to Track B or `playbooks/bug-fix.md`.
 
