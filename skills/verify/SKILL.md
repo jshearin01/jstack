@@ -70,7 +70,7 @@ Run it cold once: **Launch → Doctor → Drive 1 mapped feature → Capture evi
 Keep an existing `verify-<app>` skill honest without editing product code (edit scope is strictly the `verify-<app>` directory).
 
 1. **Locate & check index hygiene:** Confirm `features/README.md` matches actual feature files.
-2. **Source wave (parallel read-only):** Fan out read-only subagents (1 per feature file) to trace current source entry points, flag drift, and propose 1 concrete live recipe. Also sweep recent git churn for unmapped user-facing surfaces.
+2. **Source check (main agent by default):** On small/medium repos (<=5 feature files), trace source entry points directly in the main agent. Only fan out read-only `ROLE: SCOUT` subagents (zero repo writes) on large multi-surface repos to flag drift and propose 1 concrete live recipe. Also sweep recent git churn for unmapped user-facing surfaces.
 3. **Single live pass (coordinator-owned):** Run Launch → Doctor → drive every affected feature serially (or per-session per Launch rules) → verify proof survives cleanup with zero leaked processes/ports. Mark genuinely unreachable features `verified-unreachable` with exact missing prereqs.
 4. **Triage & emit outcome:** Separate doc drift (fix in PR), harness gap (fix or report), and real product bugs (report separately; never fix product code in the upkeep PR). Report outcome: `clean` (no PR), `changed` (1 PR), or `blocked`.
 
@@ -81,7 +81,7 @@ Keep an existing `verify-<app>` skill honest without editing product code (edit 
 Prefer **no new test over a fragile/implementation-coupled test**.
 
 1. Understand the bug or invariant and find the narrowest existing test file.
-2. Write a **behavior-focused** failing test (asserting observables users/callers see — passes the two-mutation test: breaks when behavior breaks, survives internal refactors).
+2. Write a **behavior-focused** failing test (asserting observables users/callers see — passes the two-mutation test: breaks when behavior breaks, survives internal refactors). When touching published APIs or webhooks, also run contract compatibility and schema conformance checks (`../architect/references/api-contracts.md`).
 3. Run the test and confirm it fails for the **exact intended reason**.
 4. Implement the smallest root-cause fix (`fix-root-causes`).
 5. Rerun and report concrete before/after output.
@@ -113,7 +113,7 @@ Vet all 7 questions:
 
 Inspired by StrongDM Software Factory scenario testing: prevent agents from gaming self-written tests ("Failure Mode #3: passes weak CI while functionally wrong").
 
-1. **Independence rule:** Run in a fresh verifier subagent or separate session that **did not author the implementation**. Read the holdout scenarios (`scenarios/<slice>.md` or external scenario store) plus the running app / `verify-<app>` harness / Digital Twin endpoints.
+1. **Independence rule:** Run in a fresh `ROLE: SCOUT` verifier subagent or separate session that **did not author the implementation** (zero main-repo writes). Read the holdout scenarios (`scenarios/<slice>.md` or external scenario store) plus the running app / `verify-<app>` harness / Digital Twin endpoints.
 2. **Execute real end-to-end trajectories:** Drive every scenario through the real user surface (UI via Playwright/CDP, CLI via PTY, or HTTP API), testing both happy paths and failure/abuse cases. Verify persisted side effects (DB, files, queues, twin state) and PSP taste/latency bars.
 3. **Compute empirical satisfaction:**
    - For deterministic scenarios: `passed / total` with exact failing trajectory evidence.
@@ -128,7 +128,7 @@ Use for complex state machines, checkout/billing flows, auth/permissions, multip
 
 1. **Isolate & seed:** Boot clean isolated app instances (`verify-<app>` or `cloud-dev-env`) with deterministic PRNG seeds and state-reset hooks (`env reset`).
 2. **Define hard invariants:** State what MUST never happen (no 5xx crashes, no double-charges, no orphaned locks, no cross-tenant reads, no console/hydration errors, no dead-end UI states).
-3. **Unleash headless QA workers:** Fan out parallel headless Playwright/API/fuzzing bots (`orchestrate` `SWARM` mode) running adversarial personas (rapid double-clicks, mid-flight reloads, malformed payloads, concurrent conflicting edits, boundary values).
+3. **Unleash headless QA scouts:** Fan out parallel headless Playwright/API/fuzzing `ROLE: SCOUT` bots (`orchestrate` Scout `SWARM` — zero main-repo writes) running adversarial personas (rapid double-clicks, mid-flight reloads, malformed payloads, concurrent conflicting edits, boundary values).
 4. **Minimize & replay (mandatory):** Drop noisy unrepeatable reports. Every reported defect MUST ship with a **minimal deterministic replay script** (exact seed + action sequence) proven to reproduce the failure on a clean instance, then shift left into a permanent regression or property test.
 
 ---
