@@ -189,6 +189,30 @@ if (existsSync(modePath)) {
         }
       }
     }
+    const explainerPath = join(ROOT, "docs", "jstack-visual-explainer.html");
+    if (!existsSync(explainerPath)) {
+      errors.push("Missing docs/jstack-visual-explainer.html");
+    } else {
+      const explainerHtml = readFileSync(explainerPath, "utf8");
+      if (!explainerHtml.includes("localStorage") || !/Reset\s*\/\s*Clear/i.test(explainerHtml)) {
+        errors.push("docs/jstack-visual-explainer.html must include localStorage persistence and a Reset / Clear control");
+      }
+      if (!explainerHtml.includes("<svg")) {
+        errors.push("docs/jstack-visual-explainer.html must include inline SVG visual diagrams");
+      }
+      if (explainerHtml.includes("\u2014")) {
+        errors.push("docs/jstack-visual-explainer.html must not contain em-dash characters (U+2014); use plain punctuation");
+      }
+      for (const [, code] of explainerHtml.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+        if (code.trim()) {
+          try {
+            new Script(code, { filename: "docs/jstack-visual-explainer.html" });
+          } catch (err) {
+            errors.push(`Inline JS syntax error in docs/jstack-visual-explainer.html: ${err.message}`);
+          }
+        }
+      }
+    }
   }
   for (const relAsset of [
     "skills/system-atlas/scripts/gather_facts.py",

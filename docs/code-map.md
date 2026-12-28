@@ -7,7 +7,7 @@
 
 ## 1. Repository Snapshot
 
-- **Files scanned:** 691
+- **Files scanned:** 692
 - **Code files by extension:** `.ts` (81), `.py` (15), `.js` (11), `.mjs` (10), `.sh` (2), `.java` (1)
 - **Root agent docs:** `AGENTS.md`
 - **Linters & validators:** `scripts/validate-jstack.mjs`, `skills/formal-verification/scripts/tsconfig.json`, `skills/jstack-mode/scripts/watch-pr/tsconfig.json`
@@ -27,7 +27,7 @@
 | `.github` | 1 (0/0) | - | - | - | - |
 | `agents` | 1 (0/1) | - | - | - | - |
 | `assets` | 1 (0/0) | - | - | - | - |
-| `docs` | 3 (0/2) | - | - | `(root)`, `docs/harness`, `skills/system-atlas` | `(root)` |
+| `docs` | 4 (0/2) | - | - | `(root)`, `docs/harness`, `skills/system-atlas` | `(root)` |
 | `docs/harness` | 1 (0/1) | - | - | `skills/jstack-mode` | `skills/jstack-mode`, `(root)`, `docs` |
 | `scripts` | 1 (1/0) | `scripts/validate-jstack.mjs` | - | - | `(root)` |
 | `skills/ai-native-organization` | 8 (0/8) | `skills/ai-native-organization/SKILL.md` | - | - | `(root)` |

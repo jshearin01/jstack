@@ -39,6 +39,7 @@ Both [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) and [`.cursor-
 
 Instead of noisy auto-generated file-count dumps or empty tables, [`system-atlas`](./skills/system-atlas/SKILL.md) pairs a read-only fact collector (`gather_facts.py`) with **agent-authored editorial single-HTML briefs**:
 
+- **Interactive Visual System Map ([`docs/jstack-visual-explainer.html`](./docs/jstack-visual-explainer.html)):** Zero-server, offline-ready visual explainer of `jstack` as a whole (animated 7-stage factory loop with Play/Pause tour, live Execution-DAG Concurrency & Gantt Simulator, 4 visual lifecycle blueprints for Prod Ops/DB/API/Release, and an interactive 23-skill constellation graph).
 - **Per-Repo Architecture & Factory Brief (`docs/factory-cockpit.html`):** See the live brief for this repo at [`docs/factory-cockpit.html`](./docs/factory-cockpit.html). Open directly via `file://` to inspect how the system actually works (real flow diagrams & trade-offs), plain-English recent updates, active lints/suppressions & honest gaps, a 1-click Skill & Playbook Launcher, and a `localStorage`-persisted **2 AM Ownership Audit** with Reset/Clear. Updated only on meaningful architectural, functional, or guardrail PRs.
 - **Per-PR Interactive Review Surface (`.audit/pr-<slug>-review.html`, gitignored):** Replaces line-by-line boilerplate diff skimming with touched boundaries, executed proofs, screenshots, and `Accept / Shift Left / Block` assumption triage with 1-click verdict export.
 
