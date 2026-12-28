@@ -34,6 +34,7 @@ python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode 
 | All 3 plugin manifests share version & pointers | `scripts/validate-jstack.mjs` (§2) |
 | All internal relative markdown links resolve | `scripts/validate-jstack.mjs` (§3) |
 | All playbooks & principles indexed in `jstack-mode/SKILL.md` | `scripts/validate-jstack.mjs` (§4) |
+| Pre-Implementation Approval Gate (final prototype or design/spec approved before coding) | `scripts/validate-jstack.mjs` (§4) |
 | Prototype & cockpit contract (single HTML, zero local server, ≥3 variants, persistence + Reset, zero em-dashes) | `scripts/validate-jstack.mjs` (§4) |
 | Zero `pstack`/`poteto`/Cursor-only leaks in `skills/` & `agents/` | `scripts/validate-jstack.mjs` (§5) |
 | All Python/JS/Bash scripts parse cleanly with zero real linter bypasses & zero `__pycache__` | `scripts/validate-jstack.mjs` (§6) + `.gitignore` |
@@ -41,7 +42,7 @@ python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode 
 
 ## Default Workflow (`jstack-mode` Dogfooding)
 
-- Follow [`skills/jstack-mode/SKILL.md`](skills/jstack-mode/SKILL.md) by default on non-trivial changes: run a short model interview before locking open product, architectural, or UI trade-offs.
+- Follow [`skills/jstack-mode/SKILL.md`](skills/jstack-mode/SKILL.md) by default on non-trivial changes: **never start implementing production code until the operator approves a final prototype or design/spec document** (only trivial 1-file bug fixes/typos may proceed directly after reproducing root cause).
 - Before editing production UI (including `docs/factory-cockpit.html`), build a throwaway single-file HTML prototype under `prototypes/` (gitignored, zero local server, ≥3 variants, `localStorage` + Reset) and pause for the operator's pick.
 - **Human Merge Gate:** Open PRs and verify CI passes (`validate`), then **pause for explicit human approval before merging** unless the operator explicitly instructs auto-merge on that specific PR.
 

@@ -623,8 +623,8 @@
         {
           coord: [374, 102],
           input: "Approved opportunity or chosen prototype variant",
-          action: "Write vertical-slice PRD (5-12 reqs), feature_list.json, independent Holdout Scenarios, and a Mermaid Execution DAG showing Serial vs. opt-in SWARM.",
-          output: "PRD + Execution DAG + Holdouts (Gate 1)",
+          action: "Write vertical-slice PRD (5-12 reqs), feature_list.json, independent Holdout Scenarios, and a Mermaid Execution DAG, then pause at Gate 1 until the user approves the final prototype or design/spec.",
+          output: "Approved Final Prototype or Spec + DAG (Gate 1)",
           skills: ["spec-prd", "jstack-mode"],
           playbooks: ["spec-and-scenarios.md", "multi-phase-plan.md"]
         },
@@ -638,8 +638,8 @@
         },
         {
           coord: [877, 102],
-          input: "Frozen contracts + direct Main-Agent code reads",
-          action: "Main agent writes production code via implement + OTel/Sentry wiring. Open forks spawn 3-5 ARENA ROLE: SCOUTs in disposable CDEs (0 repo writes).",
+          input: "Explicitly approved final prototype or design/spec",
+          action: "Only after Gate 1 approval: Main agent writes production code via implement + OTel/Sentry wiring (trivial 1-file bug fixes may skip spec). Open forks spawn 3-5 ARENA ROLE: SCOUTs in disposable CDEs (0 repo writes).",
           output: "Working Slice + Option Evidence Reports",
           skills: ["implement", "orchestrate", "cloud-dev-env", "operate"],
           playbooks: ["feature.md", "bug-fix.md", "factory-run.md"]
