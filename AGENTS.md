@@ -11,6 +11,7 @@ Read [`PSP.md`](PSP.md), [`docs/system-context.md`](docs/system-context.md), and
 - `agents/jstack-agent.md` — Portable delegate subagent contract.
 - `docs/harness/README.md` — Capability mapping across 7 ADEs.
 - `docs/factory-cockpit.html` — Agent-authored editorial Architecture & Factory Brief (update only on meaningful architectural, functional, or guardrail PRs).
+- `docs/jstack-visual-explainer.html` — Zero-server interactive Visual System Map of `jstack` (7-stage loop, Execution-DAG Gantt simulator, 4 lifecycle SVGs, 23-skill constellation).
 - `scripts/validate-jstack.mjs` — Authoritative deterministic repo validator (runs locally and in `.github/workflows/validate.yml`).
 - `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` — Synchronized plugin manifests.
 
