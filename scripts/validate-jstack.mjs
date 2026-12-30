@@ -165,6 +165,18 @@ if (existsSync(modePath)) {
   if (!/at least 3 genuinely distinct variants/i.test(protoText)) {
     errors.push("skills/jstack-mode/playbooks/prototype.md must require at least 3 genuinely distinct variants");
   }
+  const APPROVAL_GATE_RE = /final prototype.*design\/spec|design\/spec.*final prototype/i;
+  if (!APPROVAL_GATE_RE.test(modeText) || !/Pre-Implementation Approval Gate/i.test(modeText)) {
+    errors.push("skills/jstack-mode/SKILL.md must enforce the Pre-Implementation Approval Gate (final prototype or design/spec approval before coding)");
+  }
+  const featureText = readFileSync(join(SKILLS_DIR, "jstack-mode", "playbooks", "feature.md"), "utf8");
+  if (!APPROVAL_GATE_RE.test(featureText)) {
+    errors.push("skills/jstack-mode/playbooks/feature.md must require user approval of a final prototype or design/spec before building");
+  }
+  const implementText = readFileSync(join(SKILLS_DIR, "implement", "SKILL.md"), "utf8");
+  if (!APPROVAL_GATE_RE.test(implementText)) {
+    errors.push("skills/implement/SKILL.md must verify user approval of a final prototype or design/spec before editing production code");
+  }
   const cockpitPath = join(ROOT, "docs", "factory-cockpit.html");
   if (!existsSync(cockpitPath)) {
     errors.push("Missing dogfooded docs/factory-cockpit.html");
