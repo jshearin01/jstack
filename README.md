@@ -66,7 +66,7 @@ Instead of noisy auto-generated file-count dumps or empty tables, [`system-atlas
 
 | Skill | Purpose & Modes |
 |---|---|
-| [`jstack-mode`](./skills/jstack-mode/SKILL.md) | Unified PM + Architecture + Engineering + DevOps + Production Ops + Factory router, **PSP-first gate**, Main-Agent-First Execution-DAG concurrency rules, 30 principles (`principles/`), 23 playbooks (`playbooks/`), setup & help. |
+| [`jstack-mode`](./skills/jstack-mode/SKILL.md) | Unified PM + Architecture + Engineering + DevOps + Production Ops + Factory router, **PSP-first gate**, Main-Agent-First Execution-DAG concurrency rules, 31 principles (`principles/`), 24 playbooks (`playbooks/`), setup & help. |
 | [`product-strategy-philosophy`](./skills/product-strategy-philosophy/SKILL.md) | `CREATE`, `APPLY` (L0→L3 Abstraction Laddering, 5-way Verdict + Tech Credit), and `EVOLVE & AUDIT` (PDRs, Assumptions Register, Codebase Drift Audit). |
 | [`spec-prd`](./skills/spec-prd/SKILL.md) | `REFRAME` (domain vocabulary), `SHARPEN` (prompt deepening), `SPEC` (PSP-aligned vertical-slice SDD PRD, `feature_list.json`, independent Holdout Scenarios), and `PLAN` (visual Mermaid Execution DAG + Concurrency Table). |
 | [`ai-native-organization`](./skills/ai-native-organization/SKILL.md) | 5-Step AI Maturity Ladder, 11 Swappable Software Factory Primitives, Process Power redesign, system-layer security, bifurcated FinOps, and 25 company case studies. |
