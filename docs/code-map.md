@@ -7,7 +7,7 @@
 
 ## 1. Repository Snapshot
 
-- **Files scanned:** 692
+- **Files scanned:** 694
 - **Code files by extension:** `.ts` (81), `.py` (15), `.js` (11), `.mjs` (10), `.sh` (2), `.java` (1)
 - **Root agent docs:** `AGENTS.md`
 - **Linters & validators:** `scripts/validate-jstack.mjs`, `skills/formal-verification/scripts/tsconfig.json`, `skills/jstack-mode/scripts/watch-pr/tsconfig.json`
@@ -39,10 +39,10 @@
 | `skills/formal-verification` | 498 (80/45) | `skills/formal-verification/SKILL.md`, `skills/formal-verification/scripts/ir.ts`, `skills/formal-verification/scripts/janitor.ts`, +13 | `Value`, `Vars`, `Rule`, `PastState`, `State` | - | `skills/system-atlas`, `skills/implement`, `skills/investigate`, `(root)` |
 | `skills/implement` | 7 (0/7) | `skills/implement/SKILL.md` | - | `skills/architect`, `skills/jstack-mode`, `skills/operate`, `skills/formal-verification`, +2 | `skills/jstack-mode`, `skills/compound`, `(root)` |
 | `skills/investigate` | 2 (0/2) | `skills/investigate/SKILL.md` | - | `skills/formal-verification`, `skills/system-atlas` | `(root)`, `skills/jstack-mode`, `skills/system-atlas` |
-| `skills/jstack-mode` | 48 (12/32) | `skills/jstack-mode/SKILL.md`, `skills/jstack-mode/scripts/bootstrap.ts`, `skills/jstack-mode/scripts/worktree-audit.sh`, +7 | `ensureDependenciesInstalled`, `CliOptions`, `parseArgs`, `CliRuntime`, `main` | `skills/operate`, `skills/implement`, `skills/compound`, `skills/architect`, +11 | `(root)`, `skills/implement`, `skills/operate`, `docs/harness`, +1 |
-| `skills/llm-agent-architect` | 6 (0/6) | `skills/llm-agent-architect/SKILL.md` | - | - | `(root)` |
+| `skills/jstack-mode` | 49 (12/33) | `skills/jstack-mode/SKILL.md`, `skills/jstack-mode/scripts/bootstrap.ts`, `skills/jstack-mode/scripts/worktree-audit.sh`, +7 | `ensureDependenciesInstalled`, `CliOptions`, `parseArgs`, `CliRuntime`, `main` | `skills/operate`, `skills/implement`, `skills/compound`, `skills/architect`, +12 | `(root)`, `skills/implement`, `skills/operate`, `docs/harness`, +1 |
+| `skills/llm-agent-architect` | 7 (0/7) | `skills/llm-agent-architect/SKILL.md` | - | - | `(root)`, `skills/jstack-mode`, `skills/operate` |
 | `skills/machine-learning-engineer` | 9 (4/5) | `skills/machine-learning-engineer/SKILL.md`, `skills/machine-learning-engineer/scripts/experiment_tracking.py`, `skills/machine-learning-engineer/scripts/feature_pipeline.py`, +2 | `get_git_hash`, `get_dvc_hash`, `load_params`, `compute_metrics`, `train_and_log` | - | `(root)` |
-| `skills/operate` | 4 (0/4) | `skills/operate/SKILL.md` | - | `skills/compound`, `skills/jstack-mode`, `skills/task-as-code` | `skills/jstack-mode`, `skills/implement`, `(root)` |
+| `skills/operate` | 4 (0/4) | `skills/operate/SKILL.md` | - | `skills/compound`, `skills/jstack-mode`, `skills/task-as-code`, `skills/llm-agent-architect` | `skills/jstack-mode`, `skills/implement`, `(root)` |
 | `skills/orchestrate` | 1 (0/1) | `skills/orchestrate/SKILL.md` | - | - | `(root)`, `skills/jstack-mode` |
 | `skills/product-strategy-philosophy` | 8 (0/8) | `skills/product-strategy-philosophy/SKILL.md` | - | - | `skills/jstack-mode`, `(root)` |
 | `skills/prompt-engineering` | 3 (0/3) | `skills/prompt-engineering/SKILL.md` | - | - | `(root)` |

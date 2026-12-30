@@ -3,7 +3,7 @@ name: jstack-mode
 description: >-
   Unified Product Management, Architecture, Engineering, DevOps, Production
   Ops, and Software Factory operating mode for jstack. Routes every non-trivial
-  task to one of 23 playbooks across product strategy (PSP-first gate),
+  task to one of 24 playbooks across product strategy (PSP-first gate),
   discovery, SDD specs with Execution-DAG concurrency plans and holdout
   scenarios, single-HTML prototypes, legacy repo hardening, system/code/DB/API
   architecture, UX, security, Living System Atlas & PR review surfaces,
@@ -55,23 +55,23 @@ The front-door operating system for a **Product Management + Software Engineerin
    - Async human catch-up, TSV decision trails, or docs/PR writing → `communicate`
    - Multi-op programmable levers / keyless parallel Python SDKs → `task-as-code`
    - Org maturity, 11 Factory Primitives, FinOps, or governance → `ai-native-organization`
-   - Domain specialists (load on demand): `llm-agent-architect`, `prompt-engineering`, `machine-learning-engineer`, `chrome-developer`, `formal-verification`
+    - Domain specialists (load on demand): `llm-agent-architect` (including `references/shift-left-and-distillation.md`), `prompt-engineering`, `machine-learning-engineer`, `chrome-developer`, `formal-verification`
 9. **Cite real principles:** When a principle from the index below changes a real decision, read its file under `principles/` and name the principle + the specific choice it changed in your reply.
 
 ---
 
-## Principles Index (30 Principles in `principles/`)
+## Principles Index (31 Principles in `principles/`)
 
 Read the relevant file under [`principles/`](principles/) before applying:
 
 - **Core ([`principles/core.md`](principles/core.md)):** Minimal Footprint (Minimum Viable Change) · Foundational Thinking · Redesign from First Principles · Attack the Premise · Subtract Before You Add · Minimize Reader Load · Outcome-Oriented Execution · Experience First · Exhaust the Design Space · Build the Lever
 - **Architecture ([`principles/architecture.md`](principles/architecture.md)):** Model the Domain · Boundary Discipline · Type System Discipline (Language-Agnostic) · Make Operations Idempotent · Migrate Callers Then Delete Legacy APIs · Separate Before Serializing Shared State
 - **Verification, Delegation & Meta ([`principles/verification-and-delegation.md`](principles/verification-and-delegation.md)):** Prove It Works · Fix Root Causes · Sequence Work into Verifiable Units · Test Behavior, Not Implementation · Explain the Number · Guard the Context Window · Never Block on the Human · Encode Lessons in Structure
-- **Product & Factory ([`principles/product-and-factory.md`](principles/product-and-factory.md)):** Opposite Test & Anti-Goals · Abstraction Laddering (L0→L3) · Epistemic Honesty · Executable Taste · System-Layer Guardrails, Never Prompt-Only Safety · Compound Every Lesson
+- **Product & Factory ([`principles/product-and-factory.md`](principles/product-and-factory.md)):** Opposite Test & Anti-Goals · Abstraction Laddering (L0→L3) · Epistemic Honesty · Executable Taste · System-Layer Guardrails, Never Prompt-Only Safety · Compound Every Lesson · Enable With AI, Shift Compute Left (L4 → L0)
 
 ---
 
-## Playbooks (23 Total in `playbooks/`)
+## Playbooks (24 Total in `playbooks/`)
 
 | Category | Playbook | Use When |
 |---|---|---|
@@ -80,6 +80,7 @@ Read the relevant file under [`principles/`](principles/) before applying:
 | **PM & Strategy** | [`product-discovery.md`](playbooks/product-discovery.md) | Proactive roadmap/opportunity discovery, `REFRAME`, hypothesis testing, and prototype bakeoffs. |
 | **PM & Strategy** | [`spec-and-scenarios.md`](playbooks/spec-and-scenarios.md) | Write an executable vertical-slice SDD PRD, Execution DAG, `feature_list.json`, ADR, UX contract, and Holdout Scenarios. |
 | **PM & Strategy** | [`product-drift-audit.md`](playbooks/product-drift-audit.md) | Audit PSP vs. shipped codebase, UI, backlog, and agent instructions for silent drift. |
+| **Engineering** | [`ai-shift-left.md`](playbooks/ai-shift-left.md) | Design AI-enabled features on the lowest compute tier (`L0→L4`), build golden evals first, enforce I/O + confidence logging, and distill trajectories left into ML/code. |
 | **Engineering** | [`repo-hardening.md`](playbooks/repo-hardening.md) | Trace-driven "First 2 Weeks" legacy repo hardening: dead code, zero suppressions, fast hermetic checks. |
 | **Engineering** | [`investigation.md`](playbooks/investigation.md) | Read-only `HOW`, `WHY`, `TEACH`, `BLAST-RADIUS`, or `RECALL` questions. |
 | **Engineering** | [`feature.md`](playbooks/feature.md) | Build new or changed behavior directly in the main agent after final prototype or design/spec approval, with PSP gate, Execution-DAG check, and live proof. |
