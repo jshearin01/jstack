@@ -59,3 +59,11 @@ jobs:
           python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode pr --base HEAD > /dev/null
           python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode codemap > /tmp/code-map.check.md
           diff -u docs/code-map.md /tmp/code-map.check.md
+
+      - name: Enforce docs/factory-cockpit.html update on every PR
+        if: github.event_name == 'pull_request'
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qx "docs/factory-cockpit.html" || {
+            echo "::error::Every PR must update docs/factory-cockpit.html (system-atlas BRIEF + VISUAL-EXPLAINER)."
+            exit 1
+          }
