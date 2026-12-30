@@ -177,6 +177,17 @@ if (existsSync(modePath)) {
   if (!APPROVAL_GATE_RE.test(implementText)) {
     errors.push("skills/implement/SKILL.md must verify user approval of a final prototype or design/spec before editing production code");
   }
+  const setupText = readFileSync(join(SKILLS_DIR, "jstack-mode", "references", "setup.md"), "utf8");
+  if (!/Always use `jstack`.*unless the user explicitly says not to/i.test(setupText)) {
+    errors.push("skills/jstack-mode/references/setup.md must instruct bootstrapped AGENTS.md files to always use jstack unless the user explicitly says not to");
+  }
+  if (!/Every pull request MUST update `docs\/factory-cockpit\.html`|every PR.*docs\/factory-cockpit\.html/i.test(setupText)) {
+    errors.push("skills/jstack-mode/references/setup.md must require bootstrapped repos to enforce docs/factory-cockpit.html updates on every PR");
+  }
+  const openingPrText = readFileSync(join(SKILLS_DIR, "jstack-mode", "playbooks", "opening-a-pr.md"), "utf8");
+  if (!/Mandatory on every PR.*docs\/factory-cockpit\.html/i.test(openingPrText)) {
+    errors.push("skills/jstack-mode/playbooks/opening-a-pr.md must require updating docs/factory-cockpit.html on every PR");
+  }
   const cockpitPath = join(ROOT, "docs", "factory-cockpit.html");
   if (!existsSync(cockpitPath)) {
     errors.push("Missing dogfooded docs/factory-cockpit.html");
