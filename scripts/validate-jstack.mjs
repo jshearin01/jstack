@@ -209,6 +209,9 @@ if (existsSync(modePath)) {
       errors.push(`skills/jstack-mode/playbooks/${gatedPlaybook} must route missing PSP/verify prerequisites to ../references/setup.md`);
     }
   }
+  if (!/Visual Chat Specs/i.test(modeText) || !/Mermaid/i.test(modeText) || !/wireframe/i.test(modeText) || !/Spec Scorecard/i.test(modeText)) {
+    errors.push("skills/jstack-mode/SKILL.md must specify the Visual Chat Specs format (Mermaid + compact mobile-safe wireframe + Spec Scorecard)");
+  }
   const openingPrText = readFileSync(join(SKILLS_DIR, "jstack-mode", "playbooks", "opening-a-pr.md"), "utf8");
   if (!/Mandatory on every PR.*docs\/factory-cockpit\.html/i.test(openingPrText)) {
     errors.push("skills/jstack-mode/playbooks/opening-a-pr.md must require updating docs/factory-cockpit.html on every PR");
@@ -223,6 +226,13 @@ if (existsSync(modePath)) {
     }
     if (!cockpitHtml.includes("<svg") || !cockpitHtml.includes("dep-explorer")) {
       errors.push("docs/factory-cockpit.html must include visual SVG architecture/dependency diagrams and an interactive dependency breakdown");
+    }
+    if (
+      !cockpitHtml.includes('role="dialog"') ||
+      !cockpitHtml.includes("openCheckModal") ||
+      !cockpitHtml.includes("Copy Agent Prompt")
+    ) {
+      errors.push("docs/factory-cockpit.html must include an accessible detail modal (role=\"dialog\") with detailed plans/specs and copyable prompts for Suggested Next Checks");
     }
     if (cockpitHtml.includes("\u2014")) {
       errors.push("docs/factory-cockpit.html must not contain em-dash characters (U+2014); use plain punctuation");
