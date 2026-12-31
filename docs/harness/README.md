@@ -52,8 +52,8 @@ This repository ships both [`.claude-plugin/plugin.json`](../../.claude-plugin/p
 
 `orchestrate` (`ARENA`, `SWARM`, `INTERROGATE`) and `communicate` (`TRAIL` cross-vendor review) never hardcode vendor-specific model slugs:
 
-1. **Tier 1 (Native Multi-Model ADEs — Antigravity, Cursor, OpenCode):** Map `frontier-deep`, `frontier-fast`, and `cross-vendor-panel` in `~/.config/jstack/models.yaml` to distinct available models.
-2. **Tier 2 (Single-Vendor ADEs with CLI/Gateway Bridges):** Enable installed secondary CLIs (`claude -p`, `codex exec`, `gemini -p`, `opencode`) in `~/.config/jstack/models.yaml` so single-vendor hosts still run genuine cross-vendor judges and adversaries.
+1. **Tier 1 (Native Multi-Model ADEs — Antigravity, Cursor, OpenCode):** Default to `inherit`, or map `frontier-deep`, `frontier-fast`, and `cross-vendor-panel` via optional `.jstack/models.yaml` / `JSTACK_MODEL_*` env vars to distinct available models.
+2. **Tier 2 (Single-Vendor ADEs with CLI/Gateway Bridges):** Enable installed secondary CLIs (`claude -p`, `codex exec`, `gemini -p`, `opencode`) via optional `.jstack/models.yaml` or env vars so single-vendor hosts still run genuine cross-vendor judges and adversaries.
 3. **Tier 3 (Zero-Setup Fallback):** Spawn fresh-context independent subagents on the session model and label the review line `same-vendor fallback`.
 
 ---

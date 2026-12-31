@@ -19,32 +19,31 @@ HTML outputs (`BRIEF`, `PR-REVIEW`, and `VISUAL-EXPLAINER`) follow [`references/
 
 | Mode | Output Artifact | When to Run | Commit to Git? |
 |---|---|---|---|
-| **`BRIEF`** | `docs/factory-cockpit.html` | Repo onboarding, `playbooks/repo-hardening.md`, and **mandatory on every PR** (pairs with `VISUAL-EXPLAINER` on every PR; enforced by CI) | Yes (updated on every PR) |
+| **`BRIEF`** | `docs/factory-cockpit.html` + `docs/cockpit/pr-notes/*.json` | Repo bootstrap (`Gate 0 Full`), `playbooks/repo-hardening.md`, structural UI changes; regular PRs append 1 conflict-free `docs/cockpit/pr-notes/<slug>.json` baked automatically on trunk by `build_cockpit.py` | Yes (HTML template + append-only JSON notes) |
 | **`PR-REVIEW`** | `.audit/pr-<slug>-review.html` | Before opening/merging any non-trivial PR (`playbooks/opening-a-pr.md`, `playbooks/factory-run.md`) to review boundaries, proofs, screenshots, interactive statecharts, and unresolved assumptions | No (gitignored under `.audit/`) |
 | **`CONTEXT-MAP`** | `docs/system-context.md` + `docs/code-map.md` | Repo bootstrap (`setup.md`, `repo-hardening.md`) and whenever production scale, worker/replica counts, invariants, or module boundaries change | Yes (keep `system-context.md` human-curated ~60-80 lines; auto-generate `code-map.md`) |
-| **`VISUAL-EXPLAINER`** | Embedded in PR cockpit/review or `.audit/explainer-<slug>.html` | Automatically on every PR that generates/updates a Factory Cockpit, or standalone to explain complex flows, diffs, and state machines via `formal-verification` (`scripts/statechart`) | Only when embedded in `docs/factory-cockpit.html`; standalone files stay gitignored under `.audit/` |
+| **`VISUAL-EXPLAINER`** | Unified inside `docs/factory-cockpit.html` or `.audit/explainer-<slug>.html` | Built into the unified Factory Cockpit (single zero-server HTML with zero dual-doc drift) or standalone for complex diff/statechart walkthroughs via `formal-verification` (`scripts/statechart`) | Only inside `docs/factory-cockpit.html`; standalone files stay gitignored under `.audit/` |
 
 ---
 
-## Mode 1: BRIEF (Agent-Authored Per-Repo Architecture & Factory Brief)
+## Mode 1: BRIEF (Unified Variant B Factory Cockpit + Conflict-Free PR Notes)
 
-1. **Gather grounded facts first (never guess counts or suppressions):**
-   ```bash
-   python3 -B scripts/gather_facts.py --repo . --mode repo
-   ```
-2. **Read the real system before writing HTML:**
-   - Read `docs/system-context.md` and `docs/code-map.md` (if present), plus the entry points, core modules, data/schema models, CI/linter configs, `docs/psp/` (if present), `docs/adr/`, `verify-*/`, and the last 5-10 meaningful commits/PRs.
-   - Understand *how* the system works end-to-end, *why* its key boundaries exist, what actually changed recently for users, and what mechanical checks protect it today.
-3. **Author or update `docs/factory-cockpit.html`** following [`references/html-design-system.md`](references/html-design-system.md) and [`references/visual-explainer.md`](references/visual-explainer.md):
-   - **Plain English + Interactive `?` Tooltips (Zero Jargon, Zero Em-Dashes):** Never use cryptic internal buzzwords without plain labels (use *Automated Checks*, *Hidden E2E Checks*, *Linter Bypasses*, *Review-to-Lint Rate*, *Cloud Test Sandboxes*, *Planned Task Specs*). Attach hover + mobile-tap `?` tooltips to every metric and concept, and avoid em-dashes in UI copy.
-   - **V3 PR Command Deck + Equal-Flex 5-Tab Bar:** Pin a slim 30-second health bar at the top plus a collapsible Latest-PR Command Deck above an always-visible 5-tab bar (desktop + mobile, zero hidden horizontal scrolling):
-     1. **`Factory Status`:** 4 SVG trend sparklines across recent PRs, Product Strategy (`PSP.md`) alignment check, Latest PR summary, and PR-by-PR history table.
-     2. **`Architecture` (`id="dep-explorer"`):** Pinned Big-Picture System Topology minimap + 100%-width pan/zoom inline `<svg>` stage showing **real infrastructure shapes and protocols** (Browser SPA chrome, Cloud Run / App Container boxes, Pub/Sub / Queue stadiums, Database / Storage cylinders, External HTTPS dashed boundaries, or honest CLI/ADE equivalents for non-server repos) with PR change highlights, interactive statechart / visual explainer step-through for touched flows (`VISUAL-EXPLAINER`), and automatic vertical mobile layout (`<= 640px`).
-     3. **`Checks & Lints`:** Recently added automated checks, past bugs converted into permanent lints/tests, and an interactive triage queue for suggested next checks to automate (`localStorage` + Reset) where clicking any check opens an accessible plan/spec detail modal (`role="dialog"`) showing its problem statement, concrete implementation steps, touched files, verification proof command, and a 1-click copyable agent prompt.
-     4. **`Infra & Tasks`:** Cloud Test Sandbox (`infra/cde/` or repo automation) file tree, Planned Task Specs outline, and active repo skills/playbooks usage.
-     5. **`Prototypes`:** Hybrid preview embedding the latest single-HTML prototype in a toggleable `<iframe srcdoc>` plus Download HTML links for recent mockups.
-   - **Omit fabricated data completely:** Never invent fake Cloud Run services, synthetic readiness scores, or empty placeholder boxes. Map the repository's actual runtimes honestly.
-4. **Verify the HTML:** Confirm zero inline JavaScript syntax errors (`node` `vm.Script` check), zero em-dashes in rendered UI copy, pass `design_audit.py --strict` and `css-audit.js`, and test both desktop (`1280px`) and mobile (`390px`) layouts.
+1. **For regular PRs (conflict-free fast path):**
+   - Append one small JSON note under `docs/cockpit/pr-notes/<NNN>-<slug>.json` (`pr`, `title`, `date`, `strategy`, `changed`, `checks`, `sandbox`, `skills`).
+   - Run `python3 -B skills/system-atlas/scripts/build_cockpit.py --repo .` locally when you want the embedded JSON refreshed immediately, or let post-merge trunk CI (`.github/workflows/refresh-cockpit.yml`) refresh `docs/code-map.md` and `docs/factory-cockpit.html` automatically with zero parallel PR HTML merge conflicts.
+2. **When authoring or structurally updating `docs/factory-cockpit.html`:**
+   - Run `python3 -B scripts/gather_facts.py --repo . --mode repo` and read `docs/system-context.md`, `docs/code-map.md`, `docs/psp/` (`PSP.md`), `verify-*/`, and recent PR notes.
+   - Follow [`references/html-design-system.md`](references/html-design-system.md) and [`references/visual-explainer.md`](references/visual-explainer.md):
+     - **Plain English + Interactive `?` Tooltips (Zero Em-Dashes):** Attach hover + mobile-tap `?` tooltips to every metric and concept; avoid em-dashes in UI copy.
+     - **Unified Variant B 6-Tab Deck + Embedded Live Data (`<script id="jstack-cockpit-data" type="application/json">`):** Slim 30-second health pulse bar + collapsible Latest-PR Command Deck above an always-visible 6-tab bar combining live cockpit views and interactive system explainers in one file:
+       1. **`Factory Status`:** Live metrics hydrated from `build_cockpit.py`, Product Strategy (`PSP.md`) alignment, Latest PR summary, and PR Notes Ledger.
+       2. **`Architecture` (`id="dep-explorer"`):** Sub-pills for **Live Repo Topology** (pinned minimap + pan/zoom infra-typed SVG + PR delta highlights) and **4-Layer Control Plane & 6 Playbook Sequences**.
+       3. **`Factory Loop`:** Sub-pills for **Animated 7-Stage Loop**, **Concurrency & Live Gantt Simulator**, and **Four Prod Lifecycles**.
+       4. **`Checks & Lints`:** Active automated checks, past bugs converted into permanent lints, linter bypass audit, and interactive Suggested Next Checks with accessible `role="dialog"` plan modals (`localStorage` + Reset).
+       5. **`Skills & Ops`:** Sub-pills for **Interactive Skill & Playbook Constellation** (displaying live `SKILL.md` line counts) and **Repo Tree, Active Tasks & File Footprint**.
+       6. **`Prototypes`:** Toggleable `<iframe srcdoc>` preview + Download HTML archive for recent single-HTML prototypes.
+     - **Omit fabricated data completely:** Map the repository's actual runtimes honestly.
+3. **Verify the HTML:** Confirm `build_cockpit.py --repo . --check` passes, zero inline JavaScript syntax errors, zero em-dashes, `design_audit.py --strict` passes, `css-audit.js` reports 0 issues, and both desktop (`1280px`) and mobile (`390px`) layouts render cleanly.
 
 ---
 
@@ -67,7 +66,7 @@ HTML outputs (`BRIEF`, `PR-REVIEW`, and `VISUAL-EXPLAINER`) follow [`references/
 Coding agents should not guess user load, production replica counts, or spend 15 grep calls locating entry points. Split agent context into two small, complementary files linked from `AGENTS.md`:
 
 1. **Create or update `docs/system-context.md` (human-owned, ~60-80 lines)** starting from [`templates/system-context-template.md`](templates/system-context-template.md):
-   - Capture only facts source code alone cannot reveal: Architecture Stage (0-3), current DAU/MAU, avg/peak RPS, primary DB size, latency and infra budgets, deployed runtime topology with **exact replica/worker counts** (critical for locking and caching safety), and state/table ownership invariants.
+   - Capture only facts source code alone cannot reveal: Architecture Stage (0-3), current DAU/MAU, avg/peak RPS, primary DB size, latency and infra budgets, deployed runtime topology with **exact replica/worker counts**, and state/table ownership invariants.
    - Keep it honest: if the repository is a CLI, library, or docs/skills repo with no hosted server, state that explicitly instead of inventing fake traffic.
 2. **Regenerate `docs/code-map.md` deterministically (never hand-edit):**
    ```bash
@@ -75,19 +74,19 @@ Coding agents should not guess user load, production replica counts, or spend 15
    ```
    - Extracts module inventory, entry files, scripts, top exported symbols/HTTP routes, internal `depends_on` / `used_by` edges, external manifests, factory surfaces, and active linter bypasses with zero volatile timestamps so diffs stay clean.
 3. **Optional: Add reusable read-only prod telemetry scripts (for live hosted systems):**
-   - For repos with production observability (Cloud Monitoring, Prometheus, Datadog, PostHog, BigQuery, or Postgres read replicas), scaffold a reusable read-only CLI script (e.g., `scripts/fetch_prod_stats.py`) using [`../task-as-code/SKILL.md`](../task-as-code/SKILL.md) and register its commands in Section 4 of `docs/system-context.md`.
-   - Enforce three guardrails: **strictly read-only & aggregate-only** (zero PII or user rows), **keyless with graceful offline fallback** (ambient OIDC/CLI/env auth; never break local dev or PR CI when offline), and **on-demand stdout by default** (only commit `--update docs/system-context.md` refreshes into the `PROD-STATS` markers on an intentional cadence, never on every feature PR).
+   - For repos with production observability (Cloud Monitoring, Prometheus, Datadog, PostHog, BigQuery, or Postgres read replicas), scaffold a reusable read-only CLI script using [`../task-as-code/SKILL.md`](../task-as-code/SKILL.md) and register its commands in Section 4 of `docs/system-context.md`.
+   - Enforce three guardrails: **strictly read-only & aggregate-only** (zero PII), **keyless with graceful offline fallback**, and **on-demand stdout by default**.
 4. **Link both from `AGENTS.md`** so every agent reads `docs/system-context.md` and `docs/code-map.md` before grepping or editing code.
 
 ---
 
 ## Mode 4: VISUAL-EXPLAINER (Interactive PR & Statechart Walkthrough)
 
-Run automatically on every PR that generates or updates a Factory Cockpit (`BRIEF`) or PR Review Surface (`PR-REVIEW`), and standalone whenever a reviewer needs a visual walkthrough of a complex diff or state machine. Follow [`references/visual-explainer.md`](references/visual-explainer.md):
+Built directly into the unified `docs/factory-cockpit.html` (no separate drifting explainer HTML file) and available standalone under `.audit/explainer-<slug>.html` for complex diffs. Follow [`references/visual-explainer.md`](references/visual-explainer.md):
 
-1. **Use `formal-verification` (`scripts/statechart`) when formal models exist:** Compile touched `.tla` or `.lean` files via [`../formal-verification/SKILL.md`](../formal-verification/SKILL.md) (`VISUALIZE` mode) and render clean light/dark SVGs via [`../formal-verification/references/render.md`](../formal-verification/references/render.md) (`pele@1.9.0`), surfacing any bug or unproven paths in plain English.
+1. **Use `formal-verification` (`scripts/statechart`) when formal models exist:** Compile touched `.tla` or `.lean` files via [`../formal-verification/SKILL.md`](../formal-verification/SKILL.md) (`VISUALIZE` mode) and render clean light/dark SVGs via [`../formal-verification/references/render.md`](../formal-verification/references/render.md).
 2. **Extract real code statecharts when no formal model exists:** Map actual states, transitions, guards, error paths, and exact `file:line` references from the diff into a clickable inline `<svg>` with **Before PR / After PR** diff highlights and **Step 1 -> N** progressive walkthrough controls.
-3. **Embed or stage cleanly:** Embed directly inside `docs/factory-cockpit.html` / `.audit/pr-<slug>-review.html` (or save standalone to `.audit/explainer-<slug>.html`, gitignored) with `localStorage` persistence, **Reset / Clear State**, zero em-dashes, and desktop + mobile responsiveness.
+3. **Embed or stage cleanly:** Embed inside `docs/factory-cockpit.html` / `.audit/pr-<slug>-review.html` (or save standalone to `.audit/explainer-<slug>.html`, gitignored) with `localStorage` persistence, **Reset / Clear State**, zero em-dashes, and desktop + mobile responsiveness.
 
 ---
 
@@ -96,6 +95,7 @@ Run automatically on every PR that generates or updates a Factory Cockpit (`BRIE
 | Path | Purpose |
 |---|---|
 | [`scripts/gather_facts.py`](scripts/gather_facts.py) | Read-only Python 3 fact collector (`--mode repo`, `--mode pr`, and `--mode codemap --out docs/code-map.md`) |
-| [`templates/system-context-template.md`](templates/system-context-template.md) | Concise ~60-line template for `docs/system-context.md` (user load, stage, worker/replica counts, invariants, live telemetry commands) |
-| [`references/html-design-system.md`](references/html-design-system.md) | Editorial precision HTML/CSS craft bar, interactivity rules, and anti-boilerplate checklist |
+| [`scripts/build_cockpit.py`](scripts/build_cockpit.py) | Deterministic JSON builder/injector merging live repo counts + `docs/cockpit/pr-notes/*.json` into `docs/factory-cockpit.html` (`--check` in CI) |
+| [`templates/system-context-template.md`](templates/system-context-template.md) | Concise ~60-line template for `docs/system-context.md` |
+| [`references/html-design-system.md`](references/html-design-system.md) | Editorial precision HTML/CSS craft bar, Variant B 6-tab spec, and anti-boilerplate checklist |
 | [`references/visual-explainer.md`](references/visual-explainer.md) | Interactive PR Visual Explainer & `formal-verification` `scripts/statechart` integration blueprint |

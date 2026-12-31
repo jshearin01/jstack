@@ -35,36 +35,34 @@ Both [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) and [`.cursor-
 
 ---
 
-## First-Use Bootstrap (Required Before Using `jstack`)
+## Tiered First-Use Bootstrap (Gate 0)
 
-The first time you use `jstack` in any repository — whether you explicitly ask to **`"install jstack"`**, **`"init jstack"`**, **`"bootstrap jstack"`**, **`"start jstack"`**, or **`"setup jstack"`**, or jump straight into a feature/spec/factory task on an unbootstrapped repo — `jstack-mode` runs [`skills/jstack-mode/references/setup.md`](./skills/jstack-mode/references/setup.md) first and **blocks regular delivery work until mandatory prerequisites exist**:
+The first time you use `jstack` in any repository — whether you ask to **`"install jstack"`**, **`"init jstack"`**, **`"bootstrap jstack"`**, or **`"start jstack"`**, or begin a task on an unbootstrapped repo — run the zero-dep scaffolder first (`node ~/src/jstack/scripts/init-repo.mjs --repo . --mode lite|full`) and finish via [`skills/jstack-mode/references/setup.md`](./skills/jstack-mode/references/setup.md):
 
-| Step | Artifact Created | Skill Used | Required? |
-|---|---|---|---|
-| **1. ADE & Model Tiers** | `~/.config/jstack/models.yaml` | `jstack-mode` (`setup.md`) | Yes (once per user) |
-| **2. Product Strategy (PSP)** | `docs/psp/` or `PSP.md` | [`product-strategy-philosophy`](./skills/product-strategy-philosophy/SKILL.md) (`CREATE`) | **Mandatory — blocks `jstack` use if missing** |
-| **3. Verification Harness & Feature Map** | `verify-<app>/SKILL.md` + `verify-<app>/features/README.md` (+ 3–5 core feature files, proven cold-start) | [`verify`](./skills/verify/SKILL.md) (`CREATE-HARNESS`) | **Mandatory — blocks `jstack` use if missing** *(greenfield empty repos build it in Slice 0)* |
-| **4. Context Map, Code Map & Factory Cockpit** | `docs/system-context.md`, `docs/code-map.md`, `docs/factory-cockpit.html` | [`system-atlas`](./skills/system-atlas/SKILL.md) (`CONTEXT-MAP` + `BRIEF` + `VISUAL-EXPLAINER`) | **Mandatory (bootstrap core)** |
-| **5. Repo Map & CI Gate** | Concise `AGENTS.md` (default-`jstack` + PR cockpit gate in `.github/workflows/`) | `jstack-mode` (`setup.md`) | **Mandatory (bootstrap core)** |
+| Tier | Artifacts Created | When Required |
+|---|---|---|
+| **Gate 0 Lite** *(2-min unblock)* | `PSP.md` (North Star + Anti-Goals), concise `AGENTS.md`, and smoke `verify-<app>/SKILL.md` + `scripts/doctor.sh` | Required before regular feature, spec, or bug-fix work (empty greenfield repos defer `verify-<app>` to Slice 0) |
+| **Gate 0 Full** *(factory-ready)* | Everything in Lite + `verify-<app>/features/README.md` (3–5 core user-POV feature maps), `docs/system-context.md`, `docs/code-map.md`, unified `docs/factory-cockpit.html`, `docs/cockpit/pr-notes/`, and trunk refresh CI | Required before `playbooks/factory-run.md`, `playbooks/repo-hardening.md`, or multi-PR automation |
 
-> **No PSP or `verify-<app>` = Bootstrap first.** Already-present files are skipped idempotently. Pure read-only `"jstack help"` or `investigation` questions still answer immediately while flagging missing bootstrap items.
+- **Zero Mandatory Model Config:** `jstack` defaults everywhere to **`inherit`** (your active ADE model) with zero required `~/.config/jstack/models.yaml`. Add optional `.jstack/models.yaml` or `JSTACK_MODEL_*` env vars only if you want custom tier overrides.
+- **No PSP or `verify-<app>` = Bootstrap first.** Already-present files are skipped idempotently. Pure read-only `"jstack help"` or `investigation` questions answer immediately while noting missing bootstrap items.
 
 ---
 
-## Editorial Architecture & Factory Briefs (Zero Local Server)
+## Unified Architecture & Factory Cockpit (Zero Local Server)
 
-Instead of noisy auto-generated file-count dumps or empty tables, [`system-atlas`](./skills/system-atlas/SKILL.md) pairs a read-only fact collector (`gather_facts.py`) with **agent-authored editorial single-HTML briefs**:
+Instead of noisy auto-generated file-count dumps or separate HTML dashboards that drift out of date, [`system-atlas`](./skills/system-atlas/SKILL.md) pairs a read-only fact collector (`gather_facts.py`) and JSON injector (`build_cockpit.py`) with **one unified single-HTML surface**:
 
-- **System Architecture & Playbook Sequence Diagrams ([`docs/system-architecture.md`](./docs/system-architecture.md)):** 4-layer architecture diagram, the 4 Human Interrupt Gates (`Gate 0` Bootstrap → `Gate 3` Irreversible Prod Actions), and 6 Mermaid sequence diagrams covering First-Use Bootstrap, Feature + Prototype, AI Shift-Left, Autonomous `SWARM` Factory Run, Incident + Bug Fix, and Progressive Security Audit.
-- **Interactive Visual System Map ([`docs/jstack-visual-explainer.html`](./docs/jstack-visual-explainer.html)):** Zero-server, offline-ready visual explainer of `jstack` as a whole (animated 7-stage factory loop with Gate 0–3 tour, live Execution-DAG Concurrency & Gantt Simulator, 4 visual lifecycle blueprints, interactive 23-skill / 24-playbook constellation graph, and interactive 4-layer Architecture & Playbook Sequence Diagram viewer).
-- **Per-Repo Architecture & Factory Brief (`docs/factory-cockpit.html`):** See the live brief for this repo at [`docs/factory-cockpit.html`](./docs/factory-cockpit.html). Open directly via `file://` to inspect how the system actually works (real flow diagrams & trade-offs), plain-English recent updates, active lints/suppressions & honest gaps, a 1-click Skill & Playbook Launcher, and a `localStorage`-persisted **2 AM Ownership Audit** with Reset/Clear. Updated on every PR (enforced in CI).
+- **System Architecture & Playbook Sequence Diagrams ([`docs/system-architecture.md`](./docs/system-architecture.md)):** 4-layer architecture diagram, the 4 Human Interrupt Gates (`Gate 0` Tiered Bootstrap → `Gate 3` Irreversible Prod Actions), and 6 Mermaid sequence diagrams covering Bootstrap, Feature + Prototype, AI Shift-Left, Autonomous `SWARM` Factory Run, Incident + Bug Fix, and Progressive Security Audit.
+- **Unified Factory Cockpit & Visual System Explainer ([`docs/factory-cockpit.html`](./docs/factory-cockpit.html)):** One zero-server, offline-ready `file://` Variant B 6-tab deck (`Factory Status`, `Architecture`, `Factory Loop`, `Checks & Lints`, `Skills & Ops`, `Prototypes`) combining live repo health, pan/zoom infrastructure topology, interactive 7-stage loop tour, Execution-DAG Gantt simulator, 4 production lifecycle blueprints, 23-skill/24-playbook constellation (with live `<=180L` line budgets), 4-layer architecture & 6 playbook sequence steppers, clickable Suggested Next-Check plan modals, and a `localStorage`-persisted **2 AM Ownership Audit** with Reset/Clear.
+- **Conflict-Free PR Notes (`docs/cockpit/pr-notes/*.json`):** Each PR appends one small JSON note instead of editing `docs/factory-cockpit.html` directly; post-merge trunk CI (`.github/workflows/refresh-cockpit.yml`) embeds live facts and PR notes automatically with zero parallel PR merge conflicts.
 - **Per-PR Interactive Review Surface (`.audit/pr-<slug>-review.html`, gitignored):** Replaces line-by-line boilerplate diff skimming with touched boundaries, executed proofs, screenshots, and `Accept / Shift Left / Block` assumption triage with 1-click verdict export.
 
 ---
 
 ## Quick Start
 
-1. **Bootstrap on first use (required):** Say *"Init jstack"*, *"Bootstrap jstack"*, *"Start jstack"*, or *"Install jstack"* in your repo. `jstack-mode` audits what exists, configures `~/.config/jstack/models.yaml`, and creates any missing mandatory artifacts (**PSP**, **`verify-<app>` + user-POV feature map**, `docs/system-context.md`, `docs/code-map.md`, `docs/factory-cockpit.html`, and `AGENTS.md` + CI PR gate) before regular delivery starts.
+1. **Bootstrap on first use (Lite or Full):** Run `node ~/src/jstack/scripts/init-repo.mjs --repo . --mode lite` (or `--mode full`) or say *"Init jstack"* / *"Bootstrap jstack"*. `jstack-mode` audits what exists and populates missing Gate 0 artifacts (**PSP**, **`verify-<app>`**, `AGENTS.md`, and for Full tier: feature maps, `docs/system-context.md`, `docs/code-map.md`, `docs/factory-cockpit.html`, and trunk sync CI).
 2. **Start any non-trivial task with [`jstack-mode`](./skills/jstack-mode/SKILL.md):**
    - Product strategy: *"Use `jstack-mode` to create or evolve our Product Strategy Philosophy."*
    - Feature triage: *"Use `jstack-mode` to triage this customer request against our PSP (including Tech Credit)."*
@@ -72,7 +70,7 @@ Instead of noisy auto-generated file-count dumps or empty tables, [`system-atlas
    - Prototype a fork: *"Use `jstack-mode` to prototype 3+ onboarding layouts as a single self-contained HTML file with persistent state."*
    - Spec + Execution DAG: *"Use `jstack-mode` to write an SDD vertical-slice PRD, visual Mermaid Execution DAG, `feature_list.json`, and holdout scenarios for billing."*
    - Post-deploy monitoring & incidents: *"Use `operate` to wire Sentry/CloudWatch/OTel instrumentation and poll production errors into an Incident Report."*
-   - Understand what the factory built: *"Use `system-atlas` to run `gather_facts.py` and author/update `docs/factory-cockpit.html` (or `.audit/pr-review.html`)."*
+   - Understand what the factory built: *"Use `system-atlas` to run `gather_facts.py` + `build_cockpit.py` and refresh `docs/factory-cockpit.html` (or `.audit/pr-review.html`)."*
    - Ephemeral cloud sandbox: *"Use `cloud-dev-env` to scaffold a cloud-agnostic Terraform CDE for AWS and GCP with Claude Code and Codex over SSH."*
 
 ---

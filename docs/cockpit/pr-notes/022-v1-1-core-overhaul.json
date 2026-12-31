@@ -1,0 +1,10 @@
+{
+  "pr": "#22",
+  "title": "Unified Variant B Factory Cockpit + Explainer, Conflict-Free Trunk Sync, Tiered Gate 0 & <=180L Skill Diet",
+  "date": "2026-12-31",
+  "strategy": "Aligned",
+  "changed": "docs/factory-cockpit.html, docs/cockpit/pr-notes/*, build_cockpit.py, scripts/init-repo.mjs, scripts/validate-jstack.mjs, 7 SKILL.md splits, text-scanner.js, .unslop-allowlist, refresh-cockpit.yml",
+  "checks": "SKILL.md <=180L cap + full manifest parity + repo-wide prose scan + build_cockpit --check + init-repo --self-test",
+  "sandbox": "Local CLI + CI",
+  "skills": "jstack-mode, system-atlas, unslop, verify"
+}

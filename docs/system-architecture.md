@@ -2,7 +2,7 @@
 
 > Architectural blueprint of `jshearin01/jstack`: how one portable flat skill tree orchestrates Product Management, Architecture, Engineering, Security, DevOps, and Production Ops across 7 coding agents (ADEs) with deterministic mechanical gates and zero vendor lock-in.
 >
-> Pair with [`system-context.md`](system-context.md) (runtime profile & scale), [`code-map.md`](code-map.md) (auto-generated module map), [`jstack-visual-explainer.html`](jstack-visual-explainer.html) (interactive zero-server visual system map & sequence diagrams), and [`factory-cockpit.html`](factory-cockpit.html) (live repo brief).
+> Pair with [`system-context.md`](system-context.md) (runtime profile & scale), [`code-map.md`](code-map.md) (auto-generated module map), and [`factory-cockpit.html`](factory-cockpit.html) (unified zero-server Factory Cockpit & interactive Visual System Explainer).
 
 ---
 
@@ -14,8 +14,8 @@
 flowchart TB
   subgraph L1["Layer 1: ADE Host & Portable Control Plane (7 ADEs)"]
     ADE["Coding Agent Host<br/>Antigravity · Claude Code · Cursor · Codex · OpenCode · Gemini CLI · Windsurf"]
-    ROUTER["jstack-mode Front Door<br/>SKILL.md · 31 Principles · 24 Playbooks · setup.md"]
-    SKILLS["23 Progressive-Disclosure Skills<br/>18 Core Factory + 5 Domain Specialists<br/>(SKILL.md routers + on-demand references/)"]
+    ROUTER["jstack-mode Front Door<br/>SKILL.md · 31 Principles · 24 Playbooks · Tiered Gate 0"]
+    SKILLS["23 Progressive-Disclosure Skills (all <=180L)<br/>18 Core Factory + 5 Domain Specialists<br/>(SKILL.md routers + on-demand references/)"]
     MANIFESTS["Synced Plugin Manifests & Rules<br/>plugin.json · .claude-plugin · .cursor-plugin · AGENTS.md"]
     ADE --> ROUTER
     ROUTER --> SKILLS
@@ -23,7 +23,7 @@ flowchart TB
   end
 
   subgraph L2["Layer 2: Execution-DAG Concurrency & Isolation Runtime"]
-    MAIN["Main Agent (Default Serial)<br/>Owns mental model, target code reading & production writes"]
+    MAIN["Main Agent (Default Serial · inherit model)<br/>Owns mental model, target code reading & production writes"]
     SCOUT["ROLE: SCOUT (Leaf, Zero Main-Repo Writes)<br/>ARENA CDE spikes · External research · Holdout QA · INTERROGATE"]
     SLICE["ROLE: SLICE-OWNER (Explicit Opt-In SWARM Only)<br/>Peer writer in isolated git worktree / CDE · Zero nested writers"]
     MAIN -->|"ARENA / Research / Non-author QA"| SCOUT
@@ -32,14 +32,14 @@ flowchart TB
   end
 
   subgraph L3["Layer 3: Mechanical Verification, Security & Telemetry Gates"]
-    VAL["Deterministic Repo & Code Gates<br/>validate-jstack.mjs · Linters · Typechecks · verify-&lt;app&gt;"]
-    SEC["Security & Anti-Slop Audits<br/>security-auditor (6 refs) · unslop · design_audit.py · css-audit.js"]
+    VAL["Deterministic Repo & Code Gates<br/>validate-jstack.mjs · audit-pipeline-locks.mjs · init-repo.mjs · verify-&lt;app&gt;"]
+    SEC["Security & Anti-Slop Audits<br/>security-auditor (6 refs) · unslop (.unslop-allowlist) · design_audit.py · css-audit.js"]
     OPS["Production Telemetry & Shift-Left Immunity<br/>operate (OTel/Sentry/CloudWatch/GCP/Datadog) -> compound"]
   end
 
-  subgraph L4["Layer 4: Comprehension Surfaces, Git & Delivery"]
-    ATLAS["system-atlas (gather_facts.py)<br/>docs/system-context.md · docs/code-map.md<br/>docs/factory-cockpit.html · .audit/pr-review.html"]
-    GIT["Git Worktrees, CAS Merge & Signed Releases<br/>range-diff · --match-head-commit · SHA Fence · SBOM/SLSA"]
+  subgraph L4["Layer 4: Unified Cockpit, Conflict-Free PR Notes & Cloud Delivery"]
+    ATLAS["system-atlas (gather_facts.py + build_cockpit.py)<br/>docs/system-context.md · docs/code-map.md<br/>Unified docs/factory-cockpit.html · docs/cockpit/pr-notes/"]
+    GIT["Git Worktrees, CAS Merge & Trunk Sync<br/>refresh-cockpit.yml · --match-head-commit · SHA Fence · SBOM/SLSA"]
     CDE["Ephemeral Cloud Dev Environments<br/>cloud-dev-env (Terraform/OpenTofu + Digital Twins + TTL)"]
   end
 
@@ -57,13 +57,13 @@ flowchart TB
 
 ### Core Architectural Properties
 
-1. **Single Flat `skills/` Source of Truth:** All 23 skills live under `skills/<name>/SKILL.md` with YAML `name:` matching the folder name and three synchronized plugin manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`). Capability tiers (`frontier-deep`, `frontier-fast`, `cross-vendor-panel`) resolve from `~/.config/jstack/models.yaml`—never hardcoded editor tool names or vendor model slugs.
-2. **Progressive Disclosure (`guard-the-context-window`):** Heavy skills (`implement`, `architect`, `security-auditor`, `operate`, `ux-design`, `system-atlas`, `verify`) keep `SKILL.md` lean (~100–160 lines) and load focused `references/*.md` files strictly when the active diff or tech stack requires them.
+1. **Single Flat `skills/` Source of Truth:** All 23 skills live under `skills/<name>/SKILL.md` (`<= 180` lines each, enforced mechanically) with YAML `name:` matching the folder name and three fully parity-checked manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`). Subagents default to `inherit` (active ADE model), with optional `.jstack/models.yaml` or `JSTACK_MODEL_*` env var overrides—never hardcoded editor tool names or vendor model slugs.
+2. **Progressive Disclosure (`guard-the-context-window`):** Every skill keeps `SKILL.md` at or below 180 lines (`validate-jstack.mjs` §1) and loads focused sibling `references/*.md` files strictly when the active diff or tech stack requires them.
 3. **Main-Agent-First Execution DAG (`worker.md`):**
    - **Main Agent (Default):** Reads target code directly, preserves hot context, and writes production code serially unless parallel lanes beat serial coordination overhead.
    - **`ROLE: SCOUT` (Default Subagent):** Strictly read-only on the main repo and strictly leaf (no child subagents). Used for noisy logs/external docs, disposable-CDE `ARENA` option bakeoffs, and non-author `HOLDOUT-SCENARIOS` / `INTERROGATE` proofs.
    - **`ROLE: SLICE-OWNER` (Explicit User Opt-In Only):** Runs in an isolated git worktree or ephemeral `cloud-dev-env` on disjoint files after the operator approves a Mermaid Execution DAG. Converges at a main-agent Join Barrier verified with `git range-diff`.
-4. **Zero-Server Comprehension Layer (`system-atlas`):** `gather_facts.py` extracts grounded repository facts and deterministically generates `docs/code-map.md`. Human briefs (`docs/factory-cockpit.html`, `docs/jstack-visual-explainer.html`, and gitignored `.audit/pr-<slug>-review.html`) open directly via `file://` with zero local server, `localStorage` persistence + Reset/Clear, and CI UI/CSS enforcement.
+4. **Single Unified Comprehension Surface (`system-atlas`):** `gather_facts.py` extracts grounded repository facts and generates `docs/code-map.md`. `build_cockpit.py` injects live counts and conflict-free append-only `docs/cockpit/pr-notes/*.json` directly into one unified zero-server `docs/factory-cockpit.html` (combining the live Factory Cockpit and interactive Visual System Explainer with zero dual-doc drift). Post-merge `.github/workflows/refresh-cockpit.yml` refreshes trunk automatically.
 
 ---
 
@@ -73,50 +73,49 @@ Every playbook enforces four non-negotiable gates so agents stay autonomous on r
 
 | Gate | Trigger | Required Before Proceeding | Mechanical Enforcer |
 |---|---|---|---|
-| **Gate 0: First-Use Repo Bootstrap** | `install/init/bootstrap/start jstack` OR any repo missing PSP or `verify-*` harness + feature map | Run [`skills/jstack-mode/references/setup.md`](../skills/jstack-mode/references/setup.md): create PSP (`docs/psp/` or `PSP.md`), `verify-<app>` + user-POV feature map, `docs/system-context.md`, `docs/code-map.md`, `docs/factory-cockpit.html`, and `AGENTS.md` + PR cockpit CI gate | [`scripts/validate-jstack.mjs`](../scripts/validate-jstack.mjs) (§4) |
-| **Gate 1: Pre-Implementation Approval** | Any feature, UI change, refactor, scaffold, or schema migration | Explicit human approval of a **final single-HTML prototype** (≥3 variants) OR **final design/spec document** (+ optional Writer `SWARM` opt-in). Trivial 1-file bug fixes/typos may proceed after reproducing root cause | [`scripts/validate-jstack.mjs`](../scripts/validate-jstack.mjs) (§4) |
-| **Gate 2: Human Merge & Release** | Ready PR or versioned release cut | All local + CI checks green (including mandatory `docs/factory-cockpit.html` update), Per-PR Review Surface generated, then pause for explicit merge/release sign-off | [`AGENTS.md`](../AGENTS.md) + [`.github/workflows/validate.yml`](../.github/workflows/validate.yml) |
-| **Gate 3: Irreversible Production Writes** | Prod rollback, traffic shift, force-push, data delete, billing/security policy change | Explicit human authorization + monotonic SHA ancestry fence (`merge-and-deploy-safety.md`) | [`skills/jstack-mode/references/merge-and-deploy-safety.md`](../skills/jstack-mode/references/merge-and-deploy-safety.md) |
+| **Gate 0: Tiered Repo Bootstrap (Lite / Full)** | `install/init/bootstrap/start jstack` OR any repo missing PSP or `verify-*` harness | Run `scripts/init-repo.mjs --mode lite\|full` + [`skills/jstack-mode/references/setup.md`](../skills/jstack-mode/references/setup.md). **Lite** (PSP + `AGENTS.md` + smoke `verify-<app>`) unblocks regular coding; **Full** adds feature maps, context/code maps, unified `docs/factory-cockpit.html`, and trunk sync CI | [`scripts/validate-jstack.mjs`](../scripts/validate-jstack.mjs) (§4) + [`scripts/init-repo.mjs`](../scripts/init-repo.mjs) |
+| **Gate 1: Pre-Implementation Approval** | Any feature, UI change, refactor, scaffold, or schema migration | Explicit human approval of a **final single-HTML prototype** (≥3 variants) OR **final design/spec document** (+ optional Writer `SWARM` opt-in). Trivial 1-file bug fixes/typos may proceed after reproducing root cause | [`skills/jstack-mode/SKILL.md`](../skills/jstack-mode/SKILL.md) |
+| **Gate 2: Human Merge & Release** | Ready PR or versioned release cut | All local + CI checks green (`validate.yml`), conflict-free `docs/cockpit/pr-notes/<slug>.json` appended, Per-PR Review Surface generated when non-trivial, then pause for explicit merge/release sign-off | [`AGENTS.md`](../AGENTS.md) + [`.github/workflows/validate.yml`](../.github/workflows/validate.yml) |
+| **Gate 3: Irreversible Production Writes** | Prod rollback, traffic shift, force-push, data delete, billing/security policy change | Explicit human authorization + monotonic SHA ancestry fence (`merge-and-deploy-safety.md`) | [`scripts/audit-pipeline-locks.mjs`](../scripts/audit-pipeline-locks.mjs) + [`merge-and-deploy-safety.md`](../skills/jstack-mode/references/merge-and-deploy-safety.md) |
 
 ---
 
 ## 3. Playbook Sequence Diagrams
 
-### 3.1 First-Use Bootstrap (`install / init / bootstrap / start jstack` or Unbootstrapped Repo)
+### 3.1 Tiered First-Use Bootstrap (`install / init / bootstrap / start jstack` or Unbootstrapped Repo)
 
-Triggered automatically on first use or whenever a repo lacks a PSP or `verify-<app>` harness + user-POV feature map. Blocks regular `jstack` delivery playbooks until mandatory prerequisites exist.
+Triggered automatically on first use or whenever a repo lacks a PSP or `verify-<app>` harness. Runs `scripts/init-repo.mjs` deterministically first, then completes missing Lite or Full prerequisites.
 
 ```mermaid
 sequenceDiagram
   autonumber
   actor Op as Operator
   participant JM as jstack-mode (setup.md)
+  participant CLI as scripts/init-repo.mjs
   participant PSP as product-strategy-philosophy
-  participant VER as verify (CREATE-HARNESS)
   participant ATL as system-atlas
   participant REPO as Target Repo & CI
 
   Op->>JM: "Init / install / bootstrap / start jstack" (or first task)
-  JM->>REPO: Audit PSP, verify-*/features, context/code maps, cockpit, AGENTS.md
-  JM->>Op: Present/Missing checklist + configure ~/.config/jstack/models.yaml
+  JM->>CLI: Run init-repo.mjs --repo . --mode lite|full (idempotent)
+  CLI->>REPO: Scaffold missing Gate 0 files (skip existing)
+  JM->>Op: Confirm Lite vs Full tier (model defaults to active ADE inherit)
 
-  alt Missing PSP (docs/psp/ or PSP.md)
+  alt Missing or draft PSP (docs/psp/ or PSP.md)
     JM->>PSP: Run CREATE mode
     PSP->>Op: Propose North Star, Anti-Goals, Even-Overs & Taste Bars
     Op-->>PSP: Approve PSP (Gate 0)
     PSP->>REPO: Write docs/psp/ or PSP.md
   end
 
-  alt Missing verify-<app> + User-POV Feature Map
-    JM->>VER: Run CREATE-HARNESS mode
-    VER->>REPO: Interview codebase -> generate verify-<app>/SKILL.md + features/README.md
-    VER->>REPO: Prove cold-start (Launch -> Doctor -> Drive -> Cleanup -> Evidence)
-    Note over VER,REPO: Empty greenfield repos defer verify-<app> strictly to Slice 0 scaffold
+  JM->>REPO: Run verify-<app> doctor.sh (and build 3-5 feature maps in Full tier)
+
+  alt Full Tier (factory-run / repo-hardening)
+    JM->>ATL: Run gather_facts.py --mode codemap + build_cockpit.py
+    ATL->>REPO: Write docs/system-context.md, docs/code-map.md, unified docs/factory-cockpit.html
+    JM->>REPO: Wire SHA-pinned validate.yml + post-merge refresh-cockpit.yml
   end
 
-  JM->>ATL: Run CONTEXT-MAP + BRIEF + VISUAL-EXPLAINER
-  ATL->>REPO: Write docs/system-context.md, docs/code-map.md, docs/factory-cockpit.html
-  JM->>REPO: Write concise AGENTS.md (always-use-jstack) + PR cockpit CI workflow
   JM-->>Op: Bootstrap Exit Gate passed -> ready for jstack playbooks
 ```
 
@@ -285,9 +284,9 @@ sequenceDiagram
 
 ## 4. Related Architecture & Reference Docs
 
-- **Interactive Visual Map & Sequence Diagrams:** [`docs/jstack-visual-explainer.html`](jstack-visual-explainer.html) *(zero-server single HTML)*
-- **Live Repo Factory Cockpit:** [`docs/factory-cockpit.html`](factory-cockpit.html) *(updated on every PR)*
+- **Unified Factory Cockpit & Visual System Explainer:** [`docs/factory-cockpit.html`](factory-cockpit.html) *(zero-server single HTML, synced by `build_cockpit.py` from `docs/cockpit/pr-notes/*.json`)*
 - **Runtime Profile & Invariants:** [`docs/system-context.md`](system-context.md)
 - **Auto-Generated Module & Symbol Map:** [`docs/code-map.md`](code-map.md)
+- **Gate 0 Scaffolder CLI:** [`scripts/init-repo.mjs`](../scripts/init-repo.mjs)
 - **Multi-ADE Capability Matrix:** [`docs/harness/README.md`](harness/README.md)
 - **Product Strategy Philosophy:** [`PSP.md`](../PSP.md)

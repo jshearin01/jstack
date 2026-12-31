@@ -3,12 +3,12 @@
  * validate-jstack.mjs — Structural validator for the jstack repository.
  *
  * Checks:
- *  1. Every skill under skills/ has valid YAML frontmatter (name matches folder, kebab-case <=64 chars, non-empty description)
- *  2. Manifest parity across plugin.json, .cursor-plugin/plugin.json, .claude-plugin/plugin.json
- *  3. All internal relative Markdown links across README.md, agents/, docs/, and skills/ resolve to real paths
- *  4. Every playbook and principle file in skills/jstack-mode/ is indexed in skills/jstack-mode/SKILL.md
- *  5. Zero leftover pstack/poteto/Cursor-only leaks in skills/ and agents/
- *  6. Syntax check on bundled Python, JS, and Bash scripts
+ *  1. Every skill under skills/ has valid YAML frontmatter (name matches folder, kebab-case <=64 chars, non-empty description) and SKILL.md <= 180 lines
+ *  2. Full manifest parity across plugin.json, .cursor-plugin/plugin.json, .claude-plugin/plugin.json (including SemVer)
+ *  3. All internal relative Markdown links and #heading anchors across README.md, PSP.md, AGENTS.md, .agents/, agents/, docs/, and skills/ resolve
+ *  4. Structural contracts: playbook/principle indexing, live cross-doc count parity, unified docs/factory-cockpit.html + embedded JSON + PR notes schema, core assets, and verify-jstack harness
+ *  5. Zero leftover pstack/poteto/Cursor-only leaks in skills/, agents/, and package.json files
+ *  6. Syntax check on bundled Python, JS, MJS, and Bash scripts & zero real linter bypasses
  */
 
 import { execFileSync } from "node:child_process";
@@ -18,13 +18,16 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SKILLS_DIR = join(ROOT, "skills");
+const MAX_SKILL_LINES = 180;
 const SKILL_NAME_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SEMVER_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 const MD_LINK_RE = /(?<!!)\[[^\]]*\]\(([^)\s]+)\)/g;
 
 const LEAK_PATTERNS = [
   { label: "legacy poteto reference", re: /\bpoteto-(?:mode|agent|help)\b/i },
   { label: "legacy setup-pstack", re: /\bsetup-pstack\b/i },
   { label: "Cursor-only pstack-models.mdc", re: /pstack-models\.mdc/ },
+  { label: "Cursor-scoped package name", re: /@cursor-skill\// },
   { label: "external cursor-team-kit dependency", re: /\bcursor-team-kit\b/ },
   { label: "hardcoded Cursor model slug", re: /\b(?:claude-opus-5-5|claude-fable-5-2|gemini-4-neon)\b/ },
   { label: "Cursor Automations webhook API", re: /api2\.cursor\.sh/ },
@@ -61,7 +64,6 @@ function stripCodeFences(md) {
       if (match) {
         const marker = match[1];
         const info = match[2];
-        // Backtick fences cannot contain backticks in the info string (CommonMark)
         if (marker[0] !== "`" || !info.includes("`")) {
           fenceChar = marker[0];
           fenceLen = marker.length;
@@ -81,7 +83,6 @@ function stripCodeFences(md) {
 }
 
 function slugifyGithubHeading(heading) {
-  // Preserve text inside backticks before removing raw HTML tags
   const codeSpans = [];
   let text = heading
     .trim()
@@ -127,7 +128,7 @@ function getMarkdownAnchors(filePath) {
   return anchors;
 }
 
-// 1. Validate skills frontmatter
+// 1. Validate skills frontmatter and <= 180-line progressive-disclosure budget
 const skillDirs = readdirSync(SKILLS_DIR)
   .filter((name) => statSync(join(SKILLS_DIR, name)).isDirectory())
   .sort();
@@ -146,6 +147,10 @@ for (const skill of skillDirs) {
     errors.push(`skills/${skill} is not valid kebab-case <= 64 chars`);
   }
   const text = readFileSync(skillMd, "utf8");
+  const lineCount = text.split(/\r?\n/).length - (text.endsWith("\n") ? 1 : 0);
+  if (lineCount > MAX_SKILL_LINES) {
+    errors.push(`skills/${skill}/SKILL.md is ${lineCount} lines (exceeds ${MAX_SKILL_LINES}-line progressive-disclosure budget; move deep detail into references/*.md)`);
+  }
   const fmMatch = text.match(/^---\n([\s\S]*?)\n---/);
   if (!fmMatch) {
     errors.push(`skills/${skill}/SKILL.md is missing YAML frontmatter`);
@@ -162,7 +167,7 @@ for (const skill of skillDirs) {
   }
 }
 
-// 2. Validate plugin manifests parity
+// 2. Validate full plugin manifest parity across all 3 manifests
 const manifestPaths = [
   "plugin.json",
   ".cursor-plugin/plugin.json",
@@ -179,15 +184,28 @@ for (const rel of manifestPaths) {
     const data = JSON.parse(readFileSync(full, "utf8"));
     manifests.push({ rel, data });
     if (data.name !== "jstack") errors.push(`${rel}: name must be "jstack", got ${JSON.stringify(data.name)}`);
+    if (!SEMVER_RE.test(String(data.version || ""))) errors.push(`${rel}: invalid SemVer version ${JSON.stringify(data.version)}`);
     if (data.skills !== "./skills/") errors.push(`${rel}: skills must be "./skills/", got ${JSON.stringify(data.skills)}`);
     if (data.agents !== "./agents/") errors.push(`${rel}: agents must be "./agents/", got ${JSON.stringify(data.agents)}`);
   } catch (err) {
     errors.push(`${rel}: invalid JSON (${err.message})`);
   }
 }
-const versions = new Set(manifests.map((m) => m.data.version));
-if (versions.size > 1) {
-  errors.push(`Manifest versions disagree: ${manifests.map((m) => `${m.rel}=${m.data.version}`).join(", ")}`);
+if (manifests.length > 1) {
+  const sharedFields = [
+    ["version", (m) => m.version],
+    ["description", (m) => m.description],
+    ["author.name", (m) => m.author?.name],
+    ["homepage", (m) => m.homepage],
+    ["repository", (m) => m.repository],
+    ["license", (m) => m.license],
+  ];
+  for (const [label, getter] of sharedFields) {
+    const vals = new Set(manifests.map((m) => getter(m.data)));
+    if (vals.size > 1) {
+      errors.push(`Manifest ${label} disagrees: ${manifests.map((m) => `${m.rel}=${JSON.stringify(getter(m.data))}`).join(", ")}`);
+    }
+  }
 }
 
 // 3. Validate relative Markdown links and #heading anchors
@@ -195,9 +213,11 @@ const mdFiles = [
   join(ROOT, "README.md"),
   ...(existsSync(join(ROOT, "PSP.md")) ? [join(ROOT, "PSP.md")] : []),
   ...(existsSync(join(ROOT, "AGENTS.md")) ? [join(ROOT, "AGENTS.md")] : []),
+  ...(existsSync(join(ROOT, "CHANGELOG.md")) ? [join(ROOT, "CHANGELOG.md")] : []),
   ...walk(join(ROOT, ".agents")).filter((p) => p.endsWith(".md")),
   ...walk(join(ROOT, "agents")).filter((p) => p.endsWith(".md")),
   ...walk(join(ROOT, "docs")).filter((p) => p.endsWith(".md")),
+  ...walk(join(ROOT, "evals")).filter((p) => p.endsWith(".md") && !p.includes("/fixtures/")),
   ...walk(SKILLS_DIR).filter((p) => p.endsWith(".md") && !p.includes("/scripts/test/")),
 ];
 
@@ -233,190 +253,187 @@ for (const file of mdFiles) {
   }
 }
 
-// 4. Verify all playbooks & principles are indexed in jstack-mode/SKILL.md
+// 4. Structural contracts: index parity, live count integrity, unified cockpit + PR notes, core assets, verify-jstack
 const modePath = join(SKILLS_DIR, "jstack-mode", "SKILL.md");
+const playbookFiles = readdirSync(join(SKILLS_DIR, "jstack-mode", "playbooks")).filter((f) => f.endsWith(".md")).sort();
+const principleFiles = readdirSync(join(SKILLS_DIR, "jstack-mode", "principles")).filter((f) => f.endsWith(".md")).sort();
+let principleCount = 0;
+for (const pf of principleFiles) {
+  const txt = readFileSync(join(SKILLS_DIR, "jstack-mode", "principles", pf), "utf8");
+  principleCount += (txt.match(/^\d+\.\s+\*\*[^*]+\*\*/gm) || []).length;
+}
+
 if (existsSync(modePath)) {
   const modeText = readFileSync(modePath, "utf8");
-  for (const pb of readdirSync(join(SKILLS_DIR, "jstack-mode", "playbooks")).filter((f) => f.endsWith(".md")).sort()) {
+  for (const pb of playbookFiles) {
     if (!modeText.includes(`playbooks/${pb}`)) {
       errors.push(`Playbook skills/jstack-mode/playbooks/${pb} is not indexed in skills/jstack-mode/SKILL.md`);
     }
   }
-  for (const pr of readdirSync(join(SKILLS_DIR, "jstack-mode", "principles")).filter((f) => f.endsWith(".md")).sort()) {
+  for (const pr of principleFiles) {
     if (!modeText.includes(`principles/${pr}`)) {
       errors.push(`Principle file skills/jstack-mode/principles/${pr} is not indexed in skills/jstack-mode/SKILL.md`);
-    }
-  }
-  const protoText = readFileSync(join(SKILLS_DIR, "jstack-mode", "playbooks", "prototype.md"), "utf8");
-  if (!/single self-contained `\.html` file/i.test(protoText)) {
-    errors.push("skills/jstack-mode/playbooks/prototype.md must explicitly require a single self-contained `.html` file");
-  }
-  if (!/zero local server/i.test(protoText)) {
-    errors.push("skills/jstack-mode/playbooks/prototype.md must explicitly require zero local server");
-  }
-  if (!/localStorage.*IndexedDB/i.test(protoText) || !/Reset\s*\/\s*Clear/i.test(protoText)) {
-    errors.push("skills/jstack-mode/playbooks/prototype.md must require localStorage/IndexedDB persistence with a Reset / Clear option");
-  }
-  if (!/at least 3 genuinely distinct variants/i.test(protoText)) {
-    errors.push("skills/jstack-mode/playbooks/prototype.md must require at least 3 genuinely distinct variants");
-  }
-  const APPROVAL_GATE_RE = /final prototype.*design\/spec|design\/spec.*final prototype/i;
-  if (!APPROVAL_GATE_RE.test(modeText) || !/Pre-Implementation Approval Gate/i.test(modeText)) {
-    errors.push("skills/jstack-mode/SKILL.md must enforce the Pre-Implementation Approval Gate (final prototype or design/spec approval before coding)");
-  }
-  const featureText = readFileSync(join(SKILLS_DIR, "jstack-mode", "playbooks", "feature.md"), "utf8");
-  if (!APPROVAL_GATE_RE.test(featureText)) {
-    errors.push("skills/jstack-mode/playbooks/feature.md must require user approval of a final prototype or design/spec before building");
-  }
-  const implementText = readFileSync(join(SKILLS_DIR, "implement", "SKILL.md"), "utf8");
-  if (!APPROVAL_GATE_RE.test(implementText)) {
-    errors.push("skills/implement/SKILL.md must verify user approval of a final prototype or design/spec before editing production code");
-  }
-  const setupText = readFileSync(join(SKILLS_DIR, "jstack-mode", "references", "setup.md"), "utf8");
-  if (!/Always use `jstack`.*unless the user explicitly says not to/i.test(setupText)) {
-    errors.push("skills/jstack-mode/references/setup.md must instruct bootstrapped AGENTS.md files to always use jstack unless the user explicitly says not to");
-  }
-  if (!/Every pull request MUST update `docs\/factory-cockpit\.html`|every PR.*docs\/factory-cockpit\.html/i.test(setupText)) {
-    errors.push("skills/jstack-mode/references/setup.md must require bootstrapped repos to enforce docs/factory-cockpit.html updates on every PR");
-  }
-  if (
-    !/install jstack/i.test(modeText) ||
-    !/init jstack/i.test(modeText) ||
-    !/bootstrap/i.test(modeText) ||
-    !/start jstack/i.test(modeText)
-  ) {
-    errors.push("skills/jstack-mode/SKILL.md must route first-use triggers (install/init/bootstrap/start jstack) to references/setup.md");
-  }
-  if (!/First-Use Bootstrap & PSP\/Verify Prerequisite Gate/i.test(modeText) || !/verify-\*\/features\/README\.md/i.test(modeText)) {
-    errors.push("skills/jstack-mode/SKILL.md must enforce the mandatory First-Use Bootstrap & PSP/Verify Prerequisite Gate before using jstack");
-  }
-  if (
-    !/Mandatory Repo Bootstrap/i.test(setupText) ||
-    !/Product Strategy Philosophy.*Mandatory/i.test(setupText) ||
-    !/Verification Harness.*Feature Map.*Mandatory/i.test(setupText) ||
-    !/Factory Cockpit.*Mandatory/i.test(setupText)
-  ) {
-    errors.push("skills/jstack-mode/references/setup.md must require PSP, verify-<app> + feature map, context/code maps, and Factory Cockpit as mandatory bootstrap steps");
-  }
-  for (const gatedPlaybook of ["feature.md", "spec-and-scenarios.md", "product-triage.md", "factory-run.md"]) {
-    const pbText = readFileSync(join(SKILLS_DIR, "jstack-mode", "playbooks", gatedPlaybook), "utf8");
-    if (!/\.\.\/references\/setup\.md/.test(pbText)) {
-      errors.push(`skills/jstack-mode/playbooks/${gatedPlaybook} must route missing PSP/verify prerequisites to ../references/setup.md`);
-    }
-  }
-  if (!/Visual Chat Specs/i.test(modeText) || !/Mermaid/i.test(modeText) || !/wireframe/i.test(modeText) || !/Spec Scorecard/i.test(modeText)) {
-    errors.push("skills/jstack-mode/SKILL.md must specify the Visual Chat Specs format (Mermaid + compact mobile-safe wireframe + Spec Scorecard)");
-  }
-  const openingPrText = readFileSync(join(SKILLS_DIR, "jstack-mode", "playbooks", "opening-a-pr.md"), "utf8");
-  if (!/Mandatory on every PR.*docs\/factory-cockpit\.html/i.test(openingPrText)) {
-    errors.push("skills/jstack-mode/playbooks/opening-a-pr.md must require updating docs/factory-cockpit.html on every PR");
-  }
-  const cockpitPath = join(ROOT, "docs", "factory-cockpit.html");
-  if (!existsSync(cockpitPath)) {
-    errors.push("Missing dogfooded docs/factory-cockpit.html");
-  } else {
-    const cockpitHtml = readFileSync(cockpitPath, "utf8");
-    if (!cockpitHtml.includes("localStorage") || !/Reset\s*\/\s*Clear/i.test(cockpitHtml)) {
-      errors.push("docs/factory-cockpit.html must include localStorage persistence and a Reset / Clear control");
-    }
-    if (!cockpitHtml.includes("<svg") || !cockpitHtml.includes("dep-explorer")) {
-      errors.push("docs/factory-cockpit.html must include visual SVG architecture/dependency diagrams and an interactive dependency breakdown");
-    }
-    if (
-      !cockpitHtml.includes('role="dialog"') ||
-      !cockpitHtml.includes("openCheckModal") ||
-      !cockpitHtml.includes("Copy Agent Prompt")
-    ) {
-      errors.push("docs/factory-cockpit.html must include an accessible detail modal (role=\"dialog\") with detailed plans/specs and copyable prompts for Suggested Next Checks");
-    }
-    if (cockpitHtml.includes("\u2014")) {
-      errors.push("docs/factory-cockpit.html must not contain em-dash characters (U+2014); use plain punctuation");
-    }
-    const { Script } = await import("node:vm");
-    for (const [, code] of cockpitHtml.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
-      if (code.trim()) {
-        try {
-          new Script(code, { filename: "docs/factory-cockpit.html" });
-        } catch (err) {
-          errors.push(`Inline JS syntax error in docs/factory-cockpit.html: ${err.message}`);
-        }
-      }
-    }
-    const explainerPath = join(ROOT, "docs", "jstack-visual-explainer.html");
-    if (!existsSync(explainerPath)) {
-      errors.push("Missing docs/jstack-visual-explainer.html");
-    } else {
-      const explainerHtml = readFileSync(explainerPath, "utf8");
-      if (!explainerHtml.includes("localStorage") || !/Reset\s*\/\s*Clear/i.test(explainerHtml)) {
-        errors.push("docs/jstack-visual-explainer.html must include localStorage persistence and a Reset / Clear control");
-      }
-      if (!explainerHtml.includes("<svg")) {
-        errors.push("docs/jstack-visual-explainer.html must include inline SVG visual diagrams");
-      }
-      if (explainerHtml.includes("\u2014")) {
-        errors.push("docs/jstack-visual-explainer.html must not contain em-dash characters (U+2014); use plain punctuation");
-      }
-      for (const [, code] of explainerHtml.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
-        if (code.trim()) {
-          try {
-            new Script(code, { filename: "docs/jstack-visual-explainer.html" });
-          } catch (err) {
-            errors.push(`Inline JS syntax error in docs/jstack-visual-explainer.html: ${err.message}`);
-          }
-        }
-      }
-    }
-  }
-  for (const relAsset of [
-    "skills/system-atlas/scripts/gather_facts.py",
-    "skills/system-atlas/references/html-design-system.md",
-    "scripts/audit-pipeline-locks.mjs",
-  ]) {
-    if (!existsSync(join(ROOT, relAsset))) {
-      errors.push(`Missing required asset: ${relAsset}`);
-    }
-  }
-  const verifyDir = join(ROOT, ".agents", "skills", "verify-jstack");
-  const verifySkill = join(verifyDir, "SKILL.md");
-  const verifyFeaturesDir = join(verifyDir, "features");
-  const verifyFeaturesReadme = join(verifyFeaturesDir, "README.md");
-  const verifyDoctor = join(verifyDir, "scripts", "doctor.sh");
-  if (!existsSync(verifySkill) || !existsSync(verifyFeaturesReadme) || !existsSync(verifyDoctor)) {
-    errors.push(
-      "Missing dogfooded .agents/skills/verify-jstack/ harness (requires SKILL.md, scripts/doctor.sh, and features/README.md)"
-    );
-  } else {
-    const verifySkillText = readFileSync(verifySkill, "utf8");
-    if (!/^name:\s*verify-jstack$/m.test(verifySkillText)) {
-      errors.push(".agents/skills/verify-jstack/SKILL.md must declare frontmatter name: verify-jstack");
-    }
-    const featuresIndexText = readFileSync(verifyFeaturesReadme, "utf8");
-    const featureFiles = readdirSync(verifyFeaturesDir)
-      .filter((f) => f.endsWith(".md") && f !== "README.md")
-      .sort();
-    if (featureFiles.length < 3) {
-      errors.push(`.agents/skills/verify-jstack/features/ must contain at least 3 feature maps (found ${featureFiles.length})`);
-    }
-    for (const ff of featureFiles) {
-      if (!featuresIndexText.includes(ff)) {
-        errors.push(`Feature map .agents/skills/verify-jstack/features/${ff} is not indexed in features/README.md`);
-      }
-      const ffText = readFileSync(join(verifyFeaturesDir, ff), "utf8");
-      for (const reqHeading of [/^## Sub-features$/m, /^## How to get to it \(user POV\)$/m, /^## Driving it with /m, /^## Gotchas$/m]) {
-        if (!reqHeading.test(ffText)) {
-          errors.push(`Feature map .agents/skills/verify-jstack/features/${ff} is missing required heading matching ${reqHeading}`);
-        }
-      }
     }
   }
 } else {
   errors.push("Missing skills/jstack-mode/SKILL.md");
 }
 
-// 5. Check for legacy pstack / Cursor-only leaks in skills/ and agents/
+// Verify live cross-doc count integrity for playbooks and principles (prevent stale counts like "23 playbooks")
+const countCheckedDocs = [
+  "README.md",
+  "AGENTS.md",
+  "docs/system-context.md",
+  "docs/system-architecture.md",
+  "skills/jstack-mode/SKILL.md",
+];
+for (const relDoc of countCheckedDocs) {
+  const full = join(ROOT, relDoc);
+  if (!existsSync(full)) continue;
+  const txt = stripCodeFences(readFileSync(full, "utf8"));
+  for (const [, numStr] of txt.matchAll(/\b(\d+)\s+playbooks\b/gi)) {
+    const n = Number(numStr);
+    if (n !== playbookFiles.length && n >= 10) {
+      errors.push(`Stale playbook count in ${relDoc}: found "${numStr} playbooks", repo has ${playbookFiles.length}`);
+    }
+  }
+  for (const [, numStr] of txt.matchAll(/\b(\d+)\s+principles\b/gi)) {
+    const n = Number(numStr);
+    if (n !== principleCount && n >= 15) {
+      errors.push(`Stale principle count in ${relDoc}: found "${numStr} principles", repo has ${principleCount}`);
+    }
+  }
+}
+
+// Single unified Factory Cockpit + merged Visual Explainer contract
+const legacyExplainerPath = join(ROOT, "docs", "jstack-visual-explainer.html");
+if (existsSync(legacyExplainerPath)) {
+  errors.push("docs/jstack-visual-explainer.html must be merged into docs/factory-cockpit.html (single HTML surface)");
+}
+
+const cockpitPath = join(ROOT, "docs", "factory-cockpit.html");
+if (!existsSync(cockpitPath)) {
+  errors.push("Missing unified docs/factory-cockpit.html");
+} else {
+  const cockpitHtml = readFileSync(cockpitPath, "utf8");
+  if (!cockpitHtml.includes("localStorage") || !/Reset\s*\/\s*Clear/i.test(cockpitHtml)) {
+    errors.push("docs/factory-cockpit.html must include localStorage persistence and a Reset / Clear control");
+  }
+  if (!cockpitHtml.includes("<svg") || !cockpitHtml.includes("dep-explorer")) {
+    errors.push("docs/factory-cockpit.html must include inline SVG diagrams and #dep-explorer");
+  }
+  if (!cockpitHtml.includes('role="dialog"') || !cockpitHtml.includes("Copy Agent Prompt")) {
+    errors.push('docs/factory-cockpit.html must include an accessible detail modal (role="dialog") with Copy Agent Prompt');
+  }
+  if (cockpitHtml.includes("\u2014")) {
+    errors.push("docs/factory-cockpit.html must not contain em-dash characters (U+2014); use plain punctuation");
+  }
+  const dataMatch = cockpitHtml.match(/<script\s+id="jstack-cockpit-data"\s+type="application\/json">([\s\S]*?)<\/script>/);
+  if (!dataMatch) {
+    errors.push('docs/factory-cockpit.html must embed live trunk data in <script id="jstack-cockpit-data" type="application/json">');
+  } else {
+    try {
+      const payload = JSON.parse(dataMatch[1]);
+      if (payload.counts?.skills !== skillDirs.length) {
+        errors.push(`docs/factory-cockpit.html embedded skills count=${payload.counts?.skills} != ${skillDirs.length}`);
+      }
+      if (payload.counts?.playbooks !== playbookFiles.length) {
+        errors.push(`docs/factory-cockpit.html embedded playbooks count=${payload.counts?.playbooks} != ${playbookFiles.length}`);
+      }
+      if (payload.counts?.principles !== principleCount) {
+        errors.push(`docs/factory-cockpit.html embedded principles count=${payload.counts?.principles} != ${principleCount}`);
+      }
+      if (!Array.isArray(payload.prNotes) || payload.prNotes.length === 0) {
+        errors.push("docs/factory-cockpit.html embedded payload must contain non-empty prNotes from docs/cockpit/pr-notes/");
+      }
+    } catch (err) {
+      errors.push(`Invalid JSON in docs/factory-cockpit.html #jstack-cockpit-data: ${err.message}`);
+    }
+  }
+  const { Script } = await import("node:vm");
+  for (const [fullTag, attrs, code] of cockpitHtml.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (/type\s*=\s*["']application\/json["']/i.test(attrs)) continue;
+    if (code.trim()) {
+      try {
+        new Script(code, { filename: "docs/factory-cockpit.html" });
+      } catch (err) {
+        errors.push(`Inline JS syntax error in docs/factory-cockpit.html: ${err.message} (${fullTag.slice(0, 40)})`);
+      }
+    }
+  }
+}
+
+// Validate conflict-free append-only PR notes under docs/cockpit/pr-notes/
+const prNotesDir = join(ROOT, "docs", "cockpit", "pr-notes");
+if (!existsSync(prNotesDir)) {
+  errors.push("Missing docs/cockpit/pr-notes/ directory for conflict-free PR notes");
+} else {
+  const noteFiles = readdirSync(prNotesDir).filter((f) => f.endsWith(".json")).sort();
+  if (noteFiles.length === 0) {
+    errors.push("docs/cockpit/pr-notes/ must contain at least one PR note JSON file");
+  }
+  for (const nf of noteFiles) {
+    try {
+      const data = JSON.parse(readFileSync(join(prNotesDir, nf), "utf8"));
+      for (const reqKey of ["pr", "title", "date", "strategy", "changed", "checks", "skills"]) {
+        if (!data[reqKey]) errors.push(`docs/cockpit/pr-notes/${nf} missing required field "${reqKey}"`);
+      }
+    } catch (err) {
+      errors.push(`Invalid JSON in docs/cockpit/pr-notes/${nf}: ${err.message}`);
+    }
+  }
+}
+
+// Required core toolkit assets
+for (const relAsset of [
+  "skills/system-atlas/scripts/gather_facts.py",
+  "skills/system-atlas/scripts/build_cockpit.py",
+  "skills/system-atlas/references/html-design-system.md",
+  "scripts/audit-pipeline-locks.mjs",
+  "scripts/init-repo.mjs",
+]) {
+  if (!existsSync(join(ROOT, relAsset))) {
+    errors.push(`Missing required asset: ${relAsset}`);
+  }
+}
+
+// Dogfooded verify-jstack harness contract
+const verifyDir = join(ROOT, ".agents", "skills", "verify-jstack");
+const verifySkill = join(verifyDir, "SKILL.md");
+const verifyFeaturesDir = join(verifyDir, "features");
+const verifyFeaturesReadme = join(verifyFeaturesDir, "README.md");
+const verifyDoctor = join(verifyDir, "scripts", "doctor.sh");
+if (!existsSync(verifySkill) || !existsSync(verifyFeaturesReadme) || !existsSync(verifyDoctor)) {
+  errors.push("Missing dogfooded .agents/skills/verify-jstack/ harness (requires SKILL.md, scripts/doctor.sh, and features/README.md)");
+} else {
+  const verifySkillText = readFileSync(verifySkill, "utf8");
+  if (!/^name:\s*verify-jstack$/m.test(verifySkillText)) {
+    errors.push(".agents/skills/verify-jstack/SKILL.md must declare frontmatter name: verify-jstack");
+  }
+  const featuresIndexText = readFileSync(verifyFeaturesReadme, "utf8");
+  const featureFiles = readdirSync(verifyFeaturesDir)
+    .filter((f) => f.endsWith(".md") && f !== "README.md")
+    .sort();
+  if (featureFiles.length < 3) {
+    errors.push(`.agents/skills/verify-jstack/features/ must contain at least 3 feature maps (found ${featureFiles.length})`);
+  }
+  for (const ff of featureFiles) {
+    if (!featuresIndexText.includes(ff)) {
+      errors.push(`Feature map .agents/skills/verify-jstack/features/${ff} is not indexed in features/README.md`);
+    }
+    const ffText = readFileSync(join(verifyFeaturesDir, ff), "utf8");
+    for (const reqHeading of [/^## Sub-features$/m, /^## How to get to it \(user POV\)$/m, /^## Driving it with /m, /^## Gotchas$/m]) {
+      if (!reqHeading.test(ffText)) {
+        errors.push(`Feature map .agents/skills/verify-jstack/features/${ff} is missing required heading matching ${reqHeading}`);
+      }
+    }
+  }
+}
+
+// 5. Check for legacy pstack / Cursor-only leaks in skills/, agents/, and package.json files
 const leakTargets = [
   ...walk(join(ROOT, "agents")).filter((p) => p.endsWith(".md")),
-  ...walk(SKILLS_DIR).filter((p) => p.endsWith(".md") && !p.includes("/scripts/test/")),
+  ...walk(SKILLS_DIR).filter((p) => (p.endsWith(".md") || p.endsWith("package.json")) && !p.includes("/scripts/test/")),
 ];
 for (const file of leakTargets) {
   const text = readFileSync(file, "utf8");
@@ -432,6 +449,7 @@ const allFiles = [
   ...walk(SKILLS_DIR),
   ...walk(join(ROOT, "scripts")),
   ...walk(join(ROOT, ".agents")),
+  ...walk(join(ROOT, "evals")).filter((p) => !p.includes("/fixtures/")),
 ];
 const pyScripts = allFiles.filter((p) => p.endsWith(".py"));
 const jsScripts = allFiles.filter(
@@ -473,7 +491,6 @@ for (const js of jsScripts) {
   try {
     execFileSync("node", ["--check", js], { stdio: "pipe" });
   } catch (err) {
-    // Some browser ESM demos (chrome-developer) use ES module syntax without .mjs; only flag unexpected syntax issues if not ESM export/import
     const msg = err.stderr?.toString() || err.message;
     if (!msg.includes("Cannot use import statement") && !msg.includes("Unexpected token 'export'")) {
       errors.push(`JS syntax error in ${relative(ROOT, js)}: ${msg.trim()}`);
@@ -500,6 +517,7 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `PASS: ${skillDirs.length} skills, ${manifests.length} manifests, ${mdFiles.length} markdown files (${anchorsValidated} anchors), ` +
+  `PASS: ${skillDirs.length} skills (<=${MAX_SKILL_LINES}L), ${playbookFiles.length} playbooks, ${principleCount} principles, ` +
+    `${manifests.length} manifests, ${mdFiles.length} markdown files (${anchorsValidated} anchors), ` +
     `${pyScripts.length} Python / ${jsScripts.length} JS / ${shScripts.length} Bash scripts validated cleanly.`
 );

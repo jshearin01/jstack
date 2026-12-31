@@ -1,0 +1,10 @@
+{
+  "pr": "#18",
+  "title": "Enforce Default jstack Bootstrap Directive & Mandatory PR Cockpit Gate",
+  "date": "2026-12-30",
+  "strategy": "Aligned",
+  "changed": "setup.md, opening-a-pr.md, system-atlas, AGENTS.md, validate-jstack.mjs, validate.yml",
+  "checks": "Bootstrap default-on + PR cockpit CI gate",
+  "sandbox": "Local CLI + CI",
+  "skills": "jstack-mode, system-atlas, compound"
+}

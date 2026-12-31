@@ -17,9 +17,9 @@
      - `## Blast Radius` — Proven safety fact or external impact
      - `## Unresolved Assumptions` — Explicit list of assumptions about edge cases, auth, concurrency, or failure modes so reviewers inspect intent rather than skimming blindly
      - `## Verification` — Exact commands run + live surface / holdout scenario proof pointers (link long logs/tables in a file or PR comment instead of pasting)
-4. **Update Factory Cockpit on Every PR & Author Interactive Review Surface (Mandatory):**
-   - **Mandatory on every PR:** Update `docs/factory-cockpit.html` (`../../system-atlas/SKILL.md` `BRIEF` + `VISUAL-EXPLAINER` modes, backed by `formal-verification` `scripts/statechart` whenever formal specs or state machines are touched) to reflect the PR's changes, checks, and live repo state. CI enforces that every PR modifies `docs/factory-cockpit.html`.
+4. **Append Conflict-Free PR Note & Author Interactive Review Surface:**
+   - **Conflict-Free PR Note (Every PR):** Add one small JSON note under `docs/cockpit/pr-notes/<NNN>-<slug>.json` (`pr`, `title`, `date`, `strategy`, `changed`, `checks`, `sandbox`, `skills`) so parallel PRs and Writer `SWARM` lanes never merge-conflict on `docs/factory-cockpit.html`. Run `python3 -B skills/system-atlas/scripts/build_cockpit.py --repo .` locally when editing cockpit HTML/metrics or let post-merge trunk CI (`.github/workflows/refresh-cockpit.yml`) sync `docs/code-map.md` and `docs/factory-cockpit.html` automatically.
    - For non-trivial PRs (new subsystems, UI changes, schema/boundary edits, or >5 files changed), also run `../../system-atlas/SKILL.md` (`PR-REVIEW` + `VISUAL-EXPLAINER` modes: `gather_facts.py --mode pr` → `.audit/pr-<slug>-review.html`, gitignored) so the reviewer sees touched architecture boundaries, executed proofs, screenshots, and interactive `Unresolved Assumptions` triage (`Accept` / `Shift Left` / `Block`).
 5. **Open ready for review:** Push the branch and create the PR via the repo's forge CLI (`gh pr create` by default; `draft: false` unless explicitly running a bounded draft-only intake automation).
 
-**Reply:** PR URL, commit list, verification receipts, updated `docs/factory-cockpit.html` (and `.audit/pr-<slug>-review.html` if generated), and any open human review items.
+**Reply:** PR URL, commit list, verification receipts, appended `docs/cockpit/pr-notes/<slug>.json` (and `.audit/pr-<slug>-review.html` if generated), and any open human review items.

@@ -11,10 +11,11 @@ Read [`PSP.md`](PSP.md), [`docs/system-context.md`](docs/system-context.md), and
 - `skills/<skill>/` — 23 total ADE-agnostic Open Agent Skills (18 core factory + 5 domain specialists).
 - `agents/jstack-agent.md` — Portable delegate subagent contract.
 - `docs/harness/README.md` — Capability mapping across 7 ADEs.
-- `docs/factory-cockpit.html` — Agent-authored editorial Architecture & Factory Brief (**must be updated on every PR**, enforced in CI).
-- `docs/jstack-visual-explainer.html` — Zero-server interactive Visual System Map of `jstack` (7-stage loop + Gate 0–3, Execution-DAG Gantt simulator, 4 lifecycle SVGs, 23-skill/24-playbook constellation, and 4-layer Architecture & 6 Playbook Sequence Diagrams).
+- `docs/factory-cockpit.html` — Unified zero-server Variant B Factory Cockpit & Visual System Explainer (all live cockpit + explainer views in one file; hydrated by `build_cockpit.py` from `gather_facts.py` + `docs/cockpit/pr-notes/*.json`).
+- `docs/cockpit/pr-notes/` — Conflict-free append-only per-PR JSON notes merged automatically into `docs/factory-cockpit.html` on `main` via `.github/workflows/refresh-cockpit.yml`.
 - `scripts/validate-jstack.mjs` — Authoritative deterministic repo validator (runs locally and in `.github/workflows/validate.yml`).
 - `scripts/audit-pipeline-locks.mjs` — Reusable CI workflow & Terraform lock linter (`--repo .`, `--self-test`).
+- `scripts/init-repo.mjs` — Zero-dep Tiered Gate 0 (`lite` / `full`) repository scaffolder (`--dry-run`, `--self-test`).
 - `.agents/skills/verify-jstack/` — Dogfooded project-local cold-start verification skill (`SKILL.md`, `scripts/doctor.sh`, `features/README.md` + 4 user-POV feature maps).
 - `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` — Synchronized plugin manifests.
 
@@ -25,34 +26,30 @@ Read [`PSP.md`](PSP.md), [`docs/system-context.md`](docs/system-context.md), and
 bash .agents/skills/verify-jstack/scripts/doctor.sh
 node scripts/validate-jstack.mjs
 node scripts/audit-pipeline-locks.mjs --repo . && node scripts/audit-pipeline-locks.mjs --self-test
+node scripts/init-repo.mjs --self-test
 
-# Fact collector & Code Map smoke check (regenerate with --out docs/code-map.md)
-python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode repo > /dev/null
+# Fact collector, Code Map & Cockpit JSON sync check
 python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode codemap > /dev/null
+python3 -B -W error skills/system-atlas/scripts/build_cockpit.py --repo . --check
 ```
 
 ## Rule-to-Enforcer Table
 
 | Rule | Mechanical Enforcer |
 |---|---|
-| Skill folder matches YAML `name:` & valid frontmatter | `scripts/validate-jstack.mjs` (§1) |
-| All 3 plugin manifests share version & pointers | `scripts/validate-jstack.mjs` (§2) |
+| Skill folder matches YAML `name:`, valid frontmatter, and `SKILL.md <= 180` lines | `scripts/validate-jstack.mjs` (§1) |
+| All 3 plugin manifests share version, description, metadata & pointers | `scripts/validate-jstack.mjs` (§2) |
 | All internal relative markdown links & `#heading` anchors resolve | `scripts/validate-jstack.mjs` (§3) |
-| All playbooks, principles, and `.agents/skills/verify-jstack/features/*` indexed | `scripts/validate-jstack.mjs` (§4) |
-| Pre-Implementation Approval Gate (final prototype or design/spec approved before coding) | `scripts/validate-jstack.mjs` (§4) |
-| First-Use Bootstrap & PSP/Verify Prerequisite Gate (triggers on install/init/bootstrap/start; requires PSP, `verify-<app>` + feature map, context/code maps & cockpit before using `jstack`) | `scripts/validate-jstack.mjs` (§4) |
-| Bootstrap always-use-`jstack` & mandatory PR cockpit update rules | `scripts/validate-jstack.mjs` (§4) + `.github/workflows/validate.yml` |
-| Visual Chat Specs for quick in-chat designs/plans & clickable cockpit Next-Checks plan modal | `scripts/validate-jstack.mjs` (§4) |
-| Prototype & cockpit contract (single HTML, zero local server, ≥3 variants, persistence + Reset, zero em-dashes) | `scripts/validate-jstack.mjs` (§4) |
-| Zero `pstack`/`poteto`/Cursor-only leaks in `skills/` & `agents/` | `scripts/validate-jstack.mjs` (§5) |
+| Playbooks, principles, live cross-doc counts, `.agents/skills/verify-jstack/features/*`, unified cockpit JSON & `pr-notes/*.json` valid | `scripts/validate-jstack.mjs` (§4) |
+| Zero `pstack`/`poteto`/Cursor-only leaks in `skills/`, `agents/`, & `package.json` | `scripts/validate-jstack.mjs` (§5) |
 | All Python/JS/MJS/Bash scripts parse cleanly with zero real linter bypasses & zero `__pycache__` | `scripts/validate-jstack.mjs` (§6) + `.gitignore` |
-| Deploy concurrency locks, 40-char Action SHAs & zero `-lock=false` | `scripts/audit-pipeline-locks.mjs` + `.github/workflows/validate.yml` |
-| Every PR updates `docs/factory-cockpit.html` and passes validator, lock audit, prose scan, UI/CSS audits & `docs/code-map.md` freshness in CI | `.github/workflows/validate.yml` |
+| Deploy/trunk-sync concurrency locks (`cancel-in-progress: false`), 40-char Action SHAs & zero `-lock=false` | `scripts/audit-pipeline-locks.mjs` + `.github/workflows/validate.yml` |
+| Repo-wide prose scan (`.unslop-allowlist`), UI/CSS audits, `build_cockpit.py --check` & `docs/code-map.md` freshness | `.github/workflows/validate.yml` + `.github/workflows/refresh-cockpit.yml` |
 
 ## Default Workflow (`jstack-mode` Dogfooding)
 
 - **Always use `jstack` (`skills/jstack-mode/SKILL.md`) by default on every task unless the user explicitly says not to:** never start implementing production code until the operator approves a final prototype or design/spec document (only trivial 1-file bug fixes/typos may proceed directly after reproducing root cause).
-- **Mandatory Cockpit Update on Every PR:** Every PR must update `docs/factory-cockpit.html` (`system-atlas` `BRIEF` + `VISUAL-EXPLAINER`) before opening/merging; CI fails any PR that omits it.
+- **Conflict-Free PR Note on Every PR:** Add one small JSON note under `docs/cockpit/pr-notes/<NNN>-<slug>.json` (and run `build_cockpit.py --repo .` whenever changing cockpit data or HTML locally); post-merge `.github/workflows/refresh-cockpit.yml` keeps trunk synced without parallel PR HTML conflicts.
 - Before making structural UI redesigns to production UI (including `docs/factory-cockpit.html`), build a throwaway single-file HTML prototype under `prototypes/` (gitignored, zero local server, ≥3 variants, `localStorage` + Reset) and pause for the operator's pick.
 - **Human Merge Gate:** Open PRs and verify CI passes (`validate`), then **pause for explicit human approval before merging** unless the operator explicitly instructs auto-merge on that specific PR.
 

@@ -26,10 +26,10 @@
 
 ## 3. Non-Negotiable Invariants
 
-- **Single flat `skills/` source of truth:** All 23 skills live under `skills/<name>/SKILL.md` with YAML `name:` matching the folder name; `plugin.json`, `.claude-plugin/plugin.json`, and `.cursor-plugin/plugin.json` must share identical version and pointers.
-- **Zero legacy/IDE leaks:** Zero `pstack`, `poteto`, or Cursor-only references inside `skills/` or `agents/` (enforced mechanically by `scripts/validate-jstack.mjs` §5).
-- **Zero broken internal links & clean scripts:** Every relative markdown link resolves, all Python/JS/Bash scripts parse cleanly, and zero `__pycache__` directories are committed.
-- **Cockpit & UI rules:** Zero em-dashes in `docs/factory-cockpit.html` and `docs/jstack-visual-explainer.html`, `design_audit.py --strict` passes, `css-audit.js` reports 0 issues, and valid inline JS compiles cleanly.
+- **Single flat `skills/` source of truth:** All 23 skills live under `skills/<name>/SKILL.md` (`<= 180` lines each; sibling `references/*.md` hold deeper guides) with YAML `name:` matching the folder name; `plugin.json`, `.claude-plugin/plugin.json`, and `.cursor-plugin/plugin.json` must share identical version, description, metadata, and pointers.
+- **Zero legacy/IDE leaks:** Zero `pstack`, `poteto`, or Cursor-only references inside `skills/`, `agents/`, or `skills/**/package.json` (enforced mechanically by `scripts/validate-jstack.mjs` §5).
+- **Zero broken internal links & clean scripts:** Every relative markdown link and `#heading` anchor resolves, all Python/JS/MJS/Bash scripts parse cleanly, and zero `__pycache__` directories are committed.
+- **Unified Cockpit & UI rules:** One single HTML surface (`docs/factory-cockpit.html`, combining live cockpit + visual explainer) backed by `build_cockpit.py` + conflict-free `docs/cockpit/pr-notes/*.json`. Zero em-dashes, `design_audit.py --strict` passes, `css-audit.js` reports 0 issues, and valid inline JS compiles cleanly.
 - **Human Merge Gate:** Open PRs and verify CI `validate` passes, then pause for explicit human approval before merging unless explicitly instructed otherwise.
 
 ## 4. Pointers for Coding Agents
@@ -37,6 +37,6 @@
 - **System Architecture & Sequence Diagrams:** [`system-architecture.md`](system-architecture.md)
 - **Auto-generated Code Map:** [`code-map.md`](code-map.md) (regenerate via `python3 -B skills/system-atlas/scripts/gather_facts.py --repo . --mode codemap --out docs/code-map.md`)
 - **Product Strategy:** [`../PSP.md`](../PSP.md)
-- **Visual Human Cockpit:** [`factory-cockpit.html`](factory-cockpit.html)
-- **Visual System Explainer:** [`jstack-visual-explainer.html`](jstack-visual-explainer.html)
+- **Unified Factory Cockpit & Visual Explainer:** [`factory-cockpit.html`](factory-cockpit.html) (sync JSON via `python3 -B skills/system-atlas/scripts/build_cockpit.py --repo .`)
+- **Gate 0 Scaffolder CLI:** [`../scripts/init-repo.mjs`](../scripts/init-repo.mjs)
 - **ADE Capability Matrix:** [`harness/README.md`](harness/README.md)

@@ -1,0 +1,10 @@
+{
+  "pr": "#21",
+  "title": "Pipeline Lock Linter CLI, Markdown #Anchor + Prose CI & Dogfooded verify-jstack",
+  "date": "2026-12-31",
+  "strategy": "Aligned",
+  "changed": "audit-pipeline-locks.mjs, validate-jstack.mjs, .agents/skills/verify-jstack/*, validate.yml, text-scanner.js, AGENTS.md",
+  "checks": "6-rule lock linter + 170 #anchors + PR prose scan + verify-jstack",
+  "sandbox": "Local CLI + CI",
+  "skills": "jstack-mode, verify, unslop, system-atlas"
+}

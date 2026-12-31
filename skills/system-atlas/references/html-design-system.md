@@ -23,20 +23,17 @@ Use this craft bar whenever authoring a **Repo Architecture & Factory Brief** (`
 
 ## Required Components to Include
 
-### For Repo Factory Briefs (`docs/factory-cockpit.html`)
-- **30-Second Health Pulse + Collapsible Latest-PR Command Deck (V3 Shell):** Slim sticky pulse bar showing grounded CI status, latest PR, strategy alignment, and real linter bypass count (`Theme` and `Reset / Clear State` in header / mobile `⚙` drawer). Below it, a collapsible Latest-PR Command Deck summarizes touched infrastructure, newly added checks, test sandbox status, and quick-jump buttons to Architecture and Prototypes above an always-visible equal-flex 5-tab bar (`Factory Status`, `Architecture`, `Checks & Lints`, `Infra & Tasks`, `Prototypes`).
-- **Tab 1 (`Factory Status`):** 4 SVG trend sparklines (*Automated Checks*, *Hidden E2E Checks*, *Linter Bypasses*, *Review-to-Lint Rate*) with plain-English hints and `?` tooltips, a Product Strategy (`PSP.md`) alignment card, a Latest PR summary card, and a responsive PR History table.
-- **Tab 2 (`Architecture`, `id="dep-explorer"`):** Pinned Big-Picture System Topology minimap with clickable deployment layers and service chips above a 100%-width pan/zoom inline `<svg>` stage (`Fit`, `+`, `-`) and slim bottom detail strip. Use **real infrastructure-typed SVG shapes** and explicit transport protocols inside node subtitles:
-  - **Browser SPA / ADE Host:** Window chrome header with dots
-  - **Cloud Run / App Container / Local CLI Service:** Container box with crisp left runtime accent stripe
-  - **Pub/Sub / Queue / Event Stream:** Stadium/pill pipe shape
-  - **Database / Git / File Storage:** True SVG cylinder (`<path>` + `<ellipse>`)
-  - **External 3rd-Party HTTPS API / Cloud Service:** Dashed external boundary
-  - **PR Change Highlighting & Diff Tooltips:** Highlight changed subsystems in layer view AND changed internal child nodes in drill-down view with an amber `PR #N` badge, attach hover/tap tooltips describing the exact difference on every highlighted SVG node, and display a concise PR change summary callout in the bottom detail strip.
-  - Automatically switch the SVG layout from horizontal (Left -> Center -> Right) to vertical (Top -> Center -> Bottom) at `<= 640px`.
-- **Tab 3 (`Checks & Lints`):** Recently added lints/verifications, past bugs converted into permanent checks, and an interactive *Suggested Next Checks to Automate* triage queue persisted to `localStorage`. Every suggested check row MUST open an accessible detail modal (`role="dialog"`, `Esc`/backdrop/`×` close, responsive bottom-sheet on `<= 640px`) displaying the full implementation plan/spec: problem & failure class, step-by-step plan, exact touched files, verification + negative proof command, and a 1-click Copy Agent Prompt button alongside synced queue/done actions.
-- **Tab 4 (`Infra & Tasks`):** Repo infrastructure / Cloud Test Sandbox tree, Planned Task Specs outline, and active repo skills/playbooks usage meters.
-- **Tab 5 (`Prototypes`):** Toggleable live `<iframe srcdoc>` preview of the latest single-HTML prototype plus Download HTML buttons for recent prototypes (or an honest note when no prototypes exist yet).
+### For Unified Repo Factory Cockpits (`docs/factory-cockpit.html`)
+- **Embedded Deterministic JSON Data (`<script id="jstack-cockpit-data" type="application/json">`):** Hydrated by `skills/system-atlas/scripts/build_cockpit.py` from `gather_facts.py` + conflict-free `docs/cockpit/pr-notes/*.json` so live counts and PR history never drift or conflict across parallel PRs.
+- **30-Second Health Pulse + Collapsible Latest-PR Command Deck + Variant B 6-Tab Bar:** Slim sticky pulse bar showing live version, latest PR, strategy alignment, and counts (`Theme` and `Reset / Clear State` in header / mobile `⚙` drawer). Below it, a collapsible Latest-PR Command Deck sits above an always-visible equal-flex 6-tab bar (`Factory Status`, `Architecture`, `Factory Loop`, `Checks & Lints`, `Skills & Ops`, `Prototypes`) with focused sub-pills inside multi-view tabs:
+- **Tab 1 (`Factory Status`):** 4 SVG trend sparklines hydrated from embedded JSON with plain-English hints and `?` tooltips, Product Strategy (`PSP.md`) alignment card, Latest PR summary card, and responsive PR History table rendered directly from `prNotes`.
+- **Tab 2 (`Architecture`, `id="dep-explorer"`):** Sub-pills switching between:
+  - **Live Repo Topology:** Pinned Big-Picture System Topology minimap with clickable deployment layers and service chips above a 100%-width pan/zoom inline `<svg>` stage (`Fit`, `+`, `-`) using real infrastructure-typed SVG shapes (Browser/ADE chrome, Container/CLI accent box, Queue/IaC stadium, DB/Git cylinder, External dashed box), PR change highlights with hover/tap diff tooltips, and automatic vertical layout at `<= 640px`.
+  - **4-Layer Control Plane & 6 Playbook Sequences:** Interactive 4-layer architecture inspector and step-through playbook sequence diagrams.
+- **Tab 3 (`Factory Loop`):** Sub-pills switching between the **Animated 7-Stage Loop**, **Concurrency & Live Gantt Simulator**, and **Four Production Lifecycle Blueprints**.
+- **Tab 4 (`Checks & Lints`):** Active automated checks, past bugs converted into permanent checks, linter bypass audit, and interactive *Suggested Next Checks to Automate* triage queue persisted to `localStorage`. Every suggested check row MUST open an accessible detail modal (`role="dialog"`, `Esc`/backdrop/`×` close, responsive bottom-sheet on `<= 640px`) showing problem statement, implementation plan, touched files, verification proof command, and 1-click Copy Agent Prompt.
+- **Tab 5 (`Skills & Ops`):** Sub-pills switching between the **Interactive Skill & Playbook Constellation** (displaying live `SKILL.md` line counts) and **Repo Tree, Active Tasks & File Footprint**.
+- **Tab 6 (`Prototypes`):** Toggleable live `<iframe srcdoc>` preview of the latest single-HTML prototype plus Download HTML buttons for recent prototypes.
 
 ### For Per-PR Interactive Review Surfaces (`.audit/pr-<slug>-review.html`)
 - **Blast-Radius Safety Fact** (from `investigate` `BLAST-RADIUS` — executed proof, never vague assertions).

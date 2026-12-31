@@ -1,0 +1,10 @@
+{
+  "pr": "#20",
+  "title": "Visual Chat Spec Standard & Clickable Plan/Spec Modal for Suggested Next Checks",
+  "date": "2026-12-31",
+  "strategy": "Aligned",
+  "changed": "jstack-mode/SKILL.md, communicate, spec-prd, system-atlas, validate-jstack.mjs, docs/factory-cockpit.html",
+  "checks": "Visual Chat Spec + Cockpit Next-Checks Plan Modal",
+  "sandbox": "Local CLI + CI",
+  "skills": "jstack-mode, system-atlas, communicate, ux-design"
+}
