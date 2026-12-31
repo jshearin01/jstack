@@ -185,9 +185,9 @@
           <div>
             <div class="row">
               <h1 class="title">jstack Visual System Map</h1>
-              <span class="badge badge-ok mono">23 Skills · 23 Playbooks · 30 Principles</span>
+              <span class="badge badge-ok mono">23 Skills · 24 Playbooks · 31 Principles</span>
             </div>
-            <p class="muted">Zero-server interactive explainer across 7 ADEs: Strategy, Execution-DAG Concurrency, Safe Shipping &amp; Post-Deploy Ops</p>
+            <p class="muted">Zero-server interactive explainer across 7 ADEs: First-Use Bootstrap, Strategy, Execution-DAG Concurrency, Safe Shipping &amp; Architecture Sequences</p>
           </div>
         </div>
         <div class="row">
@@ -200,7 +200,8 @@
         <button role="tab" id="tab-loop" aria-selected="true" aria-controls="panel-loop" type="button" class="btn tab-btn">1. Animated Factory Loop</button>
         <button role="tab" id="tab-dag" aria-selected="false" aria-controls="panel-dag" type="button" class="btn tab-btn">2. Concurrency &amp; Gantt Simulator</button>
         <button role="tab" id="tab-ops" aria-selected="false" aria-controls="panel-ops" type="button" class="btn tab-btn">3. Visual Lifecycle Diagrams (4)</button>
-        <button role="tab" id="tab-constellation" aria-selected="false" aria-controls="panel-constellation" type="button" class="btn tab-btn">4. Skill Constellation Map (23+23)</button>
+        <button role="tab" id="tab-constellation" aria-selected="false" aria-controls="panel-constellation" type="button" class="btn tab-btn">4. Skill Constellation Map (23+24)</button>
+        <button role="tab" id="tab-arch" aria-selected="false" aria-controls="panel-arch" type="button" class="btn tab-btn">5. Architecture &amp; Sequences (6)</button>
       </nav>
     </header>
 
@@ -209,7 +210,7 @@
       <div class="row-between">
         <div>
           <h2 class="h2">How Work Moves Through jstack</h2>
-          <p class="muted">Click any illustrated station or press Play to watch work travel across all 7 stages and 3 Human Interrupt Gates.</p>
+          <p class="muted">Click any illustrated station or press Play to watch work travel past Gate 0 (First-Use Bootstrap), all 7 stages, and Gates 1-3.</p>
         </div>
         <div class="row">
           <button id="loop-play" type="button" class="btn btn-primary">Play Tour</button>
@@ -233,6 +234,10 @@
 
           <rect x="14" y="14" width="972" height="154" rx="14" fill="var(--card)" opacity="0.4" stroke="var(--border)" stroke-dasharray="4 4"></rect>
           <text x="28" y="34" fill="var(--muted-foreground)" font-size="12" font-weight="600">THINK, DESIGN &amp; BUILD LANE (MAIN AGENT + ARENA SCOUTS)</text>
+          <g transform="translate(838, 29)">
+            <rect x="-132" y="-11" width="264" height="20" rx="10" fill="var(--primary)" opacity="0.16" stroke="var(--primary)" stroke-width="1.3"></rect>
+            <text x="0" y="3" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">GATE 0: BOOTSTRAP (PSP + verify + Cockpit)</text>
+          </g>
 
           <rect x="14" y="216" width="972" height="158" rx="14" fill="var(--card)" opacity="0.4" stroke="var(--border)" stroke-dasharray="4 4"></rect>
           <text x="28" y="362" fill="var(--muted-foreground)" font-size="12" font-weight="600">PROVE, RELEASE, OPERATE &amp; SHIFT-LEFT IMMUNITY LANE</text>
@@ -565,8 +570,87 @@
       </div>
 
       <div class="card stack-sm">
-        <h3 class="h3">All 23 Playbooks Grouped by Lifecycle Lane</h3>
+        <h3 class="h3">All 24 Playbooks Grouped by Lifecycle Lane</h3>
         <div id="playbook-lanes" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SYSTEM ARCHITECTURE & PLAYBOOK SEQUENCE DIAGRAMS -->
+    <section id="panel-arch" role="tabpanel" aria-labelledby="tab-arch" hidden class="stack-md">
+      <div class="card stack-md">
+        <div class="row-between">
+          <div>
+            <h2 class="h2">jstack 4-Layer System Architecture</h2>
+            <p class="muted">Click any layer to inspect its components, invariants, and repo entry points (mirrors <code>docs/system-architecture.md</code>).</p>
+          </div>
+          <span class="badge badge-ok mono">Gates 0-3 Enforced</span>
+        </div>
+
+        <div class="svg-wrap">
+          <svg id="arch-layers-svg" viewBox="0 0 980 318" class="svg-canvas" role="img" aria-label="4-layer jstack system architecture diagram">
+            <defs>
+              <marker id="ar-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+              </marker>
+            </defs>
+            <path class="dash-flow" d="M 490 74 L 490 92" fill="none" stroke="var(--primary)" stroke-width="2" marker-end="url(#ar-arr)" />
+            <path class="dash-flow" d="M 490 152 L 490 170" fill="none" stroke="var(--primary)" stroke-width="2" marker-end="url(#ar-arr)" />
+            <path class="dash-flow" d="M 490 230 L 490 248" fill="none" stroke="var(--primary)" stroke-width="2" marker-end="url(#ar-arr)" />
+
+            <g class="svg-hit" data-arch-layer="L1" tabindex="0" role="button" aria-label="Layer 1: ADE Host and Portable Control Plane">
+              <rect x="20" y="12" width="940" height="60" rx="10" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2"></rect>
+              <text x="36" y="34" fill="var(--chart-1)" font-size="12" font-weight="700">LAYER 1 · ADE HOST &amp; PORTABLE CONTROL PLANE (7 ADEs)</text>
+              <text x="36" y="54" fill="var(--foreground)" font-size="13">jstack-mode Router (SKILL.md · setup.md · 31 Principles · 24 Playbooks) + 23 Progressive-Disclosure Skills + 3 Synced Manifests</text>
+            </g>
+            <g class="svg-hit" data-arch-layer="L2" tabindex="0" role="button" aria-label="Layer 2: Execution-DAG Concurrency and Isolation Runtime">
+              <rect x="20" y="92" width="940" height="60" rx="10" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2"></rect>
+              <text x="36" y="114" fill="var(--chart-2)" font-size="12" font-weight="700">LAYER 2 · EXECUTION-DAG CONCURRENCY &amp; ISOLATION RUNTIME (worker.md)</text>
+              <text x="36" y="134" fill="var(--foreground)" font-size="13">Main Agent (Default Serial) · ROLE: SCOUT (Leaf, 0 Repo Writes: ARENA/Holdouts) · ROLE: SLICE-OWNER (Opt-In SWARM Worktree/CDE)</text>
+            </g>
+            <g class="svg-hit" data-arch-layer="L3" tabindex="0" role="button" aria-label="Layer 3: Mechanical Verification, Security and Telemetry Gates">
+              <rect x="20" y="170" width="940" height="60" rx="10" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2"></rect>
+              <text x="36" y="192" fill="var(--chart-3)" font-size="12" font-weight="700">LAYER 3 · MECHANICAL VERIFICATION, SECURITY &amp; TELEMETRY GATES</text>
+              <text x="36" y="212" fill="var(--foreground)" font-size="13">validate-jstack.mjs (§1-§6) · verify-&lt;app&gt; + Feature Map · security-auditor (6 refs) · unslop · operate (OTel/Sentry) -&gt; compound</text>
+            </g>
+            <g class="svg-hit" data-arch-layer="L4" tabindex="0" role="button" aria-label="Layer 4: Comprehension Surfaces, Git and Cloud Delivery">
+              <rect x="20" y="248" width="940" height="60" rx="10" fill="var(--card)" stroke="var(--success)" stroke-width="2"></rect>
+              <text x="36" y="270" fill="var(--success)" font-size="12" font-weight="700">LAYER 4 · COMPREHENSION SURFACES, GIT &amp; CLOUD DELIVERY</text>
+              <text x="36" y="290" fill="var(--foreground)" font-size="13">system-atlas (gather_facts.py, code-map.md, factory-cockpit.html) · CAS Merge + SHA Fence + SBOM/SLSA · cloud-dev-env (Terraform)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="arch-layer-inspector" class="grid-2"></div>
+      </div>
+
+      <div class="card stack-md">
+        <div class="row-between">
+          <div>
+            <h2 class="h2">Interactive Playbook Sequence Diagrams (6 Use Cases)</h2>
+            <p class="muted">Select a use case to inspect actor interactions, skill handoffs, and Human Interrupt Gates step by step.</p>
+          </div>
+          <div class="row">
+            <button id="seq-prev" type="button" class="btn">Prev Step</button>
+            <span id="seq-counter" class="badge mono">All</span>
+            <button id="seq-next" type="button" class="btn">Next Step</button>
+            <button id="seq-all" type="button" class="btn btn-outline-primary">Show All</button>
+          </div>
+        </div>
+
+        <div class="row" role="group" aria-label="Playbook sequence diagram selector">
+          <button data-seq="bootstrap" aria-pressed="true" type="button" class="btn pill-btn">1. First-Use Bootstrap</button>
+          <button data-seq="feature" aria-pressed="false" type="button" class="btn pill-btn">2. Feature &amp; Prototype</button>
+          <button data-seq="shiftleft" aria-pressed="false" type="button" class="btn pill-btn">3. AI Shift-Left (L4-&gt;L0)</button>
+          <button data-seq="factory" aria-pressed="false" type="button" class="btn pill-btn">4. Factory Opt-In SWARM</button>
+          <button data-seq="incident" aria-pressed="false" type="button" class="btn pill-btn">5. Incident &amp; Bug Fix</button>
+          <button data-seq="security" aria-pressed="false" type="button" class="btn pill-btn">6. Security Audit (6 Refs)</button>
+        </div>
+
+        <div class="svg-wrap">
+          <svg id="seq-svg" viewBox="0 0 980 410" class="svg-canvas" role="img" aria-label="Interactive playbook sequence diagram"></svg>
+        </div>
+
+        <div id="seq-inspector" class="grid-2"></div>
       </div>
     </section>
 
@@ -574,7 +658,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "jstack-explainer:docs:v1";
+      const STORAGE_KEY = "jstack-explainer:docs:v2";
       const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       const DEFAULTS = {
         theme: prefersDark ? "dark" : "light",
@@ -585,7 +669,11 @@
         dagNode: "c2",
         life: "operate",
         skillId: "jstack-mode",
-        search: ""
+        search: "",
+        archLayer: "L1",
+        seqKey: "bootstrap",
+        seqStep: 0,
+        seqAll: true
       };
 
       function load() {
@@ -614,10 +702,10 @@
       const STAGES = [
         {
           coord: [118, 102],
-          input: "Raw idea, user request, or UX fork",
-          action: "Check PSP Anti-Goals, run L0-to-L3 Abstraction Laddering, and build a 3-variant single-HTML prototype if UI/flow is uncertain.",
-          output: "PSP Verdict + Throwaway file:// HTML Prototype",
-          skills: ["product-strategy-philosophy", "ux-design"],
+          input: "First-Use Bootstrap Gate (Gate 0) + Raw idea or UX fork",
+          action: "Confirm Gate 0 prerequisites (PSP, verify-<app> + feature map, context/code maps, Factory Cockpit) via setup.md first. Then check PSP Anti-Goals, run L0-to-L3 Abstraction Laddering, and build a 3-variant single-HTML prototype if UI/flow is uncertain.",
+          output: "Bootstrapped Repo + PSP Verdict + file:// Prototype",
+          skills: ["jstack-mode", "product-strategy-philosophy", "verify", "ux-design"],
           playbooks: ["product-strategy.md", "product-triage.md", "prototype.md"]
         },
         {
@@ -631,10 +719,10 @@
         {
           coord: [628, 102],
           input: "Approved slice + docs/system-context.md + code-map.md",
-          action: "Lock MICRO/SYSTEM boundaries, ADRs, zero-downtime DB migration plans (data-lifecycle.md), and schema-first API contracts (api-contracts.md).",
+          action: "Lock MICRO/SYSTEM boundaries, ADRs, AI Shift-Left compute tier (L0-L4), zero-downtime DB migration plans (data-lifecycle.md), and schema-first API contracts (api-contracts.md).",
           output: "ADR + Lock-Safe Schema + OpenAPI/Proto Contract",
-          skills: ["architect", "security-auditor"],
-          playbooks: ["db-migration.md", "refactoring.md"]
+          skills: ["architect", "llm-agent-architect", "security-auditor"],
+          playbooks: ["ai-shift-left.md", "db-migration.md", "refactoring.md"]
         },
         {
           coord: [877, 102],
@@ -647,15 +735,15 @@
         {
           coord: [877, 286],
           input: "Committed slice on feature branch",
-          action: "Run unslop, security-auditor, contract diffs, and live app harnesses. High-risk diffs run non-author SCOUT HOLDOUT-SCENARIOS and INTERROGATE.",
+          action: "Run unslop, progressive-disclosure security-auditor (SKILL.md + 6 refs), contract diffs, and verify-<app> harnesses. High-risk diffs run non-author SCOUT HOLDOUT-SCENARIOS and INTERROGATE.",
           output: "Executed Proof Receipts + Zero Critical Slop",
-          skills: ["verify", "unslop", "formal-verification"],
+          skills: ["verify", "unslop", "security-auditor", "formal-verification"],
           playbooks: ["opening-a-pr.md", "performance.md", "visual-parity.md"]
         },
         {
           coord: [549, 286],
-          input: "Verified PR + Per-PR Interactive HTML Review Surface",
-          action: "Check git range-diff conflict preservation, CAS squash-merge (--match-head-commit), serialized SHA-fenced deploy, SemVer, SBOM, SLSA/Sigstore, canary.",
+          input: "Verified PR + Updated Factory Cockpit + PR Review Surface",
+          action: "Enforce mandatory docs/factory-cockpit.html PR update, check git range-diff conflict preservation, CAS squash-merge (--match-head-commit), serialized SHA-fenced deploy, SemVer, SBOM, SLSA/Sigstore, canary.",
           output: "Signed Release + Canary Promotion (Gate 2)",
           skills: ["communicate", "system-atlas"],
           playbooks: ["pr-delivery.md", "release.md"]
@@ -1059,36 +1147,36 @@
       }
 
       const SKILLS = [
-        { id: "jstack-mode", x: 320, y: 230, r: 34, cluster: "Hub", color: "var(--primary)", modes: "Front-Door Router · 23 Playbooks · 30 Principles", path: "skills/jstack-mode/SKILL.md", desc: "Enforces PSP gate, Context Map reads, Main-Agent-First Execution-DAG concurrency, and Human Interrupt Gates.", playbooks: ["All 23 playbooks"] },
-        { id: "product-strategy-philosophy", short: "psp", x: 148, y: 78, r: 22, cluster: "Strategy", color: "var(--chart-1)", modes: "CREATE · APPLY · EVOLVE & AUDIT", path: "skills/product-strategy-philosophy/SKILL.md", desc: "North Star, Anti-Goals, L0-L3 Abstraction Laddering, 5-way Verdict + Tech Credit, PDRs.", playbooks: ["product-strategy.md", "product-triage.md", "product-drift-audit.md"] },
+        { id: "jstack-mode", x: 320, y: 230, r: 34, cluster: "Hub", color: "var(--primary)", modes: "Front-Door Router · 24 Playbooks · 31 Principles", path: "skills/jstack-mode/SKILL.md", desc: "Enforces Gate 0 First-Use Bootstrap (PSP + verify-<app> feature map + Cockpit), Gate 1 Pre-Implementation Approval, Main-Agent-First Execution-DAG concurrency, and Gates 2-3.", playbooks: ["All 24 playbooks"] },
+        { id: "product-strategy-philosophy", short: "psp", x: 148, y: 78, r: 22, cluster: "Strategy", color: "var(--chart-1)", modes: "CREATE · APPLY · EVOLVE & AUDIT", path: "skills/product-strategy-philosophy/SKILL.md", desc: "Mandatory bootstrap prerequisite: North Star, Anti-Goals, L0-L3 Abstraction Laddering, 5-way Verdict + Tech Credit, PDRs.", playbooks: ["product-strategy.md", "product-triage.md", "product-drift-audit.md"] },
         { id: "spec-prd", short: "spec-prd", x: 256, y: 58, r: 22, cluster: "Strategy", color: "var(--chart-1)", modes: "REFRAME · SHARPEN · SPEC · PLAN (DAG)", path: "skills/spec-prd/SKILL.md", desc: "Vertical-slice SDD PRDs, feature_list.json, independent Holdout Scenarios, and visual Mermaid Execution DAGs.", playbooks: ["spec-and-scenarios.md", "multi-phase-plan.md"] },
-        { id: "ai-native-organization", short: "ai-org", x: 76, y: 146, r: 20, cluster: "Strategy", color: "var(--chart-1)", modes: "Maturity · 11 Primitives · Governance", path: "skills/ai-native-organization/SKILL.md", desc: "5-step AI maturity ladder, Process Power redesign, system-layer security, 25 company playbooks.", playbooks: ["product-strategy.md"] },
+        { id: "ai-native-organization", short: "ai-org", x: 76, y: 146, r: 20, cluster: "Strategy", color: "var(--chart-1)", modes: "Maturity · 11 Primitives · Governance", path: "skills/ai-native-organization/SKILL.md", desc: "5-step AI maturity ladder, Process Power redesign, system-layer security, 25 company playbooks.", playbooks: ["product-strategy.md", "ai-shift-left.md"] },
         { id: "architect", short: "architect", x: 404, y: 58, r: 23, cluster: "Build", color: "var(--chart-2)", modes: "MICRO · SYSTEM · Data · API Contracts", path: "skills/architect/SKILL.md", desc: "Code boundaries, Stage 0-3 evolution, ADRs, data-lifecycle.md (migrations/PII), api-contracts.md (breaking diffs).", playbooks: ["db-migration.md", "refactoring.md", "feature.md"] },
-        { id: "implement", short: "implement", x: 506, y: 98, r: 24, cluster: "Build", color: "var(--chart-2)", modes: "FEATURE · TDD · REFACTOR · SCAFFOLD", path: "skills/implement/SKILL.md", desc: "Senior engineering craft, defensive defaults, concurrency safety, Python async, TypeScript constructive typing, custom linters.", playbooks: ["feature.md", "bug-fix.md", "refactoring.md"] },
+        { id: "implement", short: "implement", x: 506, y: 98, r: 24, cluster: "Build", color: "var(--chart-2)", modes: "FEATURE · TDD · REFACTOR · SCAFFOLD", path: "skills/implement/SKILL.md", desc: "Senior engineering craft, defensive defaults, concurrency safety, Python async, TypeScript constructive typing, custom linters.", playbooks: ["feature.md", "bug-fix.md", "refactoring.md", "ai-shift-left.md"] },
         { id: "ux-design", short: "ux-design", x: 566, y: 172, r: 21, cluster: "Build", color: "var(--chart-2)", modes: "DESIGN · CRITIQUE · WCAG 2.2 AA", path: "skills/ux-design/SKILL.md", desc: "Anti-AI-slop manifesto, 8 aesthetic systems, OKLCH tokens, design_audit.py, token_generator.py.", playbooks: ["prototype.md", "visual-parity.md"] },
         { id: "cloud-dev-env", short: "cloud-env", x: 566, y: 266, r: 22, cluster: "Build", color: "var(--chart-2)", modes: "DESIGN · SCAFFOLD · HARDEN · DISPATCH", path: "skills/cloud-dev-env/SKILL.md", desc: "Cloud-agnostic Terraform/OpenTofu ephemeral VM/container sandboxes for ARENA scouts, Digital Twins, and SSH agent runs.", playbooks: ["factory-run.md", "performance.md"] },
         { id: "task-as-code", short: "task-sdk", x: 514, y: 344, r: 20, cluster: "Build", color: "var(--chart-2)", modes: "Keyless Python SDK · Disjoint Shards", path: "skills/task-as-code/SKILL.md", desc: "Reusable keyless Python CLI/SDK builder used for read-only telemetry scripts and multi-op levers.", playbooks: ["custom-workflow.md"] },
         { id: "orchestrate", short: "orchestrate", x: 432, y: 392, r: 23, cluster: "Prove", color: "var(--chart-3)", modes: "ARENA (CDE) · SWARM (Opt-In) · INTERROGATE", path: "skills/orchestrate/SKILL.md", desc: "Execution-DAG concurrency: disposable-CDE option scouts, explicit opt-in Writer SWARM, high-risk adversarial proof.", playbooks: ["feature.md", "factory-run.md", "multi-phase-plan.md"] },
-        { id: "verify", short: "verify", x: 332, y: 406, r: 23, cluster: "Prove", color: "var(--chart-3)", modes: "HARNESS · TDD · BENCH · LOAD · HOLDOUTS", path: "skills/verify/SKILL.md", desc: "Project-local verify-<app>, property/mutation/DST testing, k6/Locust load testing, Holdout Scenarios, SWARM-QA.", playbooks: ["feature.md", "performance.md", "pr-delivery.md"] },
+        { id: "verify", short: "verify", x: 332, y: 406, r: 23, cluster: "Prove", color: "var(--chart-3)", modes: "HARNESS · TDD · BENCH · LOAD · HOLDOUTS", path: "skills/verify/SKILL.md", desc: "Mandatory bootstrap prerequisite: project-local verify-<app> + user-POV feature map, property/mutation/DST testing, k6/Locust load tests, Holdout Scenarios, SWARM-QA.", playbooks: ["feature.md", "performance.md", "pr-delivery.md"] },
         { id: "unslop", short: "unslop", x: 236, y: 394, r: 21, cluster: "Prove", color: "var(--chart-3)", modes: "PROSE · UI · CODE · NO-COMMENTS", path: "skills/unslop/SKILL.md", desc: "Unified anti-slop gate with text-scanner.js, css-audit.js, code-review.js, code_review_checklist.py, tech_debt_audit.py.", playbooks: ["opening-a-pr.md", "repo-hardening.md"] },
-        { id: "security-auditor", short: "security", x: 148, y: 356, r: 22, cluster: "Prove", color: "var(--chart-3)", modes: "8-Phase Pentest · OWASP 2025 · ASI01-10", path: "skills/security-auditor/SKILL.md", desc: "Secrets, authz, RSC, OWASP LLM & Agentic Top 10, MCP security, supply chain SBOM/SLSA, IaC OIDC.", playbooks: ["opening-a-pr.md", "release.md"] },
-        { id: "compound", short: "compound", x: 86, y: 294, r: 21, cluster: "Prove", color: "var(--chart-3)", modes: "SHIFT-LEFT · CORRECT · REFLECT · PRUNE", path: "skills/compound/SKILL.md", desc: "Converts review corrections and postmortems into permanent types, lints, CI checks, and tests.", playbooks: ["incident-response.md", "repo-hardening.md"] },
-        { id: "operate", short: "operate *", x: 74, y: 218, r: 24, cluster: "Ops & Atlas", color: "var(--success)", modes: "INSTRUMENT · MONITOR · TRIAGE · POSTMORTEM", path: "skills/operate/SKILL.md", desc: "NEW: OTel + Sentry/CloudWatch/GCP/Datadog wiring, read-only monitoring -> Incident Reports, rollback, blameless postmortems.", playbooks: ["incident-response.md", "release.md", "pr-delivery.md"] },
-        { id: "system-atlas", short: "sys-atlas", x: 174, y: 184, r: 22, cluster: "Ops & Atlas", color: "var(--chart-4)", modes: "BRIEF · PR-REVIEW · CONTEXT-MAP · EXPLAINER", path: "skills/system-atlas/SKILL.md", desc: "gather_facts.py + zero-server Factory Cockpit, Per-PR HTML Review Surface, code-map.md, Visual Explainers.", playbooks: ["opening-a-pr.md", "repo-hardening.md"] },
+        { id: "security-auditor", short: "security", x: 148, y: 356, r: 22, cluster: "Prove", color: "var(--chart-3)", modes: "SKILL.md Router + 6 References · OWASP 2025 · ASI01-10", path: "skills/security-auditor/SKILL.md", desc: "Progressive-disclosure 8-phase pentest split across 6 on-demand references: secrets-and-scanners, frontend-and-rsc, backend-and-api, ai-llm-and-mcp, supply-chain-and-infra, reporting-and-triage.", playbooks: ["opening-a-pr.md", "release.md"] },
+        { id: "compound", short: "compound", x: 86, y: 294, r: 21, cluster: "Prove", color: "var(--chart-3)", modes: "SHIFT-LEFT · CORRECT · REFLECT · PRUNE", path: "skills/compound/SKILL.md", desc: "Converts review corrections and postmortems into permanent types, lints, CI checks, and tests.", playbooks: ["incident-response.md", "repo-hardening.md", "ai-shift-left.md"] },
+        { id: "operate", short: "operate", x: 74, y: 218, r: 24, cluster: "Ops & Atlas", color: "var(--success)", modes: "INSTRUMENT · MONITOR · TRIAGE · POSTMORTEM", path: "skills/operate/SKILL.md", desc: "OTel + Sentry/CloudWatch/GCP/Datadog wiring, read-only monitoring -> Incident Reports, rollback, blameless postmortems.", playbooks: ["incident-response.md", "release.md", "pr-delivery.md"] },
+        { id: "system-atlas", short: "sys-atlas", x: 174, y: 184, r: 22, cluster: "Ops & Atlas", color: "var(--chart-4)", modes: "BRIEF · PR-REVIEW · CONTEXT-MAP · EXPLAINER", path: "skills/system-atlas/SKILL.md", desc: "gather_facts.py + zero-server Factory Cockpit (mandatory on every PR), Per-PR HTML Review Surface, code-map.md, Visual Explainers.", playbooks: ["opening-a-pr.md", "repo-hardening.md"] },
         { id: "investigate", short: "investigate", x: 184, y: 274, r: 20, cluster: "Ops & Atlas", color: "var(--chart-4)", modes: "HOW · WHY · TEACH · BLAST-RADIUS · RECALL", path: "skills/investigate/SKILL.md", desc: "Read-only codebase forensics, git history rationale, progressive visual teaching, executed blast-radius proof.", playbooks: ["investigation.md", "bug-fix.md"] },
         { id: "communicate", short: "comm", x: 246, y: 132, r: 20, cluster: "Ops & Atlas", color: "var(--chart-4)", modes: "CATCH-UP · TRAIL (TSV) · DOCS", path: "skills/communicate/SKILL.md", desc: "Async decision briefs + video walkthrough guide, formula-safe TSV decision trails, Diataxis plain-English docs.", playbooks: ["opening-a-pr.md", "factory-run.md"] },
         { id: "formal-verification", short: "formal", x: 432, y: 162, r: 19, cluster: "Specialist", color: "var(--chart-5)", modes: "TLA+ (TLC) · Lean 4 · statechart SVG", path: "skills/formal-verification/SKILL.md", desc: "Formal protocol/concurrency verification + bundled Mermaid/SVG statechart compiler.", playbooks: ["spec-and-scenarios.md"] },
-        { id: "llm-agent-architect", short: "llm-arch", x: 446, y: 276, r: 19, cluster: "Specialist", color: "var(--chart-5)", modes: "Prompt Cache · RAG · MCP/A2A · Evals", path: "skills/llm-agent-architect/SKILL.md", desc: "Production LLM/agent platform architecture, durable execution, OTel GenAI, pass^k evals.", playbooks: ["custom-workflow.md"] },
-        { id: "prompt-engineering", short: "prompt", x: 374, y: 314, r: 18, cluster: "Specialist", color: "var(--chart-5)", modes: "Structured Out · Injection Defense · DSPy", path: "skills/prompt-engineering/SKILL.md", desc: "Cache-friendly prompt prefixes, reasoning vs standard models, DSPy/GEPA optimization.", playbooks: ["skill-and-eval.md"] },
-        { id: "machine-learning-engineer", short: "ml-eng", x: 266, y: 320, r: 18, cluster: "Specialist", color: "var(--chart-5)", modes: "PyTorch · LoRA/GRPO · MLflow · vLLM", path: "skills/machine-learning-engineer/SKILL.md", desc: "End-to-end ML/DL lifecycle with 4 bundled Python scripts for features, training, tracking, eval.", playbooks: ["performance.md"] },
+        { id: "llm-agent-architect", short: "llm-arch", x: 446, y: 276, r: 19, cluster: "Specialist", color: "var(--chart-5)", modes: "Shift-Left L0-L4 · RAG · MCP/A2A · Evals", path: "skills/llm-agent-architect/SKILL.md", desc: "Production LLM/agent platform architecture, shift-left-and-distillation.md, durable execution, OTel GenAI, pass^k evals.", playbooks: ["ai-shift-left.md", "custom-workflow.md"] },
+        { id: "prompt-engineering", short: "prompt", x: 374, y: 314, r: 18, cluster: "Specialist", color: "var(--chart-5)", modes: "Structured Out · Injection Defense · DSPy", path: "skills/prompt-engineering/SKILL.md", desc: "Cache-friendly prompt prefixes, reasoning vs standard models, DSPy/GEPA optimization.", playbooks: ["skill-and-eval.md", "ai-shift-left.md"] },
+        { id: "machine-learning-engineer", short: "ml-eng", x: 266, y: 320, r: 18, cluster: "Specialist", color: "var(--chart-5)", modes: "PyTorch · LoRA/GRPO · MLflow · vLLM", path: "skills/machine-learning-engineer/SKILL.md", desc: "End-to-end ML/DL lifecycle with 4 bundled Python scripts for features, training, tracking, eval.", playbooks: ["performance.md", "ai-shift-left.md"] },
         { id: "chrome-developer", short: "chrome", x: 484, y: 218, r: 18, cluster: "Specialist", color: "var(--chart-5)", modes: "MV3 · WebGPU · WebNN · Wasm · PGlite", path: "skills/chrome-developer/SKILL.md", desc: "Chrome extensions, on-device AI (Transformers.js/WebLLM), WebGPU compute, IndexedDB demos.", playbooks: ["prototype.md"] }
       ];
 
       const PLAYBOOK_LANES = [
         { lane: "Product Management & Strategy (5)", color: "var(--chart-1)", items: ["product-strategy.md", "product-triage.md", "product-discovery.md", "spec-and-scenarios.md", "product-drift-audit.md"] },
-        { lane: "Engineering & Architecture (10)", color: "var(--chart-2)", items: ["repo-hardening.md", "investigation.md", "feature.md", "bug-fix.md", "refactoring.md", "db-migration.md (NEW)", "prototype.md", "performance.md", "visual-parity.md", "multi-phase-plan.md"] },
-        { lane: "Delivery, Prod Ops & Factory (8)", color: "var(--success)", items: ["opening-a-pr.md", "pr-delivery.md", "release.md (NEW)", "incident-response.md (NEW)", "factory-run.md", "session-handoff.md", "custom-workflow.md", "skill-and-eval.md"] },
-        { lane: "Mechanical Repo & CI Gates", color: "var(--primary)", items: ["scripts/validate-jstack.mjs (23 skills, 0 leaks)", "gather_facts.py --mode codemap (0 bypasses)", "bun test watch-pr (54/54 pass)", "design_audit.py --strict + css-audit.js"] }
+        { lane: "Engineering & Architecture (11)", color: "var(--chart-2)", items: ["ai-shift-left.md (NEW)", "repo-hardening.md", "investigation.md", "feature.md", "bug-fix.md", "refactoring.md", "db-migration.md", "prototype.md", "performance.md", "visual-parity.md", "multi-phase-plan.md"] },
+        { lane: "Delivery, Prod Ops & Factory (8)", color: "var(--success)", items: ["opening-a-pr.md", "pr-delivery.md", "release.md", "incident-response.md", "factory-run.md", "session-handoff.md", "custom-workflow.md", "skill-and-eval.md"] },
+        { lane: "Mechanical Repo & CI Gates", color: "var(--primary)", items: ["First-Use Bootstrap Gate (§4)", "Pre-Implementation Approval Gate (§4)", "Mandatory PR Cockpit CI Diff Gate", "scripts/validate-jstack.mjs (23 skills, 0 bypasses)", "design_audit.py --strict + css-audit.js"] }
       ];
 
       function renderConstellation() {
@@ -1146,8 +1234,236 @@
         ).join("");
       }
 
+      const ARCH_LAYERS = {
+        L1: {
+          title: "Layer 1: ADE Host & Portable Control Plane",
+          paths: ["skills/jstack-mode/SKILL.md", "skills/jstack-mode/references/setup.md", "plugin.json", "docs/harness/README.md"],
+          summary: "One flat skills/ tree with 23 progressive-disclosure skills, 24 playbooks, and 31 principles serves all 7 ADEs via symlinks or synced manifests with zero vendor lock-in.",
+          invariant: "Gate 0 (First-Use Bootstrap) checks PSP, verify-<app> + feature map, context/code maps, and Factory Cockpit before running normal delivery playbooks."
+        },
+        L2: {
+          title: "Layer 2: Execution-DAG Concurrency & Isolation Runtime",
+          paths: ["skills/jstack-mode/worker.md", "skills/orchestrate/SKILL.md", "skills/jstack-mode/playbooks/multi-phase-plan.md"],
+          summary: "Main Agent owns target code reading and writes serially by default. ROLE: SCOUT is strictly leaf with zero main-repo writes. ROLE: SLICE-OWNER activates only on explicit user opt-in over disjoint DAG lanes.",
+          invariant: "Zero nested Writer SWARMs; all parallel branches converge at a main-agent Join Barrier checked with git range-diff."
+        },
+        L3: {
+          title: "Layer 3: Mechanical Verification, Security & Telemetry Gates",
+          paths: ["scripts/validate-jstack.mjs", "skills/verify/SKILL.md", "skills/security-auditor/SKILL.md", "skills/operate/SKILL.md", "skills/compound/SKILL.md"],
+          summary: "Deterministic proofs beat prose: cold-start verify-<app> harnesses, progressive-disclosure security-auditor (6 refs), unslop audits, and operate telemetry feeding compound shift-left guardrails.",
+          invariant: "Zero real linter bypasses, zero legacy/IDE leaks, and every review or incident catch converts into a permanent automated check."
+        },
+        L4: {
+          title: "Layer 4: Comprehension Surfaces, Git & Cloud Delivery",
+          paths: ["docs/system-architecture.md", "docs/factory-cockpit.html", "skills/system-atlas/scripts/gather_facts.py", "skills/cloud-dev-env/SKILL.md"],
+          summary: "Human mental-model ownership via zero-server file:// HTML briefs (Factory Cockpit updated on every PR), Per-PR interactive review surfaces, CAS merge + SHA deploy fencing, and TTL-reaped OpenTofu CDEs.",
+          invariant: "CI blocks any PR that omits docs/factory-cockpit.html updates, drifts from docs/code-map.md, or fails design_audit.py --strict / css-audit.js."
+        }
+      };
+
+      const SEQUENCES = {
+        bootstrap: {
+          title: "1. First-Use Bootstrap (install / init / bootstrap / start jstack)",
+          docRef: "skills/jstack-mode/references/setup.md + docs/system-architecture.md §3.1",
+          actors: ["Operator", "jstack-mode", "PSP Skill", "verify", "system-atlas", "Repo & CI"],
+          steps: [
+            { from: 0, to: 1, label: "1. install / init / bootstrap / start jstack", note: "Triggered explicitly OR automatically on first use when PSP or verify-<app> is missing." },
+            { from: 1, to: 5, label: "2. Audit existing PSP, verify-*, maps, cockpit, AGENTS", note: "Idempotent check skips valid artifacts and lists every missing mandatory prerequisite." },
+            { from: 1, to: 2, label: "3. Run product-strategy-philosophy (CREATE)", note: "Mandatory gate: defines North Star, Anti-Goals, Even-Overs, and Taste Bars." },
+            { from: 2, to: 0, label: "4. Approve PSP (GATE 0)", gate: "GATE 0", note: "Operator signs off on docs/psp/ or PSP.md before any feature or delivery work begins." },
+            { from: 1, to: 3, label: "5. Run verify (CREATE-HARNESS + Feature Map)", note: "Generates verify-<app>/SKILL.md + features/README.md (3-5 files) and proves cold-start (empty greenfield repos defer to Slice 0)." },
+            { from: 1, to: 4, label: "6. CONTEXT-MAP + BRIEF + VISUAL-EXPLAINER", note: "Writes docs/system-context.md, generates docs/code-map.md, and authors docs/factory-cockpit.html." },
+            { from: 1, to: 5, label: "7. Write AGENTS.md + PR Cockpit CI Gate", note: "Locks always-use-jstack default and fails PRs that omit docs/factory-cockpit.html." },
+            { from: 1, to: 0, label: "8. Bootstrap Exit Gate PASS -> Ready", note: "Reports exact verified paths and transitions cleanly to the requested playbook." }
+          ]
+        },
+        feature: {
+          title: "2. Feature & Single-HTML Prototype Delivery",
+          docRef: "skills/jstack-mode/playbooks/feature.md + prototype.md + opening-a-pr.md",
+          actors: ["Operator", "Main Agent", "architect/proto", "implement", "verify/unslop", "Atlas & PR"],
+          steps: [
+            { from: 0, to: 1, label: "1. Request feature or UI change", note: "Main agent restates goal and smallest high-leverage path first." },
+            { from: 1, to: 1, label: "2. Gate 0 Check (PSP + verify + maps)", gate: "GATE 0", note: "Reads PSP, docs/system-context.md, and docs/code-map.md; routes to setup.md if missing." },
+            { from: 1, to: 2, label: "3. Draft 3-variant HTML mockup or SDD spec + DAG", note: "UI forks output one zero-server file:// HTML file (>=3 variants, localStorage + Reset)." },
+            { from: 2, to: 0, label: "4. Pick variant / approve spec (GATE 1)", gate: "GATE 1", note: "Pre-Implementation Approval Gate: zero production edits until operator approves." },
+            { from: 1, to: 3, label: "5. Build directly (Work -> Right -> Fast + OTel)", note: "Main agent writes production code directly with defensive defaults and telemetry." },
+            { from: 1, to: 4, label: "6. Live verify-<app> + unslop + security-auditor", note: "Runs real-surface proof, anti-slop audits, and security checks on the diff." },
+            { from: 1, to: 5, label: "7. Update Factory Cockpit + .audit/pr-review.html", note: "Updates docs/factory-cockpit.html (mandatory) and opens ready PR (<=40 lines)." },
+            { from: 5, to: 0, label: "8. Green CI -> Human Merge Approval (GATE 2)", gate: "GATE 2", note: "Pauses for explicit human merge approval after CI validate passes." }
+          ]
+        },
+        shiftleft: {
+          title: "3. AI-Native Shift-Left Feature (L4 -> L0)",
+          docRef: "skills/jstack-mode/playbooks/ai-shift-left.md + shift-left-and-distillation.md",
+          actors: ["Operator", "Main Agent", "llm-architect", "verify (Evals)", "implement/ops", "compound"],
+          steps: [
+            { from: 0, to: 1, label: "1. Build AI-enabled workflow or classifier", note: "Start on lowest compute tier that solves the job (L0 Code -> L4 Agent)." },
+            { from: 1, to: 2, label: "2. Classify Compute Tier + Gateway Design", note: "Reject unnecessary LLM hops where deterministic rules or small ML suffice." },
+            { from: 1, to: 3, label: "3. Build Golden Eval Dataset + Graders First", note: "Define pass^k accuracy, p95 latency, and token cost bars before prompting." },
+            { from: 1, to: 0, label: "4. Approve Tier, Evals & Budget (GATE 1)", gate: "GATE 1", note: "Operator approves compute tier and evaluation rubric before implementation." },
+            { from: 1, to: 4, label: "5. Implement + Log I/O & Confidence (OTel)", note: "Enforce schema validation, gateway routing, and structured trajectory capture." },
+            { from: 4, to: 3, label: "6. Pass Golden Evals + Cost/Latency Gates", note: "Verify empirical quality and cost ceilings against real fixtures." },
+            { from: 4, to: 5, label: "7. Distill High-Confidence Trajectories Left", note: "Promote stable L4/L3 paths into cheaper L2 ML classifiers or L0 code." },
+            { from: 5, to: 0, label: "8. Ship Lower-Cost Tier Proven on Same Evals", note: "Locks permanent regression evals and custom linters in CI." }
+          ]
+        },
+        factory: {
+          title: "4. Autonomous Factory Run (Opt-In Writer SWARM)",
+          docRef: "skills/jstack-mode/playbooks/factory-run.md + orchestrate + worker.md",
+          actors: ["Operator", "Main Coord", "SLICE-OWNER A", "SLICE-OWNER B", "SCOUT QA", "CI & Cockpit"],
+          steps: [
+            { from: 0, to: 1, label: "1. Approve PRD, DAG & Opt-In SWARM (GATE 1)", gate: "GATE 1", note: "Writer SWARM runs only when explicitly authorized over disjoint file lanes." },
+            { from: 1, to: 1, label: "2. Gate 0 + C1/C2 Serial Contract Freeze", gate: "GATE 0", note: "Confirms bootstrap & merge/deploy locks; freezes schemas/types in main agent." },
+            { from: 1, to: 2, label: "3a. Kickoff SLICE-OWNER A (Worktree/CDE)", note: "Line 1 worker.md, line 2 ROLE: SLICE-OWNER, strict Owns/Do-Not-Touch." },
+            { from: 1, to: 3, label: "3b. Kickoff SLICE-OWNER B (Parallel Disjoint)", note: "Runs concurrently in isolated worktree/CDE; zero nested Writer SWARMs." },
+            { from: 2, to: 1, label: "4. Converge at Join Barrier + git range-diff", note: "Main agent integrates lanes and proves zero silent trunk reversions." },
+            { from: 1, to: 4, label: "5. Non-Author SCOUT Holdouts + INTERROGATE", note: "Fresh leaf verifier (0 repo writes) grades live behavior against hidden scenarios." },
+            { from: 1, to: 5, label: "6. Update Cockpit + PR Review + Destroy CDEs", note: "Refreshes docs/factory-cockpit.html and runs tofu destroy with artifact preservation." },
+            { from: 5, to: 0, label: "7. CATCH-UP Brief -> Human Merge (GATE 2)", gate: "GATE 2", note: "Delivers verdict, satisfaction scores, and review links for final merge sign-off." }
+          ]
+        },
+        incident: {
+          title: "5. Production Incident Response & Bug Fix Shift-Left",
+          docRef: "skills/jstack-mode/playbooks/incident-response.md + bug-fix.md",
+          actors: ["Operator", "operate", "Main Agent", "verify (TDD)", "compound", "Repo & CI"],
+          steps: [
+            { from: 0, to: 1, label: "1. Poll Telemetry (Sentry / CloudWatch / GCP)", note: "Read-only keyless CLI fetches redacted error spikes correlated by GIT_SHA." },
+            { from: 1, to: 0, label: "2. Deliver INC-NNN Report + Mitigation Plan", note: "Summarizes blast radius, affected revision, and rollback/kill-switch options." },
+            { from: 0, to: 1, label: "3. Approve Rollback / Kill Switch (GATE 3)", gate: "GATE 3", note: "Stabilizes prod first with immutable digest rollback and /ready verification." },
+            { from: 2, to: 3, label: "4. Reproduce & Prove Root Cause (X because Y)", note: "Writes smallest failing behavior test confirming exact defect mechanism." },
+            { from: 2, to: 2, label: "5. Implement Minimal Root-Cause Fix", note: "Fixes all instances of pattern (pauses at Gate 1 if multi-file/structural)." },
+            { from: 3, to: 2, label: "6. Before/After Proof + unslop Clean", note: "Verifies exact reproduction passes on same surface with zero workarounds." },
+            { from: 2, to: 4, label: "7. Blameless Postmortem -> SHIFT-LEFT Rule", note: "Encodes defect class as permanent lint, strict type, or burn-rate alert." },
+            { from: 4, to: 5, label: "8. PR + Cockpit Update + CI Pass (GATE 2)", gate: "GATE 2", note: "Permanent immunity lands via PR waiting on human merge approval." }
+          ]
+        },
+        security: {
+          title: "6. Progressive-Disclosure Security Audit (SKILL.md + 6 Refs)",
+          docRef: "skills/security-auditor/SKILL.md + references/*.md",
+          actors: ["Operator", "security-auditor", "secrets ref", "stack refs", "reporting ref", "compound"],
+          steps: [
+            { from: 0, to: 1, label: "1. Request Security Audit / Pre-PR Sweep", note: "Loads lean ~115-line SKILL.md router instead of 680-line monolith." },
+            { from: 1, to: 1, label: "2. Phase 1 Recon (Stack, Entry Points, Targets)", note: "Identifies frontend/RSC, backend, AI/MCP, IaC, and CI/CD attack surfaces." },
+            { from: 1, to: 2, label: "3. Always Load secrets-and-scanners.md (Phase 2)", note: "Runs gitleaks/trufflehog/grep across working tree, .gitignore, and git history." },
+            { from: 1, to: 3, label: "4. Load Matching Stack Refs Only (Phases 3-7)", note: "Selectively reads frontend-and-rsc, backend-and-api, ai-llm-and-mcp, supply-chain-and-infra." },
+            { from: 3, to: 1, label: "5. Collect Confirmed Findings + File:Line Proof", note: "Skips irrelevant phases (e.g. Phase 5 AI/MCP marked N/A) to keep context sharp." },
+            { from: 1, to: 4, label: "6. Load reporting-and-triage.md (Phase 8)", note: "Ranks findings by CVSS v4.0, CISA KEV (immediate CRITICAL), and EPSS." },
+            { from: 4, to: 0, label: "7. Deliver Executive Summary + Remediations", note: "Includes Top 3 Actions, concrete fix snippets, and positive security findings." },
+            { from: 0, to: 5, label: "8. Shift Left Recurring Classes Into CI Lints", note: "Converts repeated vulnerability classes into permanent automated checks." }
+          ]
+        }
+      };
+
+      function renderArch() {
+        document.querySelectorAll("#arch-layers-svg .svg-hit").forEach((g) => {
+          const id = g.getAttribute("data-arch-layer");
+          const rect = g.querySelector("rect");
+          const sel = id === state.archLayer;
+          g.style.opacity = sel ? "1" : "0.78";
+          rect.setAttribute("stroke-width", sel ? "3.4" : "1.8");
+        });
+
+        const layer = ARCH_LAYERS[state.archLayer] || ARCH_LAYERS.L1;
+        document.getElementById("arch-layer-inspector").innerHTML =
+          '<div class="subcard stack-sm">' +
+            '<div class="row-between"><span class="h3">' + esc(layer.title) + '</span><span class="badge mono t-pri">' + esc(state.archLayer) + "</span></div>" +
+            '<p class="muted">' + esc(layer.summary) + "</p>" +
+            '<div class="row">' + layer.paths.map((p) => '<span class="chip mono">' + esc(p) + "</span>").join("") + "</div>" +
+          "</div>" +
+          '<div class="subcard stack-sm">' +
+            '<div class="h3">Enforced Architectural Invariant</div>' +
+            '<p class="muted">' + esc(layer.invariant) + "</p>" +
+            '<div class="row"><span class="chip mono chip-hi">docs/system-architecture.md</span><span class="chip mono">scripts/validate-jstack.mjs</span></div>' +
+          "</div>";
+
+        const seq = SEQUENCES[state.seqKey] || SEQUENCES.bootstrap;
+        const maxStep = seq.steps.length - 1;
+        if (state.seqStep > maxStep) state.seqStep = 0;
+
+        document.querySelectorAll("[data-seq]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-seq") === state.seqKey ? "true" : "false");
+        });
+        document.getElementById("seq-counter").textContent = state.seqAll ? "All " + seq.steps.length : (state.seqStep + 1) + " / " + seq.steps.length;
+
+        const svg = document.getElementById("seq-svg");
+        const actors = seq.actors;
+        const n = actors.length;
+        const marginX = 86;
+        const spanX = (980 - marginX * 2) / Math.max(n - 1, 1);
+        const xs = actors.map((_a, i) => Math.round(marginX + i * spanX));
+        const topY = 48;
+        const rowH = 42;
+        const bottomY = topY + 24 + seq.steps.length * rowH;
+
+        let out = '<defs>' +
+          '<marker id="sq-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path></marker>' +
+          '<marker id="sq-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)"></path></marker>' +
+          '<marker id="sq-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warning)"></path></marker>' +
+          "</defs>";
+
+        actors.forEach((name, i) => {
+          const x = xs[i];
+          out += '<line x1="' + x + '" y1="' + topY + '" x2="' + x + '" y2="' + bottomY + '" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4" />';
+          out += '<rect x="' + (x - 66) + '" y="10" width="132" height="34" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-width="1.6" />';
+          out += '<text x="' + x + '" y="31" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">' + esc(name) + "</text>";
+        });
+
+        seq.steps.forEach((st, idx) => {
+          const y = topY + 34 + idx * rowH;
+          const x1 = xs[st.from];
+          const x2 = xs[st.to];
+          const active = state.seqAll || idx <= state.seqStep;
+          const current = !state.seqAll && idx === state.seqStep;
+          const isGate = Boolean(st.gate);
+          const stroke = !active ? "var(--muted-foreground)" : isGate ? "var(--warning)" : "var(--primary)";
+          const marker = !active ? "url(#sq-dim)" : isGate ? "url(#sq-warn)" : "url(#sq-arr)";
+          const op = active ? "1" : "0.24";
+
+          out += '<g class="svg-hit" data-seq-step="' + idx + '" tabindex="0" role="button" aria-label="' + esc(st.label) + '" style="opacity:' + op + '">';
+          if (current) {
+            out += '<rect x="14" y="' + (y - 22) + '" width="952" height="36" rx="8" fill="var(--primary)" opacity="0.09" />';
+          }
+          if (st.from === st.to) {
+            out += '<path d="M ' + x1 + " " + (y - 6) + " L " + (x1 + 52) + " " + (y - 6) + " L " + (x1 + 52) + " " + (y + 10) + " L " + (x1 + 4) + " " + (y + 10) + '" fill="none" stroke="' + stroke + '" stroke-width="' + (current ? "2.8" : "2") + '" marker-end="' + marker + '" />';
+            out += '<text x="' + (x1 + 60) + '" y="' + (y + 4) + '" fill="var(--foreground)" font-size="12" font-weight="' + (current ? "700" : "600") + '">' + esc(st.label) + "</text>";
+          } else {
+            const dir = x2 > x1 ? 1 : -1;
+            out += '<line x1="' + x1 + '" y1="' + y + '" x2="' + (x2 - dir * 5) + '" y2="' + y + '" stroke="' + stroke + '" stroke-width="' + (current ? "2.8" : "2") + '" ' + (current ? 'class="dash-flow"' : "") + ' marker-end="' + marker + '" />';
+            const midX = Math.round((x1 + x2) / 2);
+            out += '<rect x="' + (midX - 150) + '" y="' + (y - 19) + '" width="300" height="16" rx="4" fill="var(--content)" opacity="0.92" />';
+            out += '<text x="' + midX + '" y="' + (y - 7) + '" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="' + (current ? "700" : "600") + '">' + esc(st.label) + "</text>";
+          }
+          if (isGate) {
+            out += '<rect x="18" y="' + (y - 12) + '" width="56" height="20" rx="10" fill="var(--warning)" opacity="0.2" stroke="var(--warning)" stroke-width="1.2" />';
+            out += '<text x="46" y="' + (y + 2) + '" text-anchor="middle" fill="var(--warning)" font-size="10" font-weight="700">' + esc(st.gate) + "</text>";
+          }
+          out += "</g>";
+        });
+
+        svg.setAttribute("viewBox", "0 0 980 " + (bottomY + 14));
+        svg.innerHTML = out;
+        svg.querySelectorAll("[data-seq-step]").forEach((g) => {
+          const pick = () => { state.seqAll = false; state.seqStep = Number(g.getAttribute("data-seq-step")); save(); renderArch(); };
+          g.addEventListener("click", pick);
+          g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+        });
+
+        const activeStep = seq.steps[state.seqStep] || seq.steps[0];
+        document.getElementById("seq-inspector").innerHTML =
+          '<div class="subcard stack-sm">' +
+            '<div class="row-between"><span class="h3">' + esc(seq.title) + '</span><span class="badge mono">' + esc(state.seqAll ? "Full Flow" : "Step " + (state.seqStep + 1)) + "</span></div>" +
+            '<div class="mono t-pri" style="font-size:12px;">' + esc(activeStep.label) + "</div>" +
+            '<p class="muted">' + esc(activeStep.note) + "</p>" +
+          "</div>" +
+          '<div class="subcard stack-sm">' +
+            '<div class="h3">Source Playbook &amp; Markdown Diagram</div>' +
+            '<p class="muted">Click any message arrow in the diagram above or use Prev/Next Step to walk through the flow one handoff at a time.</p>' +
+            '<div class="row"><span class="chip mono chip-hi">' + esc(seq.docRef) + "</span></div>" +
+          "</div>";
+      }
+
       function renderTabs() {
-        ["loop", "dag", "ops", "constellation"].forEach((t) => {
+        ["loop", "dag", "ops", "constellation", "arch"].forEach((t) => {
           const active = state.tab === t;
           document.getElementById("tab-" + t).setAttribute("aria-selected", active ? "true" : "false");
           document.getElementById("panel-" + t).hidden = !active;
@@ -1161,9 +1477,10 @@
         renderDag(false);
         renderLife();
         renderConstellation();
+        renderArch();
       }
 
-      ["loop", "dag", "ops", "constellation"].forEach((t) => {
+      ["loop", "dag", "ops", "constellation", "arch"].forEach((t) => {
         document.getElementById("tab-" + t).addEventListener("click", () => {
           state.tab = t;
           save();
@@ -1231,6 +1548,44 @@
         state.search = e.target.value;
         save();
         renderConstellation();
+      });
+
+      document.querySelectorAll("#arch-layers-svg .svg-hit").forEach((g) => {
+        const pick = () => { state.archLayer = g.getAttribute("data-arch-layer"); save(); renderArch(); };
+        g.addEventListener("click", pick);
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      });
+
+      document.querySelectorAll("[data-seq]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.seqKey = btn.getAttribute("data-seq");
+          state.seqStep = 0;
+          state.seqAll = true;
+          save();
+          renderArch();
+        });
+      });
+
+      document.getElementById("seq-prev").addEventListener("click", () => {
+        const len = (SEQUENCES[state.seqKey] || SEQUENCES.bootstrap).steps.length;
+        state.seqAll = false;
+        state.seqStep = (state.seqStep - 1 + len) % len;
+        save();
+        renderArch();
+      });
+
+      document.getElementById("seq-next").addEventListener("click", () => {
+        const len = (SEQUENCES[state.seqKey] || SEQUENCES.bootstrap).steps.length;
+        state.seqAll = false;
+        state.seqStep = (state.seqStep + 1) % len;
+        save();
+        renderArch();
+      });
+
+      document.getElementById("seq-all").addEventListener("click", () => {
+        state.seqAll = !state.seqAll;
+        save();
+        renderArch();
       });
 
       document.getElementById("btn-theme").addEventListener("click", () => {
