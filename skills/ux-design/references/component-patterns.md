@@ -11,7 +11,7 @@ Detailed specifications for core SaaS and AI-native UI components with complete 
 6. [Empty States](#6-empty-states)
 7. [Modals (`<dialog>`), Popovers & Anchor Positioning](#7-modals-dialog-popovers--anchor-positioning)
 8. [Toast Notifications](#8-toast-notifications)
-9. [Command Palette](#9-command-palette)
+9. [Command Palette (`Cmd/Ctrl + K`)](#9-command-palette-cmdctrl--k)
 10. [Skeleton Loading States](#10-skeleton-loading-states)
 11. [Status Badges](#11-status-badges)
 12. [AI-Native SaaS UX Patterns](#12-ai-native-saas-ux-patterns)
