@@ -211,8 +211,39 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
 .sl-item { border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; margin-bottom: 8px; background: var(--canvas); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
 .sl-item[data-status="queued"] { border-left: 4px solid var(--accent); }
 .sl-item[data-status="done"] { border-left: 4px solid var(--good); opacity: 0.75; }
-.sl-actions { display: flex; gap: 5px; flex-shrink: 0; }
+.sl-title-btn { background: transparent; border: 0; padding: 0; min-height: 24px; text-align: left; font-weight: 700; font-size: 13.5px; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sl-title-btn:hover { color: var(--accent); text-decoration: underline; }
+.sl-actions { display: flex; gap: 5px; flex-shrink: 0; flex-wrap: wrap; }
 .sl-actions button { min-height: 30px; padding: 3px 9px; font-size: 12px; }
+.spec-modal-backdrop {
+  position: fixed; inset: 0; z-index: 160;
+  background: rgba(16, 16, 15, 0.56);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.spec-modal {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: 14px;
+  width: 100%; max-width: 680px; max-height: 88vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+}
+.spec-modal-head {
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+  background: var(--canvas); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+}
+.spec-modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.spec-modal-foot {
+  padding: 12px 16px; border-top: 1px solid var(--border); background: var(--canvas);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.spec-sec-lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.spec-plan-list { margin: 0; padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.spec-files { display: flex; flex-wrap: wrap; gap: 6px; }
+.spec-code {
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; line-height: 1.5;
+  background: var(--canvas); border: 1px solid var(--border); border-radius: 8px;
+  padding: 9px 11px; white-space: pre-wrap; word-break: break-word; margin: 0;
+}
 .tree-box { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; line-height: 1.65; background: var(--canvas); border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow-x: auto; white-space: pre; }
 .skill-meter { height: 8px; border-radius: 6px; background: var(--surface-2); overflow: hidden; margin-top: 4px; }
 .skill-fill { height: 100%; background: var(--accent); border-radius: 6px; }
@@ -247,6 +278,8 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
     bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
     width: auto; max-width: none; padding: 12px 14px; font-size: 13.5px;
   }
+  .spec-modal-backdrop { align-items: flex-end; padding: 0; }
+  .spec-modal { border-radius: 16px 16px 0 0; max-height: 90vh; }
 }
 </style>
 </head>
@@ -259,7 +292,7 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 8h7M8 4.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       jshearin01/jstack
     </span>
-    <span class="pill info">PR #19 · Bootstrap Gate, Sec Split &amp; Arch Docs</span>
+    <span class="pill info">PR #20 · Visual Chat Specs &amp; Check Plan Modal</span>
     <span class="pill good">Strategy: Aligned</span>
     <span class="pill good">CI: validate PASS</span>
     <span class="pill good desktop-only">0 real linter bypasses</span>
@@ -285,22 +318,22 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
   <section class="v3-deck" aria-label="Latest Pull Request Summary">
     <div class="v3-deck-top">
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0">
-        <span class="pill info">Latest PR #19</span>
-        <strong>First-Use Bootstrap Gate, Progressive <code>security-auditor</code> Split &amp; System Architecture Sequence Diagrams</strong>
+        <span class="pill info">Latest PR #20</span>
+        <strong>Visual Chat Spec Standard &amp; Clickable Plan/Spec Modal for Suggested Next Checks</strong>
         <span class="pill good">Strategy Aligned</span>
-        <button type="button" class="tip-btn" data-tip-title="Product Strategy Alignment" data-tip="Checked against PSP.md: keeps skills lean at 23 total while mechanically enforcing first-use bootstrap (PSP, verify-<app> + feature map, context/code maps, cockpit), splitting security-auditor into SKILL.md + 6 references, and adding docs/system-architecture.md + visual explainer sequence diagrams." aria-label="Explain Product Strategy Alignment">?</button>
+        <button type="button" class="tip-btn" data-tip-title="Product Strategy Alignment" data-tip="Checked against PSP.md: keeps skills lean at 23 total, encodes the hybrid Visual Chat Spec format (Mermaid + mobile-safe wireframe + Spec Scorecard) in jstack-mode, and upgrades Suggested Next Checks into clickable plan/spec detail modals across system-atlas and docs/factory-cockpit.html." aria-label="Explain Product Strategy Alignment">?</button>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button type="button" id="v3-toggle-deck" style="min-height:30px;font-size:12px" aria-expanded="true">Details ▴</button>
-        <button type="button" id="v3-jump-arch" style="min-height:30px;font-size:12px">Architecture (PR #19) →</button>
+        <button type="button" id="v3-jump-arch" style="min-height:30px;font-size:12px">Architecture (PR #20) →</button>
         <button type="button" id="v3-jump-proto" style="min-height:30px;font-size:12px">Mockups</button>
       </div>
     </div>
     <div class="v3-deck-grid" id="v3-deck-grid">
-      <div><strong>Modules Changed:</strong> <code>jstack-mode</code> (bootstrap gate + 4 playbooks), <code>security-auditor</code> (<code>SKILL.md</code> + 6 refs), <code>docs/system-architecture.md</code>, <code>docs/jstack-visual-explainer.html</code>, <code>validate-jstack.mjs</code>, <code>README.md</code>, <code>AGENTS.md</code></div>
-      <div><strong>Checks Verified:</strong> <code>validate-jstack.mjs</code> (First-Use Bootstrap Gate §4 + 148 MD links + 0 bypasses), UI/CSS audits (100/100 on both HTML apps), <code>docs/code-map.md</code> diff</div>
+      <div><strong>Modules Changed:</strong> <code>jstack-mode/SKILL.md</code>, <code>communicate/SKILL.md</code>, <code>spec-prd/SKILL.md</code>, <code>system-atlas</code> (<code>SKILL.md</code> + <code>html-design-system.md</code>), <code>validate-jstack.mjs</code>, <code>docs/factory-cockpit.html</code></div>
+      <div><strong>Checks Verified:</strong> <code>validate-jstack.mjs</code> (Visual Chat Specs + Cockpit Check Modal §4 + 0 bypasses), UI/CSS audits (100/100), <code>docs/code-map.md</code> diff</div>
       <div><strong>Repo Footprint:</strong> 23 skills (18 core + 5 domain), 31 principles, 24 playbooks, 3 synced plugin manifests</div>
-      <div><strong>Next Checks to Automate:</strong> 2 fresh shift-left candidates queued</div>
+      <div><strong>Next Checks to Automate:</strong> 3 grounded shift-left specs with clickable plans &amp; copyable prompts</div>
     </div>
   </section>
 
@@ -321,9 +354,21 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color
   <div id="tip-pop-body"></div>
 </div>
 
+<!-- ACCESSIBLE SUGGESTED CHECK PLAN / SPEC MODAL -->
+<div class="spec-modal-backdrop" id="spec-modal-backdrop" hidden>
+  <div class="spec-modal" role="dialog" aria-modal="true" aria-labelledby="spec-modal-title">
+    <div class="spec-modal-head">
+      <div id="spec-modal-head-inner" style="min-width:0"></div>
+      <button type="button" id="spec-modal-close" aria-label="Close check specification" style="min-height:30px;padding:3px 10px;font-size:15px">×</button>
+    </div>
+    <div class="spec-modal-body" id="spec-modal-body"></div>
+    <div class="spec-modal-foot" id="spec-modal-foot"></div>
+  </div>
+</div>
+
 <script>
-const STORAGE_KEY = "jstack-brief:jshearin01-jstack:v12";
-const LATEST_PR = "PR #19";
+const STORAGE_KEY = "jstack-brief:jshearin01-jstack:v13";
+const LATEST_PR = "PR #20";
 
 const TABS = [
   { id: "status", label: "Factory Status", short: "Status", icon: "◎", badge: LATEST_PR },
@@ -342,30 +387,30 @@ const PLANES = [
 ];
 
 const SUBSYSTEMS = [
-  { id: "jstack-mode", label: "jstack-mode", infra: "browser", runtime: "ADE Host · 24 Playbooks", plane: "p-ade", touched: true, diff: "PR #19 upgraded SKILL.md, setup.md, feature.md, spec-and-scenarios.md, product-triage.md, and factory-run.md to auto-bootstrap on first use (install/init/bootstrap/start) and block regular jstack playbooks until PSP, verify-<app> + feature map, context/code maps, and Factory Cockpit exist.", role: "Front-door router (SKILL.md), 31 principles, 24 playbooks, and subagent contract guiding every task.", entry: "skills/jstack-mode/SKILL.md", scripts: ["SKILL.md", "setup.md", "feature.md", "spec-and-scenarios.md", "product-triage.md", "factory-run.md"], children: [
-    { name: "First-Use Bootstrap Gate", runtime: "SKILL.md + setup.md", touched: true, diff: "PR #19 routes install/init/bootstrap/start jstack and any unbootstrapped repo directly to setup.md; requires PSP + verify-<app> feature map + context/code maps + cockpit before using jstack." },
-    { name: "Playbook Runner", runtime: "24 Playbooks", touched: true, diff: "PR #19 wired prerequisite bootstrap checks into feature.md, spec-and-scenarios.md, product-triage.md, and factory-run.md." },
+  { id: "jstack-mode", label: "jstack-mode", infra: "browser", runtime: "ADE Host · 24 Playbooks", plane: "p-ade", touched: true, diff: "PR #20 codified the Visual Chat Spec format (Mermaid diagram + compact mobile-safe <=48-col wireframe + 3-row Spec Scorecard) in SKILL.md, communicate/SKILL.md, and spec-prd/SKILL.md.", role: "Front-door router (SKILL.md), 31 principles, 24 playbooks, and subagent contract guiding every task.", entry: "skills/jstack-mode/SKILL.md", scripts: ["SKILL.md", "setup.md", "communicate/SKILL.md", "spec-prd/SKILL.md"], children: [
+    { name: "Visual Chat Specs", runtime: "SKILL.md + communicate", touched: true, diff: "PR #20 standardized quick in-chat design/plan/spec replies around Mermaid flow + mobile-safe box wireframe + Spec Scorecard." },
+    { name: "First-Use Bootstrap Gate", runtime: "SKILL.md + setup.md" },
     { name: "Merge & Deploy Safety", runtime: "merge-and-deploy-safety.md" }
   ]},
-  { id: "product-strategy", label: "product-strategy", infra: "browser", runtime: "ADE Host · PSP & PRDs", plane: "p-ade", role: "Product Strategy Philosophy (PSP.md), interactive spec interviews (spec-prd), and UX prototype rules.", entry: "PSP.md", scripts: ["PSP.md", "product-strategy-philosophy/SKILL.md", "spec-prd/SKILL.md"], children: [
+  { id: "product-strategy", label: "product-strategy", infra: "browser", runtime: "ADE Host · PSP & PRDs", plane: "p-ade", touched: true, diff: "PR #20 aligned spec-prd Mode 4 PLAN with Visual Chat Specs for quick inline design/plan approvals.", role: "Product Strategy Philosophy (PSP.md), interactive spec interviews (spec-prd), and UX prototype rules.", entry: "PSP.md", scripts: ["PSP.md", "product-strategy-philosophy/SKILL.md", "spec-prd/SKILL.md"], children: [
     { name: "Strategy & Avoid-List", runtime: "PSP.md" },
-    { name: "Spec Interview", runtime: "spec-prd" },
+    { name: "Spec Interview", runtime: "spec-prd", touched: true, diff: "PR #20 linked spec-prd PLAN mode to the Visual Chat Spec format for concise in-chat approvals." },
     { name: "3-Variant Mockup Gate", runtime: "prototype.md" }
   ]},
-  { id: "implement", label: "implement", infra: "browser", runtime: "ADE Host · 4 Modes + 6 Refs", plane: "p-ade", touched: true, diff: "PR #19 split sibling security-auditor/SKILL.md (681 lines) into a ~100-line router + 6 progressive-disclosure references matching implement/ and architect/.", role: "Senior engineering implementation skill bridging architect (design) and verify/unslop/security-auditor (proof) for writing resilient, 2 AM readable code.", entry: "skills/implement/SKILL.md", scripts: ["SKILL.md", "typescript-patterns.md", "python-async-fastapi.md", "custom-linters.md", "security-auditor/references/"], children: [
+  { id: "implement", label: "implement", infra: "browser", runtime: "ADE Host · 4 Modes + 6 Refs", plane: "p-ade", role: "Senior engineering implementation skill bridging architect (design) and verify/unslop/security-auditor (proof) for writing resilient, 2 AM readable code.", entry: "skills/implement/SKILL.md", scripts: ["SKILL.md", "typescript-patterns.md", "python-async-fastapi.md", "custom-linters.md", "security-auditor/references/"], children: [
     { name: "TypeScript & Python", runtime: "typescript + fastapi refs" },
     { name: "Concurrency & Async", runtime: "concurrency-and-performance.md" },
-    { name: "Security Auditor Split", runtime: "SKILL.md + 6 refs", touched: true, diff: "PR #19 extracted secrets, frontend/RSC, backend/API, AI/MCP, supply-chain/IaC, and reporting templates into skills/security-auditor/references/." }
+    { name: "Security Auditor Split", runtime: "SKILL.md + 6 refs" }
   ]},
-  { id: "validate-jstack", label: "validate-jstack", infra: "container", runtime: "Node 22 CLI · 6 Gates", plane: "p-cli", touched: true, diff: "PR #19 added deterministic §4 checks asserting that SKILL.md routes install/init/bootstrap/start triggers, enforces the First-Use Bootstrap & PSP/Verify Prerequisite Gate, setup.md makes PSP + verify-<app> feature map + cockpit mandatory, and entry playbooks route missing prerequisites to setup.md.", role: "Deterministic repository validator checking skill frontmatter, 3 synced manifests, internal links, First-Use Bootstrap + Pre-Implementation + PR cockpit gates, cockpit em-dashes, zero vendor leaks, zero real linter bypasses, and inline JS parsing.", entry: "scripts/validate-jstack.mjs", scripts: ["validate-jstack.mjs"], children: [
+  { id: "validate-jstack", label: "validate-jstack", infra: "container", runtime: "Node 22 CLI · 6 Gates", plane: "p-cli", touched: true, diff: "PR #20 added §4 assertions enforcing the Visual Chat Spec rule in jstack-mode/SKILL.md and the clickable Suggested Next Checks plan/spec modal in docs/factory-cockpit.html.", role: "Deterministic repository validator checking skill frontmatter, 3 synced manifests, internal links, Bootstrap + Pre-Implementation + Visual Chat Spec + Cockpit Modal gates, zero vendor leaks, zero real linter bypasses, and inline JS parsing.", entry: "scripts/validate-jstack.mjs", scripts: ["validate-jstack.mjs"], children: [
     { name: "Skill & Manifest Check", runtime: "Sections 1-2" },
-    { name: "Link, Bootstrap & Cockpit Check", runtime: "Sections 3-4", touched: true, diff: "PR #19 added First-Use Bootstrap Gate checks across SKILL.md, setup.md, and 4 entry playbooks." },
+    { name: "Link, Spec & Modal Check", runtime: "Sections 3-4", touched: true, diff: "PR #20 checks Visual Chat Spec contract and cockpit role=dialog plan/spec modal." },
     { name: "Leak, Bypass & Syntax", runtime: "Sections 5-6" }
   ]},
-  { id: "system-atlas", label: "system-atlas", infra: "container", runtime: "Python 3 + Visual Explainer", plane: "p-cli", touched: true, diff: "PR #19 added docs/system-architecture.md (4-layer architecture + 6 Mermaid playbook sequence diagrams), upgraded docs/jstack-visual-explainer.html with Tab 5 interactive sequences and synced 24-playbook/31-principle counts, regenerated docs/code-map.md, and updated docs/factory-cockpit.html.", role: "Collects grounded repo metrics, generates deterministic Markdown Code Maps, templates docs/system-context.md, and powers docs/factory-cockpit.html + interactive visual explainers.", entry: "skills/system-atlas/SKILL.md", scripts: ["gather_facts.py", "docs/system-architecture.md", "docs/jstack-visual-explainer.html", "docs/code-map.md", "docs/factory-cockpit.html"], children: [
-    { name: "System Architecture & Sequences", runtime: "system-architecture.md", touched: true, diff: "PR #19 added 4-layer architecture diagram, Gates 0-3 table, and 6 Mermaid sequence diagrams." },
-    { name: "Visual Explainer Tab 5", runtime: "jstack-visual-explainer.html", touched: true, diff: "PR #19 added Gate 0 badge, 24-playbook sync, and interactive Tab 5 Architecture + 6 Playbook Sequence Diagrams." },
-    { name: "Factory Cockpit", runtime: "docs/factory-cockpit.html", touched: true, diff: "PR #19 refreshed docs/factory-cockpit.html with Bootstrap Gate, security-auditor split, and architecture docs." }
+  { id: "system-atlas", label: "system-atlas", infra: "container", runtime: "Python 3 + Visual Explainer", plane: "p-cli", touched: true, diff: "PR #20 upgraded system-atlas/SKILL.md, html-design-system.md, and docs/factory-cockpit.html so Suggested Next Checks open detailed plan/spec modals with files, proof commands, and 1-click copyable agent prompts.", role: "Collects grounded repo metrics, generates deterministic Markdown Code Maps, templates docs/system-context.md, and powers docs/factory-cockpit.html + interactive visual explainers.", entry: "skills/system-atlas/SKILL.md", scripts: ["gather_facts.py", "html-design-system.md", "docs/system-architecture.md", "docs/jstack-visual-explainer.html", "docs/factory-cockpit.html"], children: [
+    { name: "Design System Contract", runtime: "html-design-system.md", touched: true, diff: "PR #20 requires clickable plan/spec modals on Suggested Next Checks in all generated Factory Cockpits." },
+    { name: "Visual Explainer Tab 5", runtime: "jstack-visual-explainer.html" },
+    { name: "Factory Cockpit", runtime: "docs/factory-cockpit.html", touched: true, diff: "PR #20 added clickable Suggested Next Checks plan/spec modal, retired stale chk-5, and fixed Tab 4 counts." }
   ]},
   { id: "formal-verification", label: "formal-verification", infra: "container", runtime: "TypeScript + TLA+ / Lean4", plane: "p-cli", role: "Automated model checking pipeline compiling state machines and running TLC/Lean4 proofs + statechart SVG rendering across 80 TypeScript files.", entry: "skills/formal-verification/scripts/run.ts", scripts: ["statechart", "statechart.ts", "render.md"], children: [
     { name: "Frontend Parsers", runtime: "frontends/*.ts" },
@@ -419,16 +464,81 @@ const EDGES = [
 ];
 
 const PR_LEDGER = [
+  { pr: "#20", title: "Visual Chat Spec Standard & Clickable Plan/Spec Modal for Suggested Next Checks", strategy: "Aligned", changed: "jstack-mode/SKILL.md, communicate, spec-prd, system-atlas, validate-jstack.mjs, docs/factory-cockpit.html", checks: "Visual Chat Spec + Cockpit Next-Checks Modal (§4)", sandbox: "Local CLI + CI", skills: "jstack-mode, system-atlas, communicate, ux-design" },
   { pr: "#19", title: "First-Use Bootstrap Gate, Progressive security-auditor Split & System Architecture Sequence Diagrams", strategy: "Aligned", changed: "jstack-mode, security-auditor/references/*, docs/system-architecture.md, docs/jstack-visual-explainer.html, validate-jstack.mjs, README.md", checks: "First-Use Bootstrap Gate (§4) + 148 MD link check + HTML UI/CSS audits", sandbox: "Local CLI + CI", skills: "jstack-mode, security-auditor, verify, system-atlas" },
   { pr: "#18", title: "Enforce Default jstack Bootstrap Directive & Mandatory PR Factory Cockpit Gate", strategy: "Aligned", changed: "setup.md, opening-a-pr.md, system-atlas, AGENTS.md, validate-jstack.mjs, validate.yml", checks: "Bootstrap default-on + PR cockpit diff CI gate", sandbox: "Local CLI + CI", skills: "jstack-mode, system-atlas, compound" },
   { pr: "#17", title: "Add AI-Native Shift-Left Architecture, Eval-First Contracts & Guardrail Templates", strategy: "Aligned", changed: "ai-shift-left.md, shift-left-and-distillation.md, custom-linters.md, operate, ai-native-org", checks: "Principle #31, Playbook #24, TS/Py gateway + eval linters", sandbox: "Local CLI + CI", skills: "jstack-mode, llm-agent-architect, operate, implement" },
-  { pr: "#16", title: "Enforce Pre-Implementation Approval Gate Before Coding", strategy: "Aligned", changed: "jstack-mode/SKILL.md, feature.md, implement/SKILL.md, validate-jstack.mjs", checks: "Pre-Implementation Approval Gate validator (§4)", sandbox: "Local CLI + CI", skills: "jstack-mode, implement, compound" },
-  { pr: "#15", title: "Add Standalone Zero-Server jstack Visual Explainer & CI Gates", strategy: "Aligned", changed: "docs/jstack-visual-explainer.html, validate-jstack.mjs, validate.yml", checks: "Visual explainer UI/CSS + inline JS CI audits", sandbox: "Local CLI + CI", skills: "system-atlas, ux-design, unslop" }
+  { pr: "#16", title: "Enforce Pre-Implementation Approval Gate Before Coding", strategy: "Aligned", changed: "jstack-mode/SKILL.md, feature.md, implement/SKILL.md, validate-jstack.mjs", checks: "Pre-Implementation Approval Gate validator (§4)", sandbox: "Local CLI + CI", skills: "jstack-mode, implement, compound" }
 ];
 
 const NEXT_CHECKS = [
-  { id: "chk-4", title: "Add reusable CI pipeline linter script checking concurrency locks & banning -lock=false", source: "PR #10 merge-and-deploy-safety", impact: "Turns merge-and-deploy-safety.md Section 3 into a runnable one-command audit for target repos", effort: "20m" },
-  { id: "chk-5", title: "Run watch-pr TypeScript compile proofs (tsc --noEmit) in GitHub Actions validate.yml", source: "watch-pr/types.compile.ts", impact: "Verifies negative PR state-machine types automatically in CI on every PR", effort: "15m" }
+  {
+    id: "chk-4",
+    title: "Add reusable CI pipeline & Terraform lock linter CLI",
+    source: "PR #10 merge-and-deploy-safety.md §3",
+    targetGate: "Reusable Node CLI + CI Workflow",
+    impact: "Turns merge-and-deploy-safety.md into a runnable one-command audit catching missing deploy locks and Terraform -lock=false",
+    effort: "25m",
+    problem: "Deploy concurrency rules, monotonic SHA ancestry fencing, pinned 40-char GitHub Action SHAs, and Terraform state-lock safety currently live as prose in merge-and-deploy-safety.md. Target repos can silently drop cancel-in-progress: false or pass -lock=false without failing CI.",
+    plan: [
+      "Create zero-dependency scripts/audit-pipeline-locks.mjs scanning .github/workflows/*.yml and infra/**/*.tf in any target repo.",
+      "Fail on deploy jobs lacking concurrency.cancel-in-progress: false, third-party uses: tags not pinned to 40-char commit SHAs, or shell steps containing -lock=false.",
+      "Add unit fixture tests proving both clean workflows (exit 0) and intentional lock-bypass violations (exit 1 with exact file:line diagnostics).",
+      "Reference the script from skills/jstack-mode/references/merge-and-deploy-safety.md and run it inside .github/workflows/validate.yml."
+    ],
+    files: [
+      "scripts/audit-pipeline-locks.mjs",
+      "skills/jstack-mode/references/merge-and-deploy-safety.md",
+      ".github/workflows/validate.yml"
+    ],
+    proof: "node scripts/audit-pipeline-locks.mjs --repo . && node scripts/audit-pipeline-locks.mjs --self-test\n# Negative proof: inject -lock=false in a temp fixture and confirm exit code 1 with file:line error.",
+    prompt: "Use jstack-mode to implement scripts/audit-pipeline-locks.mjs per merge-and-deploy-safety.md §3 (check deploy concurrency cancel-in-progress: false, pinned 40-char Action SHAs, and ban -lock=false), add self-test negative proofs, and wire it into .github/workflows/validate.yml."
+  },
+  {
+    id: "chk-6",
+    title: "Validate Markdown #heading anchors & run prose-slop scanner in PR CI",
+    source: "scripts/validate-jstack.mjs §3 + skills/unslop/",
+    targetGate: "validate-jstack.mjs §3 + GitHub Actions CI",
+    impact: "Catches broken in-page #section links and AI prose fluff across all 148 Markdown files before human review",
+    effort: "20m",
+    problem: "validate-jstack.mjs §3 currently strips #fragment anchors before checking link targets, so links to renamed headings silently break. Meanwhile skills/unslop/scripts/text-scanner.js is bundled but not yet run automatically on changed docs in PR CI.",
+    plan: [
+      "Extend scripts/validate-jstack.mjs §3 to parse GitHub-style heading slugs from target Markdown files and verify non-empty #anchor fragments resolve.",
+      "Add a CI step in .github/workflows/validate.yml running node skills/unslop/scripts/text-scanner.js against Markdown files modified in the PR diff.",
+      "Confirm zero false positives across existing README.md, docs/*.md, and skills/**/*.md files.",
+      "Verify negative proof by pointing a test link at #missing-heading and confirming validate-jstack.mjs exits 1."
+    ],
+    files: [
+      "scripts/validate-jstack.mjs",
+      ".github/workflows/validate.yml",
+      "skills/unslop/scripts/text-scanner.js"
+    ],
+    proof: "node scripts/validate-jstack.mjs && node skills/unslop/scripts/text-scanner.js README.md docs/system-architecture.md\n# Negative proof: add a broken #nonexistent-anchor link in a scratch check and confirm exit 1.",
+    prompt: "Use jstack-mode to upgrade scripts/validate-jstack.mjs §3 to validate Markdown #heading anchors and add a PR-diff text-scanner.js prose check in .github/workflows/validate.yml."
+  },
+  {
+    id: "chk-7",
+    title: "Dogfood project-local verify-jstack harness & user-POV feature map",
+    source: "PR #19 First-Use Bootstrap Gate (setup.md §3.2)",
+    targetGate: "Project-Local Verification Skill",
+    impact: "Dogfoods jstack's own Gate 0 bootstrap requirement with repeatable cold-start recipes for every repo CLI and HTML surface",
+    effort: "30m",
+    problem: "PR #19 made verify-<app>/SKILL.md + verify-<app>/features/README.md mandatory for every bootstrapped repo, yet jstack itself still lists cold-start commands only in AGENTS.md without a structured user-POV feature map.",
+    plan: [
+      "Run verify (CREATE-HARNESS mode) to scaffold .agents/skills/verify-jstack/SKILL.md (Launch, Doctor, Drive, Evidence, Cleanup).",
+      "Create .agents/skills/verify-jstack/features/README.md plus 4 user-POV feature maps: repo-validation.md, codemap-and-cockpit.md, visual-explainer.md, and watch-pr-cli.md.",
+      "Cold-start prove every recipe end-to-end and verify proof artifacts survive cleanup cleanly.",
+      "Add a §4 check in scripts/validate-jstack.mjs confirming verify-jstack/features/README.md stays indexed."
+    ],
+    files: [
+      ".agents/skills/verify-jstack/SKILL.md",
+      ".agents/skills/verify-jstack/features/README.md",
+      "scripts/validate-jstack.mjs",
+      "AGENTS.md"
+    ],
+    proof: "node scripts/validate-jstack.mjs && bash .agents/skills/verify-jstack/scripts/doctor.sh\n# Cold-start run all 4 mapped features and confirm artifacts survive cleanup.",
+    prompt: "Use jstack-mode (verify CREATE-HARNESS) to dogfood .agents/skills/verify-jstack/ with a user-POV feature map covering validate-jstack.mjs, gather_facts.py, cockpit/explainer audits, and watch-pr."
+  }
 ];
 
 const SAMPLE_PROTOTYPE_HTML = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
@@ -530,9 +640,9 @@ function renderStatusTab(stage) {
     <div class="trend-grid">
       <div class="trend-card">
         <div class="trend-lbl">Automated Checks ${tip("Automated Checks", "Deterministic scripts and CI rules (validate-jstack.mjs em-dash & zero-bypass gates, gather_facts.py codemap freshness diff, design_audit.py --strict, css-audit.js, and GitHub CI) that block broken PRs before human review.")}</div>
-        <div class="trend-top"><span class="trend-val">16</span><span class="pill good">+5 in 5 PRs</span></div>
-        <div class="trend-hint">Bootstrap gate, 0-bypass, UI audits &amp; codemap CI</div>
-        ${sparkSvg([11, 15, 15, 15, 16], P.good)}
+        <div class="trend-top"><span class="trend-val">18</span><span class="pill good">+7 in 5 PRs</span></div>
+        <div class="trend-hint">Bootstrap, Visual Spec, Modal, 0-bypass &amp; UI CI</div>
+        ${sparkSvg([15, 15, 15, 16, 18], P.good)}
       </div>
       <div class="trend-card">
         <div class="trend-lbl">Script &amp; Type Checks ${tip("Script & Type Checks", "Every helper script (.ts, .py, .js, .mjs, .sh) and inline cockpit script is syntax-checked and scanned for linter bypasses automatically on every PR.")}</div>
@@ -544,11 +654,11 @@ function renderStatusTab(stage) {
         <div class="trend-lbl">Linter Bypasses ${tip("Linter Bypasses", "Inline comments like @ts-ignore or # type: ignore that silence warnings without fixing the root issue. This repo now has 0 real bypasses (only 4 intentional negative type proofs in watch-pr/types.compile.ts).")}</div>
         <div class="trend-top"><span class="trend-val">0 real</span><span class="pill good">+4 type proofs</span></div>
         <div class="trend-hint">Locked at 0 by validate-jstack.mjs §6</div>
-        ${sparkSvg([1, 0, 0, 0, 0], P.good)}
+        ${sparkSvg([0, 0, 0, 0, 0], P.good)}
       </div>
       <div class="trend-card">
         <div class="trend-lbl">Review-to-Lint Rate ${tip("Review-to-Lint Rate", "Percentage of issues caught during PR reviews (like em-dashes, linter bypasses, missing Reset buttons, inline JS errors, or vendor leaks) converted into permanent automated checks.")}</div>
-        <div class="trend-top"><span class="trend-val">100%</span><span class="pill purple">9 of 9 issues</span></div>
+        <div class="trend-top"><span class="trend-val">100%</span><span class="pill purple">10 of 10 issues</span></div>
         <div class="trend-hint">All review catches converted into CI gates</div>
         ${sparkSvg([100, 100, 100, 100, 100], P.purple)}
       </div>
@@ -559,18 +669,18 @@ function renderStatusTab(stage) {
         <h2><span>Product Strategy Alignment ${tip("Product Strategy (PSP.md)", "Your repo's Product Strategy Philosophy file spells out the main goal, explicit avoid-list, and trade-offs so coding agents stay aligned on every PR.")}</span> <span class="pill good">Aligned · ${LATEST_PR}</span></h2>
         <p class="muted" style="font-size:13px;margin-top:0">Checked against <code>PSP.md</code> main goal: <em>"Run an opinionated, deterministic PM + Architecture + Engineering + DevOps Software Factory in any coding agent without lock-in, cognitive debt, or skill bloat."</em></p>
         <ul style="margin:6px 0 0;padding-left:18px;font-size:13px">
-          <li><strong>Avoid-List Check:</strong> Passed. 23-skill cap intact, 0 vendor leaks, 0 real bypasses; enforced first-use bootstrap prerequisites inside existing <code>jstack-mode</code> and <code>validate-jstack.mjs</code> instead of adding a new skill.</li>
-          <li><strong>First-Use Prerequisite Gate:</strong> Repos must complete PSP, <code>verify-&lt;app&gt;</code> + user-POV feature map, context/code maps, and Factory Cockpit before running <code>jstack</code> delivery playbooks.</li>
+          <li><strong>Avoid-List Check:</strong> Passed. 23-skill cap intact, 0 vendor leaks, 0 real bypasses; codified Visual Chat Specs and Cockpit Next-Checks modals inside existing skills and <code>validate-jstack.mjs</code>.</li>
+          <li><strong>Actionable Shift-Left Queue:</strong> Every suggested check in Tab 3 now opens a full plan/spec modal with files, proof command, and a 1-click copyable agent prompt.</li>
           <li><strong>Human Merge Gate:</strong> Enforced in <code>AGENTS.md</code>. Every PR waits for CI pass and explicit human approval before merge.</li>
         </ul>
       </section>
       <section class="card">
         <h2>Latest ${LATEST_PR} Summary <span class="pill info">Open for Review</span></h2>
-        <p class="muted" style="font-size:13px;margin-top:0"><strong>First-Use Bootstrap Gate, Progressive <code>security-auditor</code> Split &amp; Architecture Sequence Diagrams</strong></p>
+        <p class="muted" style="font-size:13px;margin-top:0"><strong>Visual Chat Spec Standard &amp; Clickable Suggested Next Checks Plan Modal</strong></p>
         <ul style="margin:6px 0 0;padding-left:18px;font-size:13px">
-          <li><strong>First-Use Bootstrap Gate:</strong> <code>jstack-mode/SKILL.md</code>, <code>setup.md</code>, 4 entry playbooks, and <code>validate-jstack.mjs</code> §4 enforce PSP, <code>verify-&lt;app&gt;</code> + feature map, context/code maps, and Factory Cockpit before normal <code>jstack</code> work.</li>
-          <li><strong>Progressive <code>security-auditor</code> Split:</strong> Refactored the 681-line monolith into a ~100-line router + 6 on-demand <code>references/*.md</code> files with zero lost checks.</li>
-          <li><strong>Architecture &amp; Sequence Diagrams:</strong> Added <code>docs/system-architecture.md</code> (4 layers + 6 Mermaid playbook sequences), upgraded <code>docs/jstack-visual-explainer.html</code> (Tab 5 interactive sequences + 24-playbook/31-principle sync), and synced <code>README.md</code>, <code>AGENTS.md</code>, and <code>docs/system-context.md</code>.</li>
+          <li><strong>Visual Chat Specs:</strong> Updated <code>jstack-mode/SKILL.md</code>, <code>communicate/SKILL.md</code>, and <code>spec-prd/SKILL.md</code> so quick in-chat designs/plans use Mermaid flow + mobile-safe (&lt;=48 col) Unicode wireframe + 3-row Spec Scorecard.</li>
+          <li><strong>Clickable Plan/Spec Modal:</strong> Upgraded Tab 3 <em>Suggested Next Checks to Automate</em> (plus <code>system-atlas</code> contract) so clicking any check opens its problem, step-by-step plan, files, proof command, and 1-click Copy Prompt button.</li>
+          <li><strong>Mechanical Gates &amp; Hygiene:</strong> Added §4 validator checks in <code>validate-jstack.mjs</code>, retired stale <code>chk-5</code> (already run by <code>bun run typecheck</code>), and synced Tab 4 counts to 23 skills.</li>
         </ul>
       </section>
     </div>
@@ -908,8 +1018,8 @@ function renderGuardrailsTab(stage) {
       <section class="card">
         <h2><span>Active Automated Checks ${tip("Active Automated Checks", "Deterministic checks that run locally and in GitHub Actions CI before any PR can merge.")}</span> <span class="pill good">All Passing</span></h2>
         <ul style="margin:6px 0 0;padding-left:18px;font-size:13px">
-          <li><strong><code>scripts/validate-jstack.mjs</code> (6 sections):</strong> Checks YAML skill names, 3 synced plugin manifests, internal links, First-Use Bootstrap Gate (PSP + <code>verify-&lt;app&gt;</code> feature map + cockpit), default-on &amp; PR cockpit rules, cockpit invariants (zero em-dashes), zero vendor leaks, zero real linter bypasses, and Python/JS/Bash syntax.</li>
-          <li><strong><code>.github/workflows/validate.yml</code>:</strong> Runs <code>validate-jstack.mjs</code>, enforces <code>docs/factory-cockpit.html</code> updates on every PR, runs cockpit UI/CSS audits, and checks <code>docs/code-map.md</code> freshness diff automatically.</li>
+          <li><strong><code>scripts/validate-jstack.mjs</code> (6 sections):</strong> Checks YAML skill names, 3 synced plugin manifests, internal links, First-Use Bootstrap Gate, Visual Chat Spec format, Cockpit Next-Checks plan modal, zero em-dashes, zero vendor leaks, zero real linter bypasses, and Python/JS/Bash syntax.</li>
+          <li><strong><code>.github/workflows/validate.yml</code>:</strong> Runs <code>validate-jstack.mjs</code>, enforces <code>docs/factory-cockpit.html</code> updates on every PR, runs <code>watch-pr</code> strict typecheck + tests, cockpit UI/CSS audits, and <code>docs/code-map.md</code> freshness diff automatically.</li>
           <li><strong><code>design_audit.py --strict</code> &amp; <code>css-audit.js</code>:</strong> Enforced in CI on <code>docs/factory-cockpit.html</code> and <code>docs/jstack-visual-explainer.html</code>.</li>
           <li><strong><code>watch-pr/types.compile.ts</code>:</strong> Strict TypeScript proofs ensuring illegal PR merge states fail compilation.</li>
         </ul>
@@ -917,10 +1027,10 @@ function renderGuardrailsTab(stage) {
       <section class="card">
         <h2><span>Bugs Turned Into Permanent Checks ${tip("Bugs Turned Into Permanent Checks", "Real issues caught while building jstack that are now blocked automatically so they cannot return.")}</span> <span class="pill purple">Zero Repeat Bugs</span></h2>
         <ul style="margin:6px 0 0;padding-left:18px;font-size:13px">
+          <li><strong>Bare one-line suggested checks without specs (automated PR #20):</strong> Locked in <code>validate-jstack.mjs</code> §4 and <code>system-atlas</code> so every suggested check opens a full plan/spec modal with files, proof, and copyable prompt.</li>
           <li><strong>Optional bootstrap skipping PSP &amp; <code>verify-&lt;app&gt;</code> (automated PR #19):</strong> Blocked by First-Use Bootstrap Gate checks in <code>validate-jstack.mjs</code> §4 across <code>SKILL.md</code>, <code>setup.md</code>, and 4 entry playbooks.</li>
           <li><strong>Stale cockpit across PRs (PR #14-#17 -> automated PR #18):</strong> Blocked by mandatory <code>docs/factory-cockpit.html</code> diff check in <code>validate.yml</code> and <code>validate-jstack.mjs</code> §4.</li>
-          <li><strong>Em-dashes in cockpit UI (PR #5 -> automated PR #11):</strong> Blocked by U+2014 gate inside <code>validate-jstack.mjs</code> §4.</li>
-          <li><strong>Real linter bypasses (PR #11):</strong> Removed <code>component_scaffold.py:69</code> bypass and locked real bypasses at 0 inside <code>validate-jstack.mjs</code> §6.</li>
+          <li><strong>Em-dashes &amp; real linter bypasses (PR #5, PR #11):</strong> Blocked by U+2014 and 0-bypass gates inside <code>validate-jstack.mjs</code> §4 and §6.</li>
         </ul>
       </section>
     </div>
@@ -943,16 +1053,18 @@ function renderGuardrailsTab(stage) {
     </section>
 
     <section class="card">
-      <h2><span>Suggested Next Checks to Automate ${tip("Suggested Next Checks", "Track upcoming lint rules and CI improvements you want to bundle into future PRs. Selections save to localStorage.")}</span> <span class="pill info">${NEXT_CHECKS.filter(x => state.slStatus[x.id] !== "done").length} Open</span></h2>
-      <p class="muted" style="font-size:13px;margin-top:0">Convert recurring review feedback into automatic checks so future runs cannot repeat the same issue.</p>
+      <h2><span>Suggested Next Checks to Automate ${tip("Suggested Next Checks", "Click any check title or View Plan / Spec to inspect its full problem statement, implementation steps, touched files, proof command, and copyable agent prompt. Status saves to localStorage.")}</span> <span class="pill info">${NEXT_CHECKS.filter(x => state.slStatus[x.id] !== "done").length} Open</span></h2>
+      <p class="muted" style="font-size:13px;margin-top:0">Click any suggested check to view its full implementation plan, exact files, proof command, and 1-click agent prompt.</p>
       ${NEXT_CHECKS.map(item => {
         const st = state.slStatus[item.id] || "open";
+        const stBadge = st === "done" ? '<span class="pill good">Automated</span>' : st === "queued" ? '<span class="pill info">Next PR</span>' : '<span class="pill">Open</span>';
         return `<div class="sl-item" data-status="${esc(st)}">
           <div style="flex:1 1 280px;min-width:0">
-            <div style="font-weight:700;font-size:13.5px">${esc(item.title)}</div>
-            <div class="muted" style="font-size:12.5px;margin-top:2px">${esc(item.impact)} · Found in: <code>${esc(item.source)}</code> · Effort: ${esc(item.effort)}</div>
+            <button type="button" class="sl-title-btn" data-open-check="${esc(item.id)}"><span>${esc(item.title)}</span> ${stBadge}</button>
+            <div class="muted" style="font-size:12.5px;margin-top:3px">${esc(item.impact)} · Gate: <code>${esc(item.targetGate)}</code> · Effort: ${esc(item.effort)}</div>
           </div>
           <div class="sl-actions">
+            <button type="button" data-open-check="${esc(item.id)}">View Plan / Spec</button>
             <button type="button" data-sl="${esc(item.id)}" data-val="queued" ${st === "queued" ? 'class="btn-primary"' : ""}>Add to Next PR</button>
             <button type="button" data-sl="${esc(item.id)}" data-val="done" ${st === "done" ? 'class="btn-primary"' : ""}>Automated ✓</button>
           </div>
@@ -960,6 +1072,9 @@ function renderGuardrailsTab(stage) {
       }).join("")}
     </section>
   `;
+  stage.querySelectorAll("[data-open-check]").forEach(b => b.addEventListener("click", () => {
+    openCheckModal(b.dataset.openCheck, b);
+  }));
   stage.querySelectorAll("[data-sl]").forEach(b => b.addEventListener("click", () => {
     const id = b.dataset.sl, val = b.dataset.val;
     state.slStatus[id] = state.slStatus[id] === val ? "open" : val;
@@ -977,6 +1092,7 @@ function renderOpsTab(stage) {
         <div class="tree-box">jstack/
 ├── AGENTS.md                                  # Cold-start rules &amp; Human Merge Gate
 ├── PSP.md                                     # Product Strategy &amp; Avoid-List
+├── docs/system-architecture.md                # 4-layer architecture &amp; 6 playbook sequences
 ├── docs/system-context.md                     # Runtime profile, load &amp; invariants
 ├── docs/code-map.md                           # Auto-generated module &amp; symbol map
 ├── scripts/validate-jstack.mjs                # 6 deterministic repo gates (0 bypasses)
@@ -988,14 +1104,14 @@ function renderOpsTab(stage) {
 
       <section class="card">
         <h2><span>Active Workflow &amp; Planned Tasks ${tip("Active Workflow & Planned Tasks", "Tracks the active factory milestones for jshearin01/jstack and how each one executes.")}</span> <span class="pill info">jstack-mode</span></h2>
-        <p class="muted" style="font-size:12.5px;margin-top:0">Dogfooding jstack's own rules on every PR: interview first, single-HTML mockup before UI edits, and Human Merge Gate.</p>
+        <p class="muted" style="font-size:12.5px;margin-top:0">Dogfooding jstack's own rules on every PR: Visual Chat Spec approval first, mandatory cockpit update, and Human Merge Gate.</p>
         <div class="table-wrap">
           <table class="resp-table">
             <thead><tr><th>Work Item</th><th>How It Runs</th><th>Status</th></tr></thead>
             <tbody>
-              <tr><td data-label="Work Item"><code>PR #13 · Visual Explainer &amp; Full Refs</code></td><td data-label="Execution">VISUAL-EXPLAINER (statechart) + 4 restored refs</td><td data-label="Status"><span class="pill info">In Review</span></td></tr>
-              <tr><td data-label="Work Item"><code>Reusable CI pipeline lock linter</code></td><td data-label="Execution">1 agent (checks concurrency locks &amp; -lock=false)</td><td data-label="Status"><span class="pill warn">Queued</span></td></tr>
-              <tr><td data-label="Work Item"><code>Run watch-pr tsc --noEmit in CI</code></td><td data-label="Execution">1 agent (workflow update)</td><td data-label="Status"><span class="pill warn">Queued</span></td></tr>
+              <tr><td data-label="Work Item"><code>PR #20 · Visual Chat Specs &amp; Check Modal</code></td><td data-label="Execution">Serial main agent + UI/CSS audits</td><td data-label="Status"><span class="pill info">In Review</span></td></tr>
+              <tr><td data-label="Work Item"><code>Reusable CI pipeline &amp; Terraform lock linter</code></td><td data-label="Execution">1 agent (scripts/audit-pipeline-locks.mjs)</td><td data-label="Status"><span class="pill warn">Queued</span></td></tr>
+              <tr><td data-label="Work Item"><code>Markdown #anchor &amp; prose-slop PR gate</code></td><td data-label="Execution">1 agent (validate-jstack.mjs §3 + CI)</td><td data-label="Status"><span class="pill warn">Queued</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -1003,7 +1119,7 @@ function renderOpsTab(stage) {
     </div>
 
     <section class="card">
-      <h2><span>22 Active Skills in jstack ${tip("22 Active Skills", "17 core factory skills plus 5 domain specialists living in one flat skills/ directory, synchronized across 3 plugin manifests.")}</span> <span class="pill">17 Core + 5 Domain</span></h2>
+      <h2><span>23 Active Skills in jstack ${tip("23 Active Skills", "18 core factory skills plus 5 domain specialists living in one flat skills/ directory, synchronized across 3 plugin manifests.")}</span> <span class="pill">18 Core + 5 Domain</span></h2>
       <div class="two-col">
         ${SKILL_GROUPS.map(sk => `<div>
           <div style="display:flex;justify-content:space-between;font-size:13px"><strong>${esc(sk.name)}</strong><span class="muted">${sk.files} files</span></div>
@@ -1110,6 +1226,125 @@ document.addEventListener("mouseout", e => {
 });
 document.getElementById("tip-pop-close").addEventListener("click", hideTip);
 
+/* ================= SUGGESTED CHECK PLAN / SPEC MODAL ================= */
+let activeModalCheckId = null;
+let lastModalTrigger = null;
+
+function copyTextFallback(text, onDone) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onDone).catch(() => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      onDone();
+    });
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    onDone();
+  }
+}
+
+function closeCheckModal() {
+  const bd = document.getElementById("spec-modal-backdrop");
+  if (!bd || bd.hidden) return;
+  bd.hidden = true;
+  activeModalCheckId = null;
+  if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+    try { lastModalTrigger.focus(); } catch (_) {}
+  }
+  lastModalTrigger = null;
+}
+
+function openCheckModal(id, triggerEl) {
+  const item = NEXT_CHECKS.find(x => x.id === id);
+  if (!item) return;
+  hideTip();
+  activeModalCheckId = id;
+  if (triggerEl) lastModalTrigger = triggerEl;
+  const st = state.slStatus[item.id] || "open";
+  const stPill = st === "done" ? '<span class="pill good">Automated ✓</span>' : st === "queued" ? '<span class="pill info">Queued for Next PR</span>' : '<span class="pill">Open</span>';
+
+  document.getElementById("spec-modal-head-inner").innerHTML = `
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+      ${stPill}
+      <span class="pill">Effort: ${esc(item.effort)}</span>
+      <span class="pill">${esc(item.targetGate)}</span>
+    </div>
+    <h2 id="spec-modal-title" style="margin:0;font-size:15.5px;line-height:1.35">${esc(item.title)}</h2>
+    <div class="muted" style="font-size:12px;margin-top:3px">Origin: <code>${esc(item.source)}</code></div>
+  `;
+
+  document.getElementById("spec-modal-body").innerHTML = `
+    <div>
+      <div class="spec-sec-lbl">Problem &amp; Failure Class</div>
+      <p style="margin:0;font-size:13px">${esc(item.problem)}</p>
+    </div>
+    <div>
+      <div class="spec-sec-lbl">Implementation Plan</div>
+      <ol class="spec-plan-list">
+        ${item.plan.map(step => `<li>${esc(step)}</li>`).join("")}
+      </ol>
+    </div>
+    <div>
+      <div class="spec-sec-lbl">Files Touched</div>
+      <div class="spec-files">${item.files.map(f => `<span class="pill"><code>${esc(f)}</code></span>`).join("")}</div>
+    </div>
+    <div>
+      <div class="spec-sec-lbl">Verification &amp; Negative Proof</div>
+      <pre class="spec-code">${esc(item.proof)}</pre>
+    </div>
+    <div>
+      <div class="spec-sec-lbl">Ready-to-Run Agent Prompt</div>
+      <pre class="spec-code">${esc(item.prompt)}</pre>
+    </div>
+  `;
+
+  document.getElementById("spec-modal-foot").innerHTML = `
+    <button type="button" id="spec-copy-prompt">Copy Agent Prompt</button>
+    <div class="sl-actions">
+      <button type="button" data-modal-sl="queued" ${st === "queued" ? 'class="btn-primary"' : ""}>Add to Next PR</button>
+      <button type="button" data-modal-sl="done" ${st === "done" ? 'class="btn-primary"' : ""}>Automated ✓</button>
+    </div>
+  `;
+
+  document.getElementById("spec-copy-prompt").addEventListener("click", e => {
+    const btn = e.currentTarget;
+    copyTextFallback(item.prompt, () => {
+      btn.textContent = "Copied Prompt ✓";
+      setTimeout(() => { if (btn) btn.textContent = "Copy Agent Prompt"; }, 1800);
+    });
+  });
+
+  document.querySelectorAll("[data-modal-sl]").forEach(b => b.addEventListener("click", () => {
+    const val = b.dataset.modalSl;
+    state.slStatus[item.id] = state.slStatus[item.id] === val ? "open" : val;
+    store.save(state);
+    if (state.tab === "guardrails") renderGuardrailsTab(document.getElementById("dep-explorer"));
+    openCheckModal(item.id, null);
+  }));
+
+  const bd = document.getElementById("spec-modal-backdrop");
+  bd.hidden = false;
+  document.getElementById("spec-modal-close").focus();
+}
+
+document.getElementById("spec-modal-close").addEventListener("click", closeCheckModal);
+document.getElementById("spec-modal-backdrop").addEventListener("click", e => {
+  if (e.target === e.currentTarget) closeCheckModal();
+});
+
 /* ================= MASTER CONTROLLER ================= */
 function renderNavigation() {
   document.getElementById("v3-deck-grid").hidden = !state.deckOpen;
@@ -1123,7 +1358,7 @@ function renderNavigation() {
     </button>
   `).join("");
   document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
-    hideTip(); state.tab = b.dataset.tab; store.save(state); renderApp();
+    hideTip(); closeCheckModal(); state.tab = b.dataset.tab; store.save(state); renderApp();
   }));
 }
 
@@ -1141,7 +1376,7 @@ function renderApp() {
 
 document.getElementById("mobile-gear").addEventListener("click", e => { const dr = document.getElementById("mobile-drawer"); dr.hidden = !dr.hidden; e.currentTarget.setAttribute("aria-expanded", String(!dr.hidden)); });
 document.querySelectorAll("[data-theme-btn]").forEach(b => b.addEventListener("click", () => { state.theme = isDark() ? "light" : "dark"; applyTheme(state.theme); store.save(state); renderApp(); }));
-document.querySelectorAll("[data-reset-btn]").forEach(b => b.addEventListener("click", () => { store.clear(); state = DEFAULT_STATE(); applyTheme(null); renderApp(); }));
+document.querySelectorAll("[data-reset-btn]").forEach(b => b.addEventListener("click", () => { closeCheckModal(); store.clear(); state = DEFAULT_STATE(); applyTheme(null); renderApp(); }));
 document.getElementById("v3-toggle-deck").addEventListener("click", () => { state.deckOpen = !state.deckOpen; store.save(state); renderNavigation(); });
 document.getElementById("v3-jump-arch").addEventListener("click", () => { state.tab = "arch"; store.save(state); renderApp(); });
 document.getElementById("v3-jump-proto").addEventListener("click", () => { state.tab = "prototypes"; store.save(state); renderApp(); });
@@ -1150,7 +1385,8 @@ let lastMob = isMobile();
 window.addEventListener("resize", () => { hideTip(); const now = isMobile(); if (now !== lastMob) { lastMob = now; if (state.tab === "arch") renderArchTab(document.getElementById("dep-explorer")); } });
 window.addEventListener("themechange", () => renderApp());
 window.addEventListener("keydown", e => {
-  if (e.key === "Escape") { hideTip(); return; }
+  if (e.key === "Escape") { closeCheckModal(); hideTip(); return; }
+  if (!document.getElementById("spec-modal-backdrop").hidden) return;
   if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
   if (e.key === "1") { state.tab = "status"; store.save(state); renderApp(); }
   else if (e.key === "2") { state.tab = "arch"; store.save(state); renderApp(); }
