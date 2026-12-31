@@ -38,6 +38,7 @@ python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode 
 | Pre-Implementation Approval Gate (final prototype or design/spec approved before coding) | `scripts/validate-jstack.mjs` (§4) |
 | First-Use Bootstrap & PSP/Verify Prerequisite Gate (triggers on install/init/bootstrap/start; requires PSP, `verify-<app>` + feature map, context/code maps & cockpit before using `jstack`) | `scripts/validate-jstack.mjs` (§4) |
 | Bootstrap always-use-`jstack` & mandatory PR cockpit update rules | `scripts/validate-jstack.mjs` (§4) + `.github/workflows/validate.yml` |
+| Visual Chat Specs for quick in-chat designs/plans & clickable cockpit Next-Checks plan modal | `scripts/validate-jstack.mjs` (§4) |
 | Prototype & cockpit contract (single HTML, zero local server, ≥3 variants, persistence + Reset, zero em-dashes) | `scripts/validate-jstack.mjs` (§4) |
 | Zero `pstack`/`poteto`/Cursor-only leaks in `skills/` & `agents/` | `scripts/validate-jstack.mjs` (§5) |
 | All Python/JS/Bash scripts parse cleanly with zero real linter bypasses & zero `__pycache__` | `scripts/validate-jstack.mjs` (§6) + `.gitignore` |

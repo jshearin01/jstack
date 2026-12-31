@@ -76,6 +76,7 @@ Write so a tired engineer or PM understands on the first read. Cut every word th
 3. **STE Clarity:** One instruction per sentence (≤20 words for instructions, ≤25 elsewhere); warning before the guarded step; one word per meaning; avoid `-ing` constructions.
 4. **Global English:** Keep `"only"` and `"not"` next to what they modify; break long noun strings; ensure every `"it"`/`"they"`/`"this"` has one clear antecedent; no semicolons, em dashes, slashes, `(s)`, idioms, or Latin abbreviations.
 5. **PR Descriptions & Commits:** Apply layers 2–4 + `unslop`. Keep PR bodies under 40 lines as a 1-minute briefing (`Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Unresolved Assumptions`, `Verification`) — link long logs/tables instead of pasting them. Make every count or directory claim true at the commit that lands it.
+6. **Quick In-Chat Design/Plan/Spec Messages (`Visual Chat Specs`):** When sending a lightweight design, plan, or spec directly in chat (instead of a full `docs/specs/` file or standalone HTML prototype), present: (a) a compact Mermaid `flowchart LR`/`sequenceDiagram`, (b) a mobile-safe (`≤48` cols) Unicode box-drawing wireframe for any visible UI/modal/CLI surface, and (c) a 3-row **Spec Scorecard** table (`Scope (+ In)`, `Exclusions (− Out)`, `Gates & Proof`).
 
 ---
 

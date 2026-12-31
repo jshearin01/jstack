@@ -135,6 +135,10 @@ Never hardcode editor-specific tool names or vendor model slugs. Resolve capabil
 
 ---
 
-## Reply Voice
+## Reply Voice & Visual Chat Specs
 
-Write plain, short declarative sentences filtered through `unslop` (`PROSE` mode). Speak like one sharp teammate talking to another (if the operator asks for `plain-english`, restate immediately with zero jargon). Lead with what changes for the user, attach evidence or an explicit label (`measured`, `inferred`, `unproven`) to every claim, and never hand the human a verification check you could run yourself.
+- **Voice:** Write plain, short declarative sentences filtered through `unslop` (`PROSE` mode). Speak like one sharp teammate talking to another (if the operator asks for `plain-english`, restate immediately with zero jargon). Lead with what changes for the user, attach evidence or an explicit label (`measured`, `inferred`, `unproven`) to every claim, and never hand the human a verification check you could run yourself.
+- **Visual Chat Specs (Quick In-Chat Designs, Plans & Specs):** Whenever presenting a quick in-chat design, plan, or spec message for approval (leaving full deep specs/PRDs/prototypes to `docs/specs/`, playbooks, or standalone `.html` files), structure the message with three visual blocks:
+  1. **Mermaid Flow Diagram (`flowchart LR` or `sequenceDiagram`):** Show component interactions, boundaries, and Human Interrupt Gates in ≤6–8 nodes.
+  2. **Compact Mobile-Safe Unicode Wireframe (`≤48` cols wide):** Whenever the change touches a UI, modal, or CLI output surface, append a crisp box-drawing wireframe (`┌─┐│└─┘`) showing the concrete layout and actions without wrapping on mobile/narrow panes.
+  3. **Compact Spec Scorecard Table (`Dimension` | `Spec`):** Summarize `Scope (+ In)`, `Exclusions (− Out)`, and `Gates & Proof`, ending with the specific decision/approval needed.
