@@ -43,10 +43,11 @@ Doctor checks:
 
 Select the matching user-POV recipe under [`features/`](features/README.md):
 
-1. [`features/repo-validation.md`](features/repo-validation.md) for `validate-jstack.mjs`, `audit-pipeline-locks.mjs`, and repo-wide `text-scanner.js` (with `.unslop-allowlist`).
-2. [`features/codemap-and-cockpit.md`](features/codemap-and-cockpit.md) for `gather_facts.py`, `build_cockpit.py --check`, and unified `docs/factory-cockpit.html` strict UI/CSS/JS audits.
+1. [`features/repo-validation.md`](features/repo-validation.md) for `validate-jstack.mjs`, `audit-pipeline-locks.mjs`, `scripts/test-tooling.mjs`, `evals/run-evals.mjs --mode dry-run`, and repo-wide `text-scanner.js` (with `.unslop-allowlist`).
+2. [`features/codemap-and-cockpit.md`](features/codemap-and-cockpit.md) for `gather_facts.py`, `build_cockpit.py --check`, `scripts/smoke-html-surfaces.mjs`, and unified `docs/factory-cockpit.html` strict UI/CSS/JS audits.
 3. [`features/bootstrap-cli.md`](features/bootstrap-cli.md) for `scripts/init-repo.mjs` Tiered Gate 0 (`lite` / `full` / `--dry-run` / `--self-test`) scaffolding and conflict-free PR notes.
-4. [`features/watch-pr-cli.md`](features/watch-pr-cli.md) for `skills/jstack-mode/scripts/watch-pr` TypeScript typechecking, unit tests, and `--help` smoke checks.
+4. [`features/formal-verification-cli.md`](features/formal-verification-cli.md) for `skills/formal-verification/scripts` (`@jstack/statechart`) 400+ deterministic TypeScript tests.
+5. [`features/watch-pr-cli.md`](features/watch-pr-cli.md) for `skills/jstack-mode/scripts/watch-pr` TypeScript typechecking, unit tests, and `--help` smoke checks.
 
 ## Evidence
 

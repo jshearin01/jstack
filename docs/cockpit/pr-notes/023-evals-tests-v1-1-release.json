@@ -1,0 +1,10 @@
+{
+  "pr": "#23",
+  "title": "Behavioral evals harness, formal/tooling CI tests & v1.1.0 release prep",
+  "date": "2026-12-31",
+  "strategy": "Aligned",
+  "changed": "evals/, scripts/test-tooling.mjs, scripts/smoke-html-surfaces.mjs, .github/workflows/validate.yml, .github/workflows/release.yml, CHANGELOG.md, plugin manifests (1.1.0)",
+  "checks": "8/8 evals dry-run, 5/5 tooling tests, 403 formal-verification tests, Playwright file:// smoke test, release.yml lock audit",
+  "sandbox": "Local CLI + Headless Chrome + CI",
+  "skills": "jstack-mode, verify, formal-verification, system-atlas"
+}

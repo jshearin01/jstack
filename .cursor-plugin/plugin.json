@@ -1,7 +1,7 @@
 {
   "name": "jstack",
   "displayName": "jstack",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "ADE-agnostic Product Management, Architecture, Engineering, DevOps, and AI Software Factory skill stack.",
   "author": {
     "name": "John Shearin"

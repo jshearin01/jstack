@@ -34,7 +34,8 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 
 ## Features
 
-- [Repo validation and pipeline lock audit](./repo-validation.md) covers structural skill/manifest/link/anchor validation, pipeline lock linting, and allowlist prose-slop scanning.
-- [Code map and unified Factory Cockpit](./codemap-and-cockpit.md) covers grounded fact collection, deterministic code map freshness, `build_cockpit.py --check`, and strict UI/CSS/JS audits for `docs/factory-cockpit.html`.
+- [Repo validation and pipeline lock audit](./repo-validation.md) covers structural skill/manifest/link/anchor validation, pipeline lock linting, allowlist prose-slop scanning, golden CLI tooling tests (`scripts/test-tooling.mjs`), and behavioral `evals/` dry-run checks.
+- [Code map and unified Factory Cockpit](./codemap-and-cockpit.md) covers grounded fact collection, deterministic code map freshness, `build_cockpit.py --check`, strict UI/CSS/JS audits, and headless browser smoke verification (`scripts/smoke-html-surfaces.mjs`).
 - [Tiered Gate 0 bootstrap CLI (`init-repo`)](./bootstrap-cli.md) covers zero-dep `lite` / `full` repository scaffolding, `--dry-run` previews, idempotency, and conflict-free PR note validation.
+- [Formal verification statechart CLI (`@jstack/statechart`)](./formal-verification-cli.md) covers the 400+ deterministic TypeScript unit, corpus, Mermaid, and Pele 1.9.0 tests under `skills/formal-verification/scripts/`.
 - [PR watcher CLI (`watch-pr`)](./watch-pr-cli.md) covers TypeScript typechecking, unit tests, and CLI invocation checks for the `watch-pr` automation tool.

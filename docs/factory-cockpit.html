@@ -386,16 +386,16 @@ th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--c
 <script id="jstack-cockpit-data" type="application/json">
 {
   "repo": "jstack",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "counts": {
     "skills": 23,
     "playbooks": 24,
     "principles": 31,
-    "totalFiles": 0,
-    "codeFiles": 0,
-    "realBypasses": 1,
-    "intentionalProofs": 0,
-    "prNotes": 6
+    "totalFiles": 750,
+    "codeFiles": 133,
+    "realBypasses": 0,
+    "intentionalProofs": 4,
+    "prNotes": 7
   },
   "skillLines": {
     "ai-native-organization": 79,
@@ -449,6 +449,17 @@ th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--c
     "visual-parity.md"
   ],
   "prNotes": [
+    {
+      "pr": "#23",
+      "title": "Behavioral evals harness, formal/tooling CI tests & v1.1.0 release prep",
+      "date": "2026-12-31",
+      "strategy": "Aligned",
+      "changed": "evals/, scripts/test-tooling.mjs, scripts/smoke-html-surfaces.mjs, .github/workflows/validate.yml, .github/workflows/release.yml, CHANGELOG.md, plugin manifests (1.1.0)",
+      "checks": "8/8 evals dry-run, 5/5 tooling tests, 403 formal-verification tests, Playwright file:// smoke test, release.yml lock audit",
+      "sandbox": "Local CLI + Headless Chrome + CI",
+      "skills": "jstack-mode, verify, formal-verification, system-atlas",
+      "file": "docs/cockpit/pr-notes/023-evals-tests-v1-1-release.json"
+    },
     {
       "pr": "#22",
       "title": "Unified Variant B Factory Cockpit + Explainer, Conflict-Free Trunk Sync, Tiered Gate 0 & <=180L Skill Diet",
@@ -614,55 +625,55 @@ const EDGES = [
 
 const NEXT_CHECKS = [
   {
-    id: "chk-8",
-    title: "Add headless browser runtime smoke proof for Unified Factory Cockpit",
-    source: "docs/factory-cockpit.html (Variant B merged cockpit + explainer)",
-    targetGate: "scripts/smoke-html-surfaces.mjs + verify-jstack",
-    impact: "Catches runtime DOM/event regressions (broken tab clicks, modal open/close, localStorage reset, console errors) that static vm.Script and CSS audits cannot see",
-    effort: "20m",
-    problem: "The unified HTML cockpit passes static syntax, accessibility, and CSS audits, yet CI does not open it in headless Chromium to assert interactive tab switching, SVG rendering, Suggested Check modal open/close, localStorage persistence, and Reset / Clear State.",
-    plan: [
-      "Add scripts/smoke-html-surfaces.mjs driving docs/factory-cockpit.html over file:// when Playwright/Chromium is available.",
-      "Click all 6 Variant B tabs + sub-pills, open/close a Suggested Check modal, verify localStorage reload persistence, and click Reset / Clear State.",
-      "Fail non-zero on any uncaught pageerror, console.error, or mobile 390px horizontal overflow."
-    ],
-    files: ["scripts/smoke-html-surfaces.mjs", ".agents/skills/verify-jstack/features/codemap-and-cockpit.md"],
-    proof: "node scripts/smoke-html-surfaces.mjs",
-    prompt: "Use jstack-mode to build scripts/smoke-html-surfaces.mjs exercising all 6 tabs and sub-views of docs/factory-cockpit.html in headless Chromium over file:// with zero console/page errors."
-  },
-  {
-    id: "chk-10",
-    title: "Wire formal-verification unit tests & golden tooling tests into CI (PR #23)",
-    source: "skills/formal-verification/scripts/test/ (17 test files) + core Python/Node scripts",
-    targetGate: "validate.yml + scripts/test-tooling.mjs + verify-jstack",
-    impact: "Prevents regressions across 80 TypeScript formal-verification files and core jstack generators (gather_facts, build_cockpit, init-repo, text-scanner, design_audit)",
+    id: "chk-12",
+    title: "Add weekly scheduled live-agent eval job against evals/cases.json",
+    source: "evals/run-evals.mjs (--mode live) + evals/cases.json",
+    targetGate: ".github/workflows/live-evals.yml (scheduled / workflow_dispatch)",
+    impact: "Measures real pass^k routing and gate compliance across live frontier models rather than only deterministic dry-run grader checks",
     effort: "30m",
-    problem: "skills/formal-verification/scripts/ has 17 test files and core scripts (gather_facts.py, build_cockpit.py, design_audit.py, text-scanner.js) currently receive syntax checks without automated golden fixture tests in CI.",
+    problem: "PR CI verifies evals/cases.json integrity and grader logic via --mode dry-run in <1s without API keys, while live multi-model behavioral drift is currently tested manually.",
     plan: [
-      "Wire skills/formal-verification/scripts npm test into .github/workflows/validate.yml and add formal-verification-cli.md feature map.",
-      "Add scripts/test-tooling.mjs testing gather_facts.py (including cycle detection), build_cockpit.py, design_audit.py, text-scanner.js allowlist/thresholds, and init-repo.mjs.",
-      "Verify all suites pass cleanly offline and in CI."
+      "Add an opt-in workflow_dispatch + weekly cron GitHub Action running node evals/run-evals.mjs --mode live against configured headless agent CLIs.",
+      "Upload .audit/eval-report.json as a workflow artifact and alert on any regression below 8/8 cases.",
+      "Keep PR CI fast and keyless by leaving --mode dry-run in validate.yml."
     ],
-    files: ["scripts/test-tooling.mjs", ".github/workflows/validate.yml", ".agents/skills/verify-jstack/features/formal-verification-cli.md"],
-    proof: "node scripts/test-tooling.mjs && (cd skills/formal-verification/scripts && npm test)",
-    prompt: "Use jstack-mode to add scripts/test-tooling.mjs and wire formal-verification tests into .github/workflows/validate.yml and verify-jstack."
+    files: [".github/workflows/live-evals.yml", "evals/README.md"],
+    proof: "node evals/run-evals.mjs --mode dry-run && node scripts/audit-pipeline-locks.mjs --repo .",
+    prompt: "Use jstack-mode to add a SHA-pinned workflow_dispatch + weekly live-evals.yml workflow invoking evals/run-evals.mjs --mode live."
   },
   {
-    id: "chk-11",
-    title: "Add evals/ behavioral routing harness & cut SemVer v1.1.0 release (PR #23)",
-    source: "skills/jstack-mode/SKILL.md routing & gate compliance + playbooks/release.md",
-    targetGate: "evals/run-evals.mjs (--mode dry-run in CI) + .github/workflows/release.yml",
-    impact: "Proves jstack gates behaviorally against fixture repos and dogfoods SemVer releases with CHANGELOG.md",
-    effort: "35m",
-    problem: "Structural repo checks prove syntax and links, not that an agent reading jstack-mode correctly enforces Gate 0 Lite/Full, PSP Anti-Goals, single-HTML prototypes, and 1-file bug fast paths; plugin manifests have also remained at 1.0.0 with zero git tags.",
+    id: "chk-13",
+    title: "Tag & publish v1.1.0 GitHub Release after Gate 2 approval",
+    source: "CHANGELOG.md + .github/workflows/release.yml + plugin manifests (1.1.0)",
+    targetGate: "git tag -a v1.1.0 && .github/workflows/release.yml",
+    impact: "Publishes the first versioned jstack release tarball, repo inventory JSON, and SHA256SUMS.txt on GitHub Releases",
+    effort: "5m",
+    problem: "Release automation and synchronized 1.1.0 manifests are staged in PR #23 waiting on Gate 2 human approval before merging and pushing tag v1.1.0.",
     plan: [
-      "Create evals/cases.json (8 concrete routing & gate scenarios), evals/fixtures/ sample repos, and evals/run-evals.mjs (--mode dry-run for CI, --mode live for agent runs).",
-      "Add CHANGELOG.md, bump all 3 manifests to 1.1.0, and add SHA-pinned tag-triggered .github/workflows/release.yml.",
-      "Pause at Gate 2 for human release approval before tagging v1.1.0."
+      "Merge PR #22 and PR #23 into main after Gate 2 human sign-off.",
+      "Verify refresh-cockpit.yml and validate.yml both pass on main.",
+      "Create and push annotated tag v1.1.0 to trigger .github/workflows/release.yml."
     ],
-    files: ["evals/cases.json", "evals/run-evals.mjs", "CHANGELOG.md", ".github/workflows/release.yml", "plugin.json"],
-    proof: "node evals/run-evals.mjs --mode dry-run && node scripts/validate-jstack.mjs",
-    prompt: "Use jstack-mode to build the 8-case evals/ behavioral harness, write CHANGELOG.md, bump manifests to 1.1.0, and add .github/workflows/release.yml."
+    files: ["CHANGELOG.md", ".github/workflows/release.yml", "plugin.json"],
+    proof: "gh release view v1.1.0",
+    prompt: "After PR #22 and PR #23 are merged to main, tag v1.1.0 and verify .github/workflows/release.yml publishes the GitHub Release cleanly."
+  },
+  {
+    id: "chk-14",
+    title: "Run scripts/smoke-html-surfaces.mjs with preinstalled Playwright Chromium in CI",
+    source: "scripts/smoke-html-surfaces.mjs",
+    targetGate: ".github/workflows/validate.yml (browser smoke step)",
+    impact: "Promotes headless Chromium file:// E2E verification of docs/factory-cockpit.html from local-only to required CI enforcement",
+    effort: "15m",
+    problem: "scripts/smoke-html-surfaces.mjs passes locally with --require-browser in ~3s, and currently skips gracefully in bare CI runners lacking Python Playwright bindings.",
+    plan: [
+      "Install cached playwright Python package on ubuntu-latest (reusing preinstalled /usr/bin/google-chrome).",
+      "Switch validate.yml to pass --require-browser to node scripts/smoke-html-surfaces.mjs.",
+      "Confirm 0 console/page errors and 0px mobile overflow on every PR."
+    ],
+    files: [".github/workflows/validate.yml", "scripts/smoke-html-surfaces.mjs"],
+    proof: "node scripts/smoke-html-surfaces.mjs --require-browser",
+    prompt: "Use jstack-mode to enable --require-browser for scripts/smoke-html-surfaces.mjs in .github/workflows/validate.yml using ubuntu-latest preinstalled Chrome."
   }
 ];
 
@@ -1176,7 +1187,7 @@ const DEFAULT_STATE = () => ({
   highlightPrDelta: true,
   protoOpen: true,
   owned: { "validate-jstack": true, "system-atlas": true, "implement": true },
-  slStatus: { "chk-8": "queued", "chk-10": "queued", "chk-11": "queued" },
+  slStatus: { "chk-13": "queued" },
   loopStep: 0,
   loopAll: false,
   dagMode: "serial",
