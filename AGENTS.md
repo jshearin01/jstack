@@ -14,13 +14,17 @@ Read [`PSP.md`](PSP.md), [`docs/system-context.md`](docs/system-context.md), and
 - `docs/factory-cockpit.html` — Agent-authored editorial Architecture & Factory Brief (**must be updated on every PR**, enforced in CI).
 - `docs/jstack-visual-explainer.html` — Zero-server interactive Visual System Map of `jstack` (7-stage loop + Gate 0–3, Execution-DAG Gantt simulator, 4 lifecycle SVGs, 23-skill/24-playbook constellation, and 4-layer Architecture & 6 Playbook Sequence Diagrams).
 - `scripts/validate-jstack.mjs` — Authoritative deterministic repo validator (runs locally and in `.github/workflows/validate.yml`).
+- `scripts/audit-pipeline-locks.mjs` — Reusable CI workflow & Terraform lock linter (`--repo .`, `--self-test`).
+- `.agents/skills/verify-jstack/` — Dogfooded project-local cold-start verification skill (`SKILL.md`, `scripts/doctor.sh`, `features/README.md` + 4 user-POV feature maps).
 - `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` — Synchronized plugin manifests.
 
 ## Verification Commands (Cold-Start)
 
 ```bash
-# Primary repo gate (must exit 0 before every commit/PR)
+# Cold-start environment check & primary repo gates (must exit 0 before every commit/PR)
+bash .agents/skills/verify-jstack/scripts/doctor.sh
 node scripts/validate-jstack.mjs
+node scripts/audit-pipeline-locks.mjs --repo . && node scripts/audit-pipeline-locks.mjs --self-test
 
 # Fact collector & Code Map smoke check (regenerate with --out docs/code-map.md)
 python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode repo > /dev/null
@@ -33,16 +37,17 @@ python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode 
 |---|---|
 | Skill folder matches YAML `name:` & valid frontmatter | `scripts/validate-jstack.mjs` (§1) |
 | All 3 plugin manifests share version & pointers | `scripts/validate-jstack.mjs` (§2) |
-| All internal relative markdown links resolve | `scripts/validate-jstack.mjs` (§3) |
-| All playbooks & principles indexed in `jstack-mode/SKILL.md` | `scripts/validate-jstack.mjs` (§4) |
+| All internal relative markdown links & `#heading` anchors resolve | `scripts/validate-jstack.mjs` (§3) |
+| All playbooks, principles, and `.agents/skills/verify-jstack/features/*` indexed | `scripts/validate-jstack.mjs` (§4) |
 | Pre-Implementation Approval Gate (final prototype or design/spec approved before coding) | `scripts/validate-jstack.mjs` (§4) |
 | First-Use Bootstrap & PSP/Verify Prerequisite Gate (triggers on install/init/bootstrap/start; requires PSP, `verify-<app>` + feature map, context/code maps & cockpit before using `jstack`) | `scripts/validate-jstack.mjs` (§4) |
 | Bootstrap always-use-`jstack` & mandatory PR cockpit update rules | `scripts/validate-jstack.mjs` (§4) + `.github/workflows/validate.yml` |
 | Visual Chat Specs for quick in-chat designs/plans & clickable cockpit Next-Checks plan modal | `scripts/validate-jstack.mjs` (§4) |
 | Prototype & cockpit contract (single HTML, zero local server, ≥3 variants, persistence + Reset, zero em-dashes) | `scripts/validate-jstack.mjs` (§4) |
 | Zero `pstack`/`poteto`/Cursor-only leaks in `skills/` & `agents/` | `scripts/validate-jstack.mjs` (§5) |
-| All Python/JS/Bash scripts parse cleanly with zero real linter bypasses & zero `__pycache__` | `scripts/validate-jstack.mjs` (§6) + `.gitignore` |
-| Every PR updates `docs/factory-cockpit.html` and passes repo validator, cockpit UI/CSS audits & `docs/code-map.md` freshness in CI | `.github/workflows/validate.yml` |
+| All Python/JS/MJS/Bash scripts parse cleanly with zero real linter bypasses & zero `__pycache__` | `scripts/validate-jstack.mjs` (§6) + `.gitignore` |
+| Deploy concurrency locks, 40-char Action SHAs & zero `-lock=false` | `scripts/audit-pipeline-locks.mjs` + `.github/workflows/validate.yml` |
+| Every PR updates `docs/factory-cockpit.html` and passes validator, lock audit, prose scan, UI/CSS audits & `docs/code-map.md` freshness in CI | `.github/workflows/validate.yml` |
 
 ## Default Workflow (`jstack-mode` Dogfooding)
 

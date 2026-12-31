@@ -16,9 +16,9 @@ const fs = require('fs');
 const USAGE = `text-scanner.js — AI Slop Text Scanner
 
 Usage:
-  node text-scanner.js <file.txt|.md>
+  node text-scanner.js <file.txt|.md> [more-files...]
   echo "some text" | node text-scanner.js
-  node text-scanner.js --json <file.txt>
+  node text-scanner.js --json <file.txt> [more-files...]
   node text-scanner.js --help | -h
 
 Options:
@@ -240,7 +240,26 @@ async function main() {
     process.exit(0);
   }
   const json = args.includes('--json');
-  const file = args.find(a => !a.startsWith('-'));
+  const files = args.filter(a => !a.startsWith('-'));
+
+  if (files.length > 1) {
+    const reports = [];
+    let failed = false;
+    for (const file of files) {
+      let text = '';
+      try { text = fs.readFileSync(file, 'utf8'); } catch (e) { console.error(e.message); process.exit(1); }
+      const r = scanText(text);
+      if (['High', 'Severe'].includes(r.density)) failed = true;
+      reports.push({ file, ...r });
+      if (!json) {
+        console.log(`\n── ${file} ──${report(r)}`);
+      }
+    }
+    if (json) console.log(JSON.stringify(reports, null, 2));
+    process.exit(failed ? 1 : 0);
+  }
+
+  const file = files[0];
   let text = '';
   if (file) {
     try { text = fs.readFileSync(file, 'utf8'); } catch (e) { console.error(e.message); process.exit(1); }

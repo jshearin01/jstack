@@ -7,8 +7,8 @@
 
 ## 1. Repository Snapshot
 
-- **Files scanned:** 701
-- **Code files by extension:** `.ts` (81), `.py` (15), `.js` (11), `.mjs` (10), `.sh` (2), `.java` (1)
+- **Files scanned:** 709
+- **Code files by extension:** `.ts` (81), `.py` (15), `.mjs` (11), `.js` (11), `.sh` (3), `.java` (1)
 - **Root agent docs:** `AGENTS.md`
 - **Linters & validators:** `scripts/validate-jstack.mjs`, `skills/formal-verification/scripts/tsconfig.json`, `skills/jstack-mode/scripts/watch-pr/tsconfig.json`
 - **CI & task runners:** `.github/workflows/validate.yml`
@@ -22,14 +22,15 @@
 | Module | Files (Code/Doc) | Entry Files & Scripts | Key Symbols / Routes | Depends On | Used By |
 |---|---|---|---|---|---|
 | `(root)` | 6 (0/3) | `AGENTS.md`, `PSP.md` | - | `skills/jstack-mode`, `docs`, `skills/system-atlas`, `skills/product-strategy-philosophy`, +22 | `docs` |
+| `.agents` | 7 (1/6) | `.agents/skills/verify-jstack/SKILL.md`, `.agents/skills/verify-jstack/scripts/doctor.sh` | - | `agents`, `skills/jstack-mode`, `skills/system-atlas`, `skills/unslop` | - |
 | `.claude-plugin` | 1 (0/0) | - | - | - | - |
 | `.cursor-plugin` | 1 (0/0) | - | - | - | - |
 | `.github` | 1 (0/0) | - | - | - | - |
-| `agents` | 1 (0/1) | - | - | - | - |
+| `agents` | 1 (0/1) | - | - | - | `.agents` |
 | `assets` | 1 (0/0) | - | - | - | - |
 | `docs` | 5 (0/3) | - | - | `skills/jstack-mode`, `(root)`, `docs/harness`, `scripts`, +1 | `(root)` |
 | `docs/harness` | 1 (0/1) | - | - | `skills/jstack-mode` | `docs`, `skills/jstack-mode`, `(root)` |
-| `scripts` | 1 (1/0) | `scripts/validate-jstack.mjs` | - | - | `docs`, `(root)` |
+| `scripts` | 2 (2/0) | `scripts/audit-pipeline-locks.mjs`, `scripts/validate-jstack.mjs` | `auditRepo` | - | `docs`, `(root)`, `skills/jstack-mode` |
 | `skills/ai-native-organization` | 8 (0/8) | `skills/ai-native-organization/SKILL.md` | - | - | `(root)` |
 | `skills/architect` | 12 (1/11) | `skills/architect/SKILL.md`, `skills/architect/scripts/generate_adr.py` | `find_next_adr_number`, `slugify`, `generate_adr_content`, `update_index`, `interactive_mode` | - | `skills/implement`, `skills/jstack-mode`, `skills/unslop`, `(root)` |
 | `skills/chrome-developer` | 17 (8/6) | `skills/chrome-developer/SKILL.md`, `skills/chrome-developer/scripts/hf-webgpu-inference.js`, `skills/chrome-developer/scripts/indexeddb-patterns.js`, +6 | `MODELS`, `detectGPUCapabilities`, `selectBestModel`, `TransformersBackend`, `WebLLMBackend` | - | `(root)` |
@@ -39,7 +40,7 @@
 | `skills/formal-verification` | 498 (80/45) | `skills/formal-verification/SKILL.md`, `skills/formal-verification/scripts/ir.ts`, `skills/formal-verification/scripts/janitor.ts`, +13 | `Value`, `Vars`, `Rule`, `PastState`, `State` | - | `skills/system-atlas`, `skills/implement`, `skills/investigate`, `(root)` |
 | `skills/implement` | 7 (0/7) | `skills/implement/SKILL.md` | - | `skills/architect`, `skills/jstack-mode`, `skills/operate`, `skills/formal-verification`, +2 | `skills/jstack-mode`, `skills/compound`, `(root)` |
 | `skills/investigate` | 2 (0/2) | `skills/investigate/SKILL.md` | - | `skills/formal-verification`, `skills/system-atlas` | `(root)`, `skills/jstack-mode`, `skills/system-atlas` |
-| `skills/jstack-mode` | 49 (12/33) | `skills/jstack-mode/SKILL.md`, `skills/jstack-mode/scripts/bootstrap.ts`, `skills/jstack-mode/scripts/worktree-audit.sh`, +7 | `ensureDependenciesInstalled`, `CliOptions`, `parseArgs`, `CliRuntime`, `main` | `skills/operate`, `skills/implement`, `skills/system-atlas`, `skills/product-strategy-philosophy`, +12 | `(root)`, `docs`, `skills/implement`, `skills/operate`, +2 |
+| `skills/jstack-mode` | 49 (12/33) | `skills/jstack-mode/SKILL.md`, `skills/jstack-mode/scripts/bootstrap.ts`, `skills/jstack-mode/scripts/worktree-audit.sh`, +7 | `ensureDependenciesInstalled`, `CliOptions`, `parseArgs`, `CliRuntime`, `main` | `skills/operate`, `skills/implement`, `skills/system-atlas`, `skills/product-strategy-philosophy`, +13 | `(root)`, `.agents`, `docs`, `skills/implement`, +3 |
 | `skills/llm-agent-architect` | 7 (0/7) | `skills/llm-agent-architect/SKILL.md` | - | - | `(root)`, `skills/jstack-mode`, `skills/operate` |
 | `skills/machine-learning-engineer` | 9 (4/5) | `skills/machine-learning-engineer/SKILL.md`, `skills/machine-learning-engineer/scripts/experiment_tracking.py`, `skills/machine-learning-engineer/scripts/feature_pipeline.py`, +2 | `get_git_hash`, `get_dvc_hash`, `load_params`, `compute_metrics`, `train_and_log` | - | `(root)` |
 | `skills/operate` | 4 (0/4) | `skills/operate/SKILL.md` | - | `skills/compound`, `skills/jstack-mode`, `skills/task-as-code`, `skills/llm-agent-architect` | `skills/jstack-mode`, `skills/implement`, `(root)` |
@@ -48,9 +49,9 @@
 | `skills/prompt-engineering` | 3 (0/3) | `skills/prompt-engineering/SKILL.md` | - | - | `(root)` |
 | `skills/security-auditor` | 7 (0/7) | `skills/security-auditor/SKILL.md` | - | - | `skills/jstack-mode`, `(root)` |
 | `skills/spec-prd` | 7 (0/7) | `skills/spec-prd/SKILL.md` | - | - | `skills/jstack-mode`, `(root)` |
-| `skills/system-atlas` | 5 (1/4) | `skills/system-atlas/SKILL.md`, `skills/system-atlas/scripts/gather_facts.py` | `run_git`, `module_name_for`, `extract_python_imports`, `extract_key_symbols`, `parse_external_deps` | `skills/formal-verification`, `skills/task-as-code`, `skills/investigate` | `skills/jstack-mode`, `(root)`, `docs`, `skills/investigate` |
+| `skills/system-atlas` | 5 (1/4) | `skills/system-atlas/SKILL.md`, `skills/system-atlas/scripts/gather_facts.py` | `run_git`, `module_name_for`, `extract_python_imports`, `extract_key_symbols`, `parse_external_deps` | `skills/formal-verification`, `skills/task-as-code`, `skills/investigate` | `skills/jstack-mode`, `(root)`, `.agents`, `docs`, +1 |
 | `skills/task-as-code` | 7 (3/4) | `skills/task-as-code/SKILL.md`, `skills/task-as-code/scripts/gen_consumer_skill.py`, `skills/task-as-code/scripts/scaffold_sdk.py`, +1 | `FunctionInfo`, `ModuleInfo`, `detect_package_name`, `extract_module_info`, `generate_skill_md` | - | `skills/operate`, `skills/system-atlas`, `(root)` |
-| `skills/unslop` | 10 (5/5) | `skills/unslop/SKILL.md`, `skills/unslop/scripts/code-review.js`, `skills/unslop/scripts/code_review_checklist.py`, +3 | `Finding`, `ReviewResult`, `check_secrets`, `check_error_handling`, `check_logging` | `skills/architect` | `skills/implement`, `skills/jstack-mode`, `(root)` |
+| `skills/unslop` | 10 (5/5) | `skills/unslop/SKILL.md`, `skills/unslop/scripts/code-review.js`, `skills/unslop/scripts/code_review_checklist.py`, +3 | `Finding`, `ReviewResult`, `check_secrets`, `check_error_handling`, `check_logging` | `skills/architect` | `skills/implement`, `skills/jstack-mode`, `(root)`, `.agents` |
 | `skills/ux-design` | 7 (3/4) | `skills/ux-design/SKILL.md`, `skills/ux-design/scripts/component_scaffold.py`, `skills/ux-design/scripts/design_audit.py`, +1 | `scaffold_button`, `scaffold_input`, `scaffold_form_field`, `scaffold_stat_card`, `scaffold_data_table` | - | `skills/jstack-mode`, `(root)` |
 | `skills/verify` | 5 (0/5) | `skills/verify/SKILL.md` | - | `skills/cloud-dev-env`, `skills/jstack-mode` | `skills/jstack-mode`, `(root)`, `skills/implement` |
 
@@ -58,6 +59,7 @@
 
 - **Product Strategy (PSP):** `PSP.md`
 - **Context & Cockpit Docs:** `docs/code-map.md`, `docs/factory-cockpit.html`, `docs/system-context.md`
+- **Verification Harnesses:** `.agents/skills/verify-jstack/SKILL.md`
 - **Formal Verification Specs:** `skills/formal-verification/scripts/lean/Extract.lean`
 - **Audit / Decision Trails:** `skills/communicate/references/decision-log-template.tsv`
 

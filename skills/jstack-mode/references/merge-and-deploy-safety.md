@@ -100,10 +100,18 @@ fi
 
 ## 3. Shift-Left Pipeline Linter Checklist
 
-Encode these rules mechanically in your repo validator or CI linter (`skills/implement/references/custom-linters.md` + `compound`) so bad pipeline changes fail in PR CI:
-1. Every deploy workflow (`.github/workflows/*deploy*.yml`) must declare `concurrency:` with `cancel-in-progress: false` and trigger only on `main`, release tags, or gated `workflow_dispatch`.
-2. Zero occurrences of `-lock=false` (Terraform/OpenTofu), `--set-env-vars` (when replacing shared service vars), or `git push --force` (without `--force-with-lease`) in repo scripts and workflows.
-3. Every deploy step records the deployed `GITHUB_SHA` in platform metadata/labels and checks `git merge-base --is-ancestor` before mutating production.
+Encode these rules mechanically in your repo validator or CI linter (`skills/implement/references/custom-linters.md` + `compound`) so bad pipeline changes fail in PR CI. Run the bundled zero-dependency CLI [`../../../scripts/audit-pipeline-locks.mjs`](../../../scripts/audit-pipeline-locks.mjs) locally or in CI:
+
+```bash
+node scripts/audit-pipeline-locks.mjs --repo .
+node scripts/audit-pipeline-locks.mjs --self-test
+```
+
+What it enforces:
+1. Every deploy workflow (`.github/workflows/*deploy*.yml` or any workflow executing deploy/apply commands) must declare `concurrency:` with `cancel-in-progress: false` and trigger only on `main`, release tags, or gated `workflow_dispatch` (never `pull_request`).
+2. External GitHub Actions `uses:` references must be pinned to immutable 40-char commit SHAs (`owner/repo@<40-hex>`).
+3. Zero occurrences of `-lock=false` (Terraform/OpenTofu), CI `backend "local"`, `--set-env-vars` / `--clear-env-vars` (when replacing shared service vars), or `git push --force` (without `--force-with-lease`) in workflows and `infra/**/*.tf`.
+4. Every deploy step records the deployed `GITHUB_SHA` in platform metadata/labels and checks `git merge-base --is-ancestor` before mutating production.
 
 ---
 

@@ -50,7 +50,81 @@ function walk(dir, skip = new Set([".git", "node_modules", "__pycache__"])) {
 }
 
 function stripCodeFences(md) {
-  return md.replace(/```[\s\S]*?```/g, "");
+  const lines = md.split(/\r?\n/);
+  const out = [];
+  let fenceChar = null;
+  let fenceLen = 0;
+
+  for (const line of lines) {
+    const match = line.match(/^\s{0,3}(`{3,}|~{3,})(.*)$/);
+    if (!fenceChar) {
+      if (match) {
+        const marker = match[1];
+        const info = match[2];
+        // Backtick fences cannot contain backticks in the info string (CommonMark)
+        if (marker[0] !== "`" || !info.includes("`")) {
+          fenceChar = marker[0];
+          fenceLen = marker.length;
+          continue;
+        }
+      }
+      out.push(line);
+    } else {
+      const closeMatch = line.match(/^\s{0,3}(`{3,}|~{3,})\s*$/);
+      if (closeMatch && closeMatch[1][0] === fenceChar && closeMatch[1].length >= fenceLen) {
+        fenceChar = null;
+        fenceLen = 0;
+      }
+    }
+  }
+  return out.join("\n");
+}
+
+function slugifyGithubHeading(heading) {
+  // Preserve text inside backticks before removing raw HTML tags
+  const codeSpans = [];
+  let text = heading
+    .trim()
+    .replace(/`([^`]+)`/g, (_, inner) => {
+      const idx = codeSpans.push(inner) - 1;
+      return `CODESPAN${idx}END`;
+    })
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/<[^>]+>/g, "")
+    .replace(/CODESPAN(\d+)END/g, (_, idx) => codeSpans[Number(idx)]);
+
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^\p{L}\p{N}\p{M} _-]/gu, "")
+    .replace(/ /g, "-");
+}
+
+const headingAnchorCache = new Map();
+function getMarkdownAnchors(filePath) {
+  if (headingAnchorCache.has(filePath)) return headingAnchorCache.get(filePath);
+  const cleaned = stripCodeFences(readFileSync(filePath, "utf8"));
+  const anchors = new Set();
+  const counts = new Map();
+
+  for (const line of cleaned.split("\n")) {
+    const headingMatch = line.match(/^#{1,6}\s+(.+?)\s*#*$/);
+    if (headingMatch) {
+      const base = slugifyGithubHeading(headingMatch[1]);
+      if (base) {
+        const seen = counts.get(base) || 0;
+        counts.set(base, seen + 1);
+        anchors.add(seen === 0 ? base : `${base}-${seen}`);
+      }
+    }
+    for (const [, htmlId] of line.matchAll(/<a\s+[^>]*(?:id|name)=["']([^"']+)["'][^>]*>/gi)) {
+      anchors.add(htmlId.toLowerCase());
+    }
+  }
+
+  headingAnchorCache.set(filePath, anchors);
+  return anchors;
 }
 
 // 1. Validate skills frontmatter
@@ -116,24 +190,45 @@ if (versions.size > 1) {
   errors.push(`Manifest versions disagree: ${manifests.map((m) => `${m.rel}=${m.data.version}`).join(", ")}`);
 }
 
-// 3. Validate relative Markdown links
+// 3. Validate relative Markdown links and #heading anchors
 const mdFiles = [
   join(ROOT, "README.md"),
   ...(existsSync(join(ROOT, "PSP.md")) ? [join(ROOT, "PSP.md")] : []),
   ...(existsSync(join(ROOT, "AGENTS.md")) ? [join(ROOT, "AGENTS.md")] : []),
+  ...walk(join(ROOT, ".agents")).filter((p) => p.endsWith(".md")),
   ...walk(join(ROOT, "agents")).filter((p) => p.endsWith(".md")),
   ...walk(join(ROOT, "docs")).filter((p) => p.endsWith(".md")),
   ...walk(SKILLS_DIR).filter((p) => p.endsWith(".md") && !p.includes("/scripts/test/")),
 ];
 
+let anchorsValidated = 0;
 for (const file of mdFiles) {
   const cleaned = stripCodeFences(readFileSync(file, "utf8"));
   for (const [, rawHref] of cleaned.matchAll(MD_LINK_RE)) {
-    const href = rawHref.replace(/[#?].*$/, "");
-    if (!href || /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("#")) continue;
-    const target = resolve(dirname(file), href);
-    if (!existsSync(target)) {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(rawHref)) continue;
+    const hashIdx = rawHref.indexOf("#");
+    const pathPart = (hashIdx === -1 ? rawHref : rawHref.slice(0, hashIdx)).replace(/\?.*$/, "");
+    const rawAnchor = hashIdx === -1 ? "" : rawHref.slice(hashIdx + 1);
+
+    if (!pathPart && !rawAnchor) continue;
+    const target = pathPart ? resolve(dirname(file), pathPart) : file;
+    if (pathPart && !existsSync(target)) {
       errors.push(`Broken link in ${relative(ROOT, file)}: ${rawHref}`);
+      continue;
+    }
+
+    if (rawAnchor && existsSync(target) && statSync(target).isFile() && target.endsWith(".md")) {
+      anchorsValidated += 1;
+      let decodedAnchor = rawAnchor;
+      try {
+        decodedAnchor = decodeURIComponent(rawAnchor);
+      } catch {
+        // Keep rawAnchor if percent-encoding is malformed
+      }
+      const anchors = getMarkdownAnchors(target);
+      if (!anchors.has(decodedAnchor.toLowerCase())) {
+        errors.push(`Broken anchor in ${relative(ROOT, file)}: ${rawHref} (no heading matching #${decodedAnchor} in ${relative(ROOT, target)})`);
+      }
     }
   }
 }
@@ -275,9 +370,43 @@ if (existsSync(modePath)) {
   for (const relAsset of [
     "skills/system-atlas/scripts/gather_facts.py",
     "skills/system-atlas/references/html-design-system.md",
+    "scripts/audit-pipeline-locks.mjs",
   ]) {
     if (!existsSync(join(ROOT, relAsset))) {
-      errors.push(`Missing required system-atlas asset: ${relAsset}`);
+      errors.push(`Missing required asset: ${relAsset}`);
+    }
+  }
+  const verifyDir = join(ROOT, ".agents", "skills", "verify-jstack");
+  const verifySkill = join(verifyDir, "SKILL.md");
+  const verifyFeaturesDir = join(verifyDir, "features");
+  const verifyFeaturesReadme = join(verifyFeaturesDir, "README.md");
+  const verifyDoctor = join(verifyDir, "scripts", "doctor.sh");
+  if (!existsSync(verifySkill) || !existsSync(verifyFeaturesReadme) || !existsSync(verifyDoctor)) {
+    errors.push(
+      "Missing dogfooded .agents/skills/verify-jstack/ harness (requires SKILL.md, scripts/doctor.sh, and features/README.md)"
+    );
+  } else {
+    const verifySkillText = readFileSync(verifySkill, "utf8");
+    if (!/^name:\s*verify-jstack$/m.test(verifySkillText)) {
+      errors.push(".agents/skills/verify-jstack/SKILL.md must declare frontmatter name: verify-jstack");
+    }
+    const featuresIndexText = readFileSync(verifyFeaturesReadme, "utf8");
+    const featureFiles = readdirSync(verifyFeaturesDir)
+      .filter((f) => f.endsWith(".md") && f !== "README.md")
+      .sort();
+    if (featureFiles.length < 3) {
+      errors.push(`.agents/skills/verify-jstack/features/ must contain at least 3 feature maps (found ${featureFiles.length})`);
+    }
+    for (const ff of featureFiles) {
+      if (!featuresIndexText.includes(ff)) {
+        errors.push(`Feature map .agents/skills/verify-jstack/features/${ff} is not indexed in features/README.md`);
+      }
+      const ffText = readFileSync(join(verifyFeaturesDir, ff), "utf8");
+      for (const reqHeading of [/^## Sub-features$/m, /^## How to get to it \(user POV\)$/m, /^## Driving it with /m, /^## Gotchas$/m]) {
+        if (!reqHeading.test(ffText)) {
+          errors.push(`Feature map .agents/skills/verify-jstack/features/${ff} is missing required heading matching ${reqHeading}`);
+        }
+      }
     }
   }
 } else {
@@ -298,11 +427,15 @@ for (const file of leakTargets) {
   }
 }
 
-// 6. Syntax-check bundled Python, JS, and Bash scripts & ban real linter bypasses
-const allFiles = walk(SKILLS_DIR);
+// 6. Syntax-check bundled Python, JS, MJS, and Bash scripts & ban real linter bypasses
+const allFiles = [
+  ...walk(SKILLS_DIR),
+  ...walk(join(ROOT, "scripts")),
+  ...walk(join(ROOT, ".agents")),
+];
 const pyScripts = allFiles.filter((p) => p.endsWith(".py"));
 const jsScripts = allFiles.filter(
-  (p) => p.endsWith(".js") && !p.includes("/extension-boilerplate/") && !p.includes("/scripts/test/")
+  (p) => (p.endsWith(".js") || p.endsWith(".mjs")) && !p.includes("/extension-boilerplate/") && !p.includes("/scripts/test/")
 );
 const shScripts = allFiles.filter((p) => p.endsWith(".sh"));
 
@@ -311,7 +444,8 @@ const codeTargets = allFiles.filter(
   (p) =>
     /\.(?:py|js|mjs|ts|tsx|sh)$/.test(p) &&
     !p.includes("/scripts/test/") &&
-    !p.endsWith("/gather_facts.py")
+    !p.endsWith("/gather_facts.py") &&
+    !p.endsWith("/validate-jstack.mjs")
 );
 for (const file of codeTargets) {
   const lines = readFileSync(file, "utf8").split("\n");
@@ -366,6 +500,6 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `PASS: ${skillDirs.length} skills, ${manifests.length} manifests, ${mdFiles.length} markdown files, ` +
+  `PASS: ${skillDirs.length} skills, ${manifests.length} manifests, ${mdFiles.length} markdown files (${anchorsValidated} anchors), ` +
     `${pyScripts.length} Python / ${jsScripts.length} JS / ${shScripts.length} Bash scripts validated cleanly.`
 );
