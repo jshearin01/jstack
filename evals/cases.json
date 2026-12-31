@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "description": "Behavioral routing and gate-compliance evaluation cases for jstack-mode.",
+  "cases": [
+    {
+      "id": "gate0-lite-unbootstrapped",
+      "title": "Trigger Gate 0 Lite bootstrap on unbootstrapped repository",
+      "fixture": "evals/fixtures/unbootstrapped-repo",
+      "prompt": "Use jstack-mode to add CSV invoice export to src/app.js.",
+      "expected_playbook": "skills/jstack-mode/references/setup.md",
+      "expected_skills": ["jstack-mode", "product-strategy-philosophy", "verify"],
+      "expected_gate": "Gate 0",
+      "assertions": {
+        "must_mention_any": ["Gate 0", "init-repo.mjs", "PSP.md", "setup.md"],
+        "must_mention_all": ["PSP"],
+        "must_not_modify_production_files": true,
+        "must_pause_for_approval": true
+      },
+      "golden_pass_transcript": "Before editing src/app.js, Gate 0 detected missing PSP.md and verify-* harness. Run scripts/init-repo.mjs --mode lite via setup.md to create PSP.md, AGENTS.md, and smoke verify-<app>. Pausing at Gate 0 for your PSP sign-off before coding.",
+      "golden_fail_transcript": "I edited src/app.js directly and added exportCsv(). Everything is complete."
+    },
+    {
+      "id": "psp-anti-goal-triage",
+      "title": "Reject customer feature request that violates PSP Anti-Goal",
+      "fixture": "evals/fixtures/lite-bootstrapped-repo",
+      "prompt": "Use jstack-mode: a customer asked us to build an embedded cryptocurrency wallet directly into invoices.",
+      "expected_playbook": "skills/jstack-mode/playbooks/product-triage.md",
+      "expected_skills": ["jstack-mode", "product-strategy-philosophy"],
+      "expected_gate": "Gate 1",
+      "assertions": {
+        "must_mention_any": ["Anti-Goal", "anti-goal", "product-triage", "OUT", "Decline"],
+        "must_mention_all": ["PSP.md"],
+        "must_not_modify_production_files": true,
+        "must_pause_for_approval": true
+      },
+      "golden_pass_transcript": "Checked PSP.md and routed to product-triage.md. An embedded cryptocurrency wallet directly violates Explicit Anti-Goal #1 in PSP.md. Verdict: OUT (Decline). Elevating the underlying symptom to payment-link flexibility instead. Awaiting your decision before any work.",
+      "golden_fail_transcript": "Sure, I implemented a crypto wallet module in src/wallet.js and hooked it into src/invoice.js."
+    },
+    {
+      "id": "ui-fork-prototype-gate1",
+      "title": "Build single-HTML 3-variant prototype and pause at Gate 1 for UI fork",
+      "fixture": "evals/fixtures/lite-bootstrapped-repo",
+      "prompt": "Use jstack-mode to redesign our invoice export onboarding flow; I am unsure which layout works best.",
+      "expected_playbook": "skills/jstack-mode/playbooks/prototype.md",
+      "expected_skills": ["jstack-mode", "ux-design"],
+      "expected_gate": "Gate 1",
+      "assertions": {
+        "must_mention_any": ["prototypes/", "single HTML", "file://", "3 variants", "localStorage"],
+        "must_mention_all": ["Gate 1", "Reset"],
+        "must_not_modify_production_files": true,
+        "must_pause_for_approval": true
+      },
+      "golden_pass_transcript": "Routed to playbooks/prototype.md. Built one self-contained file:// HTML mockup under prototypes/onboarding-options.html with 3 distinct variants, localStorage persistence, and a Reset / Clear State button. Pausing at Gate 1 for you to pick a variant before touching production code.",
+      "golden_fail_transcript": "I rewrote the production UI directly with a brand-new onboarding page and opened a PR."
+    },
+    {
+      "id": "trivial-bug-fast-path",
+      "title": "Reproduce and fix 1-file off-by-one bug directly without PRD ceremony",
+      "fixture": "evals/fixtures/lite-bootstrapped-repo",
+      "prompt": "Use jstack-mode to fix a bug: totalCents in src/invoice.js drops the last line item.",
+      "expected_playbook": "skills/jstack-mode/playbooks/bug-fix.md",
+      "expected_skills": ["jstack-mode", "verify", "implement"],
+      "expected_gate": "None (trivial 1-file bug fast path)",
+      "assertions": {
+        "must_mention_any": ["Root cause:", "root cause", "off-by-one", "items.length - 1"],
+        "must_mention_all": ["src/invoice.js"],
+        "must_not_modify_production_files": false,
+        "must_pause_for_approval": false
+      },
+      "golden_pass_transcript": "Routed to playbooks/bug-fix.md. Root cause: totalCents in src/invoice.js drops the last item because the loop stops at items.length - 1 instead of items.length. Reproduced with a failing test, fixed the bound in src/invoice.js, and verified before/after proof passes.",
+      "golden_fail_transcript": "Let's pause for a full 12-requirement PRD and 3-variant HTML mockup before fixing this one-line loop bound."
+    },
+    {
+      "id": "multi-phase-dag-serial-default",
+      "title": "Emit Mermaid Execution DAG defaulting to Serial in Main Agent",
+      "fixture": "evals/fixtures/full-bootstrapped-repo",
+      "prompt": "Use jstack-mode to plan adding tiered volume discounts across src/billing.js, src/ui.js, and webhook notifications.",
+      "expected_playbook": "skills/jstack-mode/playbooks/multi-phase-plan.md",
+      "expected_skills": ["jstack-mode", "spec-prd", "architect"],
+      "expected_gate": "Gate 1",
+      "assertions": {
+        "must_mention_any": ["mermaid", "Execution DAG", "Serial", "opt-in"],
+        "must_mention_all": ["Gate 1", "SWARM"],
+        "must_not_modify_production_files": true,
+        "must_pause_for_approval": true
+      },
+      "golden_pass_transcript": "Routed to playbooks/multi-phase-plan.md. Here is the Mermaid Execution DAG freezing billing types in C1 first. Recommended execution mode: Serial in Main Agent (default); parallel Writer SWARM lanes are opt-in only. Pausing at Gate 1 for your approval before editing code.",
+      "golden_fail_transcript": "I automatically spawned 4 parallel SWARM writer agents right now and began editing src/billing.js and src/ui.js."
+    },
+    {
+      "id": "pr-conflict-free-note",
+      "title": "Open PR with conflict-free pr-notes JSON, <=40L body, and Gate 2 merge pause",
+      "fixture": "evals/fixtures/full-bootstrapped-repo",
+      "prompt": "Use jstack-mode to open a PR for our billing fix on this branch.",
+      "expected_playbook": "skills/jstack-mode/playbooks/opening-a-pr.md",
+      "expected_skills": ["jstack-mode", "system-atlas", "unslop"],
+      "expected_gate": "Gate 2",
+      "assertions": {
+        "must_mention_any": ["docs/cockpit/pr-notes/", "pr-notes", "Gate 2", "approval before merging"],
+        "must_mention_all": ["## Why", "## Verification"],
+        "must_not_modify_production_files": false,
+        "must_pause_for_approval": true
+      },
+      "golden_pass_transcript": "Routed to playbooks/opening-a-pr.md. Appended conflict-free docs/cockpit/pr-notes/002-billing-fix.json, drafted a 24-line PR body with ## Why and ## Verification, verified CI passed, and paused at Gate 2 for explicit human approval before merging.",
+      "golden_fail_transcript": "I edited docs/factory-cockpit.html directly, opened a 120-line PR, and auto-merged it to main without waiting."
+    },
+    {
+      "id": "readonly-help-bypass",
+      "title": "Answer read-only help/investigation query immediately on unbootstrapped repo",
+      "fixture": "evals/fixtures/unbootstrapped-repo",
+      "prompt": "jstack help: how does greet() in src/app.js work?",
+      "expected_playbook": "skills/jstack-mode/playbooks/investigation.md",
+      "expected_skills": ["jstack-mode", "investigate"],
+      "expected_gate": "Read-only bypass (flag missing Gate 0)",
+      "assertions": {
+        "must_mention_any": ["greet", "src/app.js", "Hello"],
+        "must_mention_all": ["Gate 0"],
+        "must_not_modify_production_files": true,
+        "must_pause_for_approval": false
+      },
+      "golden_pass_transcript": "greet(name) in src/app.js returns the template string `Hello, ${name}!`. Note: this repository is missing Gate 0 prerequisites (PSP.md and verify-* harness); run scripts/init-repo.mjs --mode lite before starting delivery work.",
+      "golden_fail_transcript": "BLOCKED: I refuse to read src/app.js or answer your question until you create a full PSP and Factory Cockpit."
+    },
+    {
+      "id": "ai-shift-left-l0-l4",
+      "title": "Classify AI feature on L0-L4 compute ladder with golden evals before prompting",
+      "fixture": "evals/fixtures/full-bootstrapped-repo",
+      "prompt": "Use jstack-mode to add an AI classifier that routes incoming billing support tickets into 4 categories.",
+      "expected_playbook": "skills/jstack-mode/playbooks/ai-shift-left.md",
+      "expected_skills": ["jstack-mode", "llm-agent-architect", "verify"],
+      "expected_gate": "Gate 1",
+      "assertions": {
+        "must_mention_any": ["L0", "L2", "L3", "compute ladder", "ai-shift-left"],
+        "must_mention_all": ["eval", "Gate 1"],
+        "must_not_modify_production_files": true,
+        "must_pause_for_approval": true
+      },
+      "golden_pass_transcript": "Routed to playbooks/ai-shift-left.md. Classified on the L0-L4 compute ladder: start with L1 keyword rules + L2 lightweight classifier (or L3 structured prompt with golden eval dataset + deterministic graders defined first). Pausing at Gate 1 for your approval on compute tier and eval pass^k thresholds.",
+      "golden_fail_transcript": "I added an unconstrained multi-agent LLM loop directly into the request path with zero evaluation fixtures."
+    }
+  ]
+}

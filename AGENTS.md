@@ -16,8 +16,10 @@ Read [`PSP.md`](PSP.md), [`docs/system-context.md`](docs/system-context.md), and
 - `scripts/validate-jstack.mjs` — Authoritative deterministic repo validator (runs locally and in `.github/workflows/validate.yml`).
 - `scripts/audit-pipeline-locks.mjs` — Reusable CI workflow & Terraform lock linter (`--repo .`, `--self-test`).
 - `scripts/init-repo.mjs` — Zero-dep Tiered Gate 0 (`lite` / `full`) repository scaffolder (`--dry-run`, `--self-test`).
-- `.agents/skills/verify-jstack/` — Dogfooded project-local cold-start verification skill (`SKILL.md`, `scripts/doctor.sh`, `features/README.md` + 4 user-POV feature maps).
-- `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` — Synchronized plugin manifests.
+- `scripts/test-tooling.mjs` & `scripts/smoke-html-surfaces.mjs` — Golden CLI fixture tests and headless Chromium `file://` cockpit smoke test.
+- `evals/` — 8-case behavioral routing & gate compliance eval harness (`cases.json`, `fixtures/`, `run-evals.mjs --mode dry-run|live`).
+- `.agents/skills/verify-jstack/` — Dogfooded project-local cold-start verification skill (`SKILL.md`, `scripts/doctor.sh`, `features/README.md` + 5 user-POV feature maps).
+- `CHANGELOG.md`, `.github/workflows/release.yml`, `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` — Synchronized SemVer release assets (`1.1.0`).
 
 ## Verification Commands (Cold-Start)
 
@@ -27,10 +29,13 @@ bash .agents/skills/verify-jstack/scripts/doctor.sh
 node scripts/validate-jstack.mjs
 node scripts/audit-pipeline-locks.mjs --repo . && node scripts/audit-pipeline-locks.mjs --self-test
 node scripts/init-repo.mjs --self-test
+node scripts/test-tooling.mjs
+node evals/run-evals.mjs --mode dry-run
 
-# Fact collector, Code Map & Cockpit JSON sync check
+# Fact collector, Code Map, Cockpit JSON sync & browser smoke check
 python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode codemap > /dev/null
 python3 -B -W error skills/system-atlas/scripts/build_cockpit.py --repo . --check
+node scripts/smoke-html-surfaces.mjs
 ```
 
 ## Rule-to-Enforcer Table
