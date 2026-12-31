@@ -7,7 +7,7 @@
    - **Defect / regression / performance bug report** → follow **Track B (ADE-Agnostic Bug Intake)** below.
 
 ### Track A: Product Request Triage (PSP Gate)
-1. Load `docs/psp/INDEX.md` (or `PSP.md`) and follow `../../product-strategy-philosophy/SKILL.md` (`APPLY` mode). If no PSP exists, state that explicitly and still apply Abstraction Laddering (L0→L3).
+1. Load `docs/psp/INDEX.md` (or `PSP.md`) and follow `../../product-strategy-philosophy/SKILL.md` (`APPLY` mode). **If no PSP (or `verify-*` bootstrap) exists, STOP and run [`../references/setup.md`](../references/setup.md) first** to create the repo's PSP and bootstrap prerequisites before triaging features with `jstack`.
 2. Run the 5 sequential gates:
    - **Abstraction Laddering:** Level 0 (Literal Ask) → Level 1 (Workflow Friction) → Level 2 (Core JTBD & Persona/Anti-Persona) → Level 3 (Systemic Resolution).
    - **Boundary Check:** Anti-Personas, Anti-Goals, Temptation Traps, and governing `PDR-NNN` precedents.

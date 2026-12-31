@@ -2,7 +2,7 @@
 
 **Turn an approved product opportunity into an unambiguous, machine-verifiable vertical-slice specification, system ADR, UX contract, and independent holdout scenarios so agents can build without guessing or gaming tests.**
 
-1. **PSP-First Gate:** Read `docs/psp/INDEX.md` (or `PSP.md`) when present. Confirm the work passed `ACCEPT & SHAPE` triage, cite governing `PDR-NNN` precedents, pull Anti-Goals directly into Explicit Exclusions, and embed concrete Taste/UX Smell Test bars.
+1. **First-Use Bootstrap & PSP/Verify Gate (Mandatory):** Confirm `docs/psp/INDEX.md` (or `PSP.md`), `verify-*/SKILL.md` + `verify-*/features/README.md`, `docs/system-context.md`, `docs/code-map.md`, and `docs/factory-cockpit.html` exist. **If PSP or `verify-*` is missing, STOP and run [`../references/setup.md`](../references/setup.md) first** (greenfield empty repos complete PSP + context/cockpit upfront and mandate `verify-<app>` + feature map inside Slice 0). Read the PSP, confirm the work passed `ACCEPT & SHAPE` triage, cite governing `PDR-NNN` precedents, pull Anti-Goals directly into Explicit Exclusions, and embed concrete Taste/UX Smell Test bars.
 2. **Sharpen inputs if thin:** If the starting brief is vague, run `../../spec-prd/SKILL.md` (`SHARPEN` mode) to identify raw source inputs and external proof checks first.
 3. **Author Vertical-Slice SDD PRD (`docs/specs/<slug>-prd.md`), Execution DAG & `feature_list.json`:** Follow `../../spec-prd/SKILL.md` (`SPEC` + `PLAN` modes):
    - 5–12 cohesive requirements per vertical slice (DB → API → tests → UI)

@@ -184,6 +184,31 @@ if (existsSync(modePath)) {
   if (!/Every pull request MUST update `docs\/factory-cockpit\.html`|every PR.*docs\/factory-cockpit\.html/i.test(setupText)) {
     errors.push("skills/jstack-mode/references/setup.md must require bootstrapped repos to enforce docs/factory-cockpit.html updates on every PR");
   }
+  if (
+    !/install jstack/i.test(modeText) ||
+    !/init jstack/i.test(modeText) ||
+    !/bootstrap/i.test(modeText) ||
+    !/start jstack/i.test(modeText)
+  ) {
+    errors.push("skills/jstack-mode/SKILL.md must route first-use triggers (install/init/bootstrap/start jstack) to references/setup.md");
+  }
+  if (!/First-Use Bootstrap & PSP\/Verify Prerequisite Gate/i.test(modeText) || !/verify-\*\/features\/README\.md/i.test(modeText)) {
+    errors.push("skills/jstack-mode/SKILL.md must enforce the mandatory First-Use Bootstrap & PSP/Verify Prerequisite Gate before using jstack");
+  }
+  if (
+    !/Mandatory Repo Bootstrap/i.test(setupText) ||
+    !/Product Strategy Philosophy.*Mandatory/i.test(setupText) ||
+    !/Verification Harness.*Feature Map.*Mandatory/i.test(setupText) ||
+    !/Factory Cockpit.*Mandatory/i.test(setupText)
+  ) {
+    errors.push("skills/jstack-mode/references/setup.md must require PSP, verify-<app> + feature map, context/code maps, and Factory Cockpit as mandatory bootstrap steps");
+  }
+  for (const gatedPlaybook of ["feature.md", "spec-and-scenarios.md", "product-triage.md", "factory-run.md"]) {
+    const pbText = readFileSync(join(SKILLS_DIR, "jstack-mode", "playbooks", gatedPlaybook), "utf8");
+    if (!/\.\.\/references\/setup\.md/.test(pbText)) {
+      errors.push(`skills/jstack-mode/playbooks/${gatedPlaybook} must route missing PSP/verify prerequisites to ../references/setup.md`);
+    }
+  }
   const openingPrText = readFileSync(join(SKILLS_DIR, "jstack-mode", "playbooks", "opening-a-pr.md"), "utf8");
   if (!/Mandatory on every PR.*docs\/factory-cockpit\.html/i.test(openingPrText)) {
     errors.push("skills/jstack-mode/playbooks/opening-a-pr.md must require updating docs/factory-cockpit.html on every PR");

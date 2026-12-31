@@ -9,8 +9,12 @@ description: >-
   architecture, UX, security, Living System Atlas & PR review surfaces,
   ephemeral Terraform cloud dev environments, disciplined multi-agent
   orchestration, verification, release/supply-chain management, post-deploy
-  monitoring/incident response, and autonomous factory runs. Also handles
-  "setup jstack" and "jstack help". Portable across all coding agents and ADEs.
+  monitoring/incident response, and autonomous factory runs. Automatically
+  bootstraps repositories on first use ("install jstack", "init jstack",
+  "bootstrap", "start jstack", "setup jstack", or any unbootstrapped repo)
+  and enforces mandatory PSP + verify-<app> feature map + Factory Cockpit
+  prerequisites before using jstack. Also handles "jstack help". Portable
+  across all coding agents and ADEs.
 ---
 
 # jstack Mode (`jstack-mode`)
@@ -19,17 +23,23 @@ The front-door operating system for a **Product Management + Software Engineerin
 
 ---
 
-## Setup & Help Shortcuts
+## First-Use Bootstrap, Setup & Help
 
-- **User asks to set up or configure `jstack` / models / repo bootstrap:** Follow [`references/setup.md`](references/setup.md).
-- **User asks for help / which skill or playbook fits:** Inspect what the repo already has (`docs/psp/`, `docs/system-context.md`, `docs/code-map.md`, `AGENTS.md`, `verify-*`, `infra/cde/`, `docs/factory-cockpit.html`), answer strictly the part they asked about, name the matching skill or playbook from the tables below, and hand back one crisp prompt to send (do not execute the task unless asked).
+- **User asks to install, init, bootstrap, start, set up, or configure `jstack` (e.g., `"install jstack"`, `"init jstack"`, `"bootstrap"`, `"start jstack"`, `"setup jstack"`) OR invokes `jstack` on an unbootstrapped repository:** Immediately run [`references/setup.md`](references/setup.md) to complete all mandatory bootstrap prerequisites (PSP, `verify-<app>` harness + user-POV feature map, `docs/system-context.md`, `docs/code-map.md`, `docs/factory-cockpit.html`, and `AGENTS.md` + PR cockpit CI gate) before running regular `jstack` playbooks.
+- **User asks for help / which skill or playbook fits:** Inspect what the repo already has (`docs/psp/` or `PSP.md`, `verify-*/SKILL.md` + `verify-*/features/README.md`, `docs/system-context.md`, `docs/code-map.md`, `AGENTS.md`, `infra/cde/`, `docs/factory-cockpit.html`), answer strictly the part they asked about, name the matching skill or playbook from the tables below, flag any missing bootstrap prerequisites (PSP or `verify-*`), and hand back one crisp prompt to send (do not execute the task unless asked).
 
 ---
 
 ## Non-Negotiables (Every Task)
 
 1. **First message:** Restate the user's goal and the smallest high-leverage path that meets it in your own words, then proceed. Open every subagent brief, PR `## Why`, and final report with the goal.
-2. **PSP & Context Map Gate (Automatic):** Whenever the workspace has `docs/psp/INDEX.md` (or `PSP.md`), `docs/system-context.md`, or `docs/code-map.md`, read them before shaping features, authoring specs, or writing code. Enforce Anti-Goals, Even-Over trade-offs, current production scale/SLOs/worker topology, and module invariants. If an ask looks like a Level 0 bandaid or violates an Anti-Goal, pause and run `playbooks/product-triage.md`.
+2. **First-Use Bootstrap & PSP/Verify Prerequisite Gate (Mandatory):** On every task, before executing any delivery, triage, spec, engineering, or factory playbook, inspect the workspace for:
+   - **Product Strategy Philosophy (PSP):** `docs/psp/INDEX.md` or `PSP.md`
+   - **Verification Harness & User-POV Feature Map:** `verify-*/SKILL.md` + `verify-*/features/README.md` (in `.agents/skills/`, `.claude/skills/`, `.cursor/skills/`, or the repo's configured skill path)
+   - **Context Map, Code Map & Factory Cockpit:** `docs/system-context.md`, `docs/code-map.md`, `docs/factory-cockpit.html`, and bootstrapped `AGENTS.md`
+   - **Hard Gate:** If **no PSP** or **no `verify-*` harness + feature map** (or missing cockpit/context bootstrap files) exist, **STOP regular `jstack` work and execute [`references/setup.md`](references/setup.md) first** to create the missing prerequisites before using `jstack`.
+   - **Narrow Exceptions:** Pure read-only `"jstack help"` or `playbooks/investigation.md` questions may answer while flagging missing bootstrap items at the end; an explicit user instruction to skip bootstrap may bypass for that one-off task. For greenfield empty repos with zero runnable code yet, complete PSP + `AGENTS.md` + `docs/system-context.md` + initial `docs/factory-cockpit.html` first and mandate creating `verify-<app>` + user-POV feature map as part of Slice 0 (first runnable scaffold) before any subsequent `jstack` work.
+   - Once present, always read PSP, `docs/system-context.md`, and `docs/code-map.md` before shaping features, authoring specs, or writing code. Enforce Anti-Goals, Even-Over trade-offs, current production scale/SLOs/worker topology, and module invariants. If an ask looks like a Level 0 bandaid or violates an Anti-Goal, pause and run `playbooks/product-triage.md`.
 3. **Match a playbook first:** Copy the matched playbook's steps into your task list before inventing an ad-hoc plan. If no playbook fits, route to `playbooks/custom-workflow.md`.
 4. **Main-Agent-First Execution & Subagent Discipline:** Default to the **single-threaded main agent** reading target code directly and writing all production code cleanly. Spawn subagents only under an explicit role declared on line 2 of the kickoff (after line 1 `Read <abs-path-to-this-folder>/worker.md before anything else.`):
    - **`ROLE: SCOUT` (Default):** External research, noisy log/trace/transcript extraction, wide `file:line` pointer sweeps, disposable-CDE `ARENA` option bakeoffs (3-5 options tested end-to-end returning Option Evidence Reports), or high-risk independent verification (`HOLDOUT-SCENARIOS` / `INTERROGATE`). **Zero main-repo writes; strict leaf (no child subagents).**
@@ -106,6 +116,7 @@ Read the relevant file under [`principles/`](principles/) before applying:
 
 - **Proceed on reversible pre-approval exploration & post-approval execution:** Do not stall asking permission for codebase reading, analysis, drafting specs/plans, building throwaway single-HTML prototypes, running `ARENA` disposable-CDE scouts, or writing tests and code *after* the design/prototype is approved (`never-block-on-the-human`). Trivial 1-file bug fixes/typos may also proceed directly after reproducing root cause.
 - **Always pause at Human Interrupt Gates & Irreversible Actions:**
+  0. **First-Use Repo Bootstrap Gate:** Mandatory whenever the repository lacks a PSP (`docs/psp/` or `PSP.md`) or `verify-*` harness + user-POV feature map (or context/cockpit bootstrap files) — run [`references/setup.md`](references/setup.md) and confirm the PSP before starting feature, triage, spec, or factory playbooks.
   1. **Final Prototype or Design/Spec Approval (Pre-Implementation Gate):** Mandatory before starting production code implementation for features, UI, refactors, scaffolding, or migrations — includes Type-1 architecture and choosing Serial default vs. explicitly authorizing Writer `SWARM` on disjoint DAG lanes.
   2. **Final Merge / Release / Production Deploy** (unless explicitly pre-authorized in the current queue/turn)
   3. **Irreversible Writes:** force-push to shared branches, production rollbacks/traffic shifts, data deletion, external customer messages, billing/security policy changes

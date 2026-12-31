@@ -1,0 +1,293 @@
+# `jstack` System Architecture & Playbook Sequence Diagrams
+
+> Architectural blueprint of `jshearin01/jstack`: how one portable flat skill tree orchestrates Product Management, Architecture, Engineering, Security, DevOps, and Production Ops across 7 coding agents (ADEs) with deterministic mechanical gates and zero vendor lock-in.
+>
+> Pair with [`system-context.md`](system-context.md) (runtime profile & scale), [`code-map.md`](code-map.md) (auto-generated module map), [`jstack-visual-explainer.html`](jstack-visual-explainer.html) (interactive zero-server visual system map & sequence diagrams), and [`factory-cockpit.html`](factory-cockpit.html) (live repo brief).
+
+---
+
+## 1. High-Level 4-Layer Architecture
+
+`jstack` separates **portable agent guidance** from **execution concurrency**, **mechanical verification**, and **human comprehension surfaces**. Every coding agent loads the exact same [`skills/`](../skills/) directory—no generated per-IDE forks.
+
+```mermaid
+flowchart TB
+  subgraph L1["Layer 1: ADE Host & Portable Control Plane (7 ADEs)"]
+    ADE["Coding Agent Host<br/>Antigravity · Claude Code · Cursor · Codex · OpenCode · Gemini CLI · Windsurf"]
+    ROUTER["jstack-mode Front Door<br/>SKILL.md · 31 Principles · 24 Playbooks · setup.md"]
+    SKILLS["23 Progressive-Disclosure Skills<br/>18 Core Factory + 5 Domain Specialists<br/>(SKILL.md routers + on-demand references/)"]
+    MANIFESTS["Synced Plugin Manifests & Rules<br/>plugin.json · .claude-plugin · .cursor-plugin · AGENTS.md"]
+    ADE --> ROUTER
+    ROUTER --> SKILLS
+    MANIFESTS --> ADE
+  end
+
+  subgraph L2["Layer 2: Execution-DAG Concurrency & Isolation Runtime"]
+    MAIN["Main Agent (Default Serial)<br/>Owns mental model, target code reading & production writes"]
+    SCOUT["ROLE: SCOUT (Leaf, Zero Main-Repo Writes)<br/>ARENA CDE spikes · External research · Holdout QA · INTERROGATE"]
+    SLICE["ROLE: SLICE-OWNER (Explicit Opt-In SWARM Only)<br/>Peer writer in isolated git worktree / CDE · Zero nested writers"]
+    MAIN -->|"ARENA / Research / Non-author QA"| SCOUT
+    MAIN -.->|"User-approved disjoint DAG lanes"| SLICE
+    SLICE -->|"Max 2-3 depth-1 scouts"| SCOUT
+  end
+
+  subgraph L3["Layer 3: Mechanical Verification, Security & Telemetry Gates"]
+    VAL["Deterministic Repo & Code Gates<br/>validate-jstack.mjs · Linters · Typechecks · verify-&lt;app&gt;"]
+    SEC["Security & Anti-Slop Audits<br/>security-auditor (6 refs) · unslop · design_audit.py · css-audit.js"]
+    OPS["Production Telemetry & Shift-Left Immunity<br/>operate (OTel/Sentry/CloudWatch/GCP/Datadog) -> compound"]
+  end
+
+  subgraph L4["Layer 4: Comprehension Surfaces, Git & Delivery"]
+    ATLAS["system-atlas (gather_facts.py)<br/>docs/system-context.md · docs/code-map.md<br/>docs/factory-cockpit.html · .audit/pr-review.html"]
+    GIT["Git Worktrees, CAS Merge & Signed Releases<br/>range-diff · --match-head-commit · SHA Fence · SBOM/SLSA"]
+    CDE["Ephemeral Cloud Dev Environments<br/>cloud-dev-env (Terraform/OpenTofu + Digital Twins + TTL)"]
+  end
+
+  ROUTER --> MAIN
+  MAIN --> VAL
+  MAIN --> SEC
+  SCOUT --> CDE
+  SLICE --> CDE
+  VAL --> GIT
+  SEC --> GIT
+  MAIN --> ATLAS
+  GIT --> OPS
+  OPS -->|"Shift-Left Check"| VAL
+```
+
+### Core Architectural Properties
+
+1. **Single Flat `skills/` Source of Truth:** All 23 skills live under `skills/<name>/SKILL.md` with YAML `name:` matching the folder name and three synchronized plugin manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`). Capability tiers (`frontier-deep`, `frontier-fast`, `cross-vendor-panel`) resolve from `~/.config/jstack/models.yaml`—never hardcoded editor tool names or vendor model slugs.
+2. **Progressive Disclosure (`guard-the-context-window`):** Heavy skills (`implement`, `architect`, `security-auditor`, `operate`, `ux-design`, `system-atlas`, `verify`) keep `SKILL.md` lean (~100–160 lines) and load focused `references/*.md` files strictly when the active diff or tech stack requires them.
+3. **Main-Agent-First Execution DAG (`worker.md`):**
+   - **Main Agent (Default):** Reads target code directly, preserves hot context, and writes production code serially unless parallel lanes beat serial coordination overhead.
+   - **`ROLE: SCOUT` (Default Subagent):** Strictly read-only on the main repo and strictly leaf (no child subagents). Used for noisy logs/external docs, disposable-CDE `ARENA` option bakeoffs, and non-author `HOLDOUT-SCENARIOS` / `INTERROGATE` proofs.
+   - **`ROLE: SLICE-OWNER` (Explicit User Opt-In Only):** Runs in an isolated git worktree or ephemeral `cloud-dev-env` on disjoint files after the operator approves a Mermaid Execution DAG. Converges at a main-agent Join Barrier verified with `git range-diff`.
+4. **Zero-Server Comprehension Layer (`system-atlas`):** `gather_facts.py` extracts grounded repository facts and deterministically generates `docs/code-map.md`. Human briefs (`docs/factory-cockpit.html`, `docs/jstack-visual-explainer.html`, and gitignored `.audit/pr-<slug>-review.html`) open directly via `file://` with zero local server, `localStorage` persistence + Reset/Clear, and CI UI/CSS enforcement.
+
+---
+
+## 2. The Four Human Interrupt & Safety Gates
+
+Every playbook enforces four non-negotiable gates so agents stay autonomous on reversible work while humans retain product intent, verification ownership, and irreversible-action control:
+
+| Gate | Trigger | Required Before Proceeding | Mechanical Enforcer |
+|---|---|---|---|
+| **Gate 0: First-Use Repo Bootstrap** | `install/init/bootstrap/start jstack` OR any repo missing PSP or `verify-*` harness + feature map | Run [`skills/jstack-mode/references/setup.md`](../skills/jstack-mode/references/setup.md): create PSP (`docs/psp/` or `PSP.md`), `verify-<app>` + user-POV feature map, `docs/system-context.md`, `docs/code-map.md`, `docs/factory-cockpit.html`, and `AGENTS.md` + PR cockpit CI gate | [`scripts/validate-jstack.mjs`](../scripts/validate-jstack.mjs) (§4) |
+| **Gate 1: Pre-Implementation Approval** | Any feature, UI change, refactor, scaffold, or schema migration | Explicit human approval of a **final single-HTML prototype** (≥3 variants) OR **final design/spec document** (+ optional Writer `SWARM` opt-in). Trivial 1-file bug fixes/typos may proceed after reproducing root cause | [`scripts/validate-jstack.mjs`](../scripts/validate-jstack.mjs) (§4) |
+| **Gate 2: Human Merge & Release** | Ready PR or versioned release cut | All local + CI checks green (including mandatory `docs/factory-cockpit.html` update), Per-PR Review Surface generated, then pause for explicit merge/release sign-off | [`AGENTS.md`](../AGENTS.md) + [`.github/workflows/validate.yml`](../.github/workflows/validate.yml) |
+| **Gate 3: Irreversible Production Writes** | Prod rollback, traffic shift, force-push, data delete, billing/security policy change | Explicit human authorization + monotonic SHA ancestry fence (`merge-and-deploy-safety.md`) | [`skills/jstack-mode/references/merge-and-deploy-safety.md`](../skills/jstack-mode/references/merge-and-deploy-safety.md) |
+
+---
+
+## 3. Playbook Sequence Diagrams
+
+### 3.1 First-Use Bootstrap (`install / init / bootstrap / start jstack` or Unbootstrapped Repo)
+
+Triggered automatically on first use or whenever a repo lacks a PSP or `verify-<app>` harness + user-POV feature map. Blocks regular `jstack` delivery playbooks until mandatory prerequisites exist.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Op as Operator
+  participant JM as jstack-mode (setup.md)
+  participant PSP as product-strategy-philosophy
+  participant VER as verify (CREATE-HARNESS)
+  participant ATL as system-atlas
+  participant REPO as Target Repo & CI
+
+  Op->>JM: "Init / install / bootstrap / start jstack" (or first task)
+  JM->>REPO: Audit PSP, verify-*/features, context/code maps, cockpit, AGENTS.md
+  JM->>Op: Present/Missing checklist + configure ~/.config/jstack/models.yaml
+
+  alt Missing PSP (docs/psp/ or PSP.md)
+    JM->>PSP: Run CREATE mode
+    PSP->>Op: Propose North Star, Anti-Goals, Even-Overs & Taste Bars
+    Op-->>PSP: Approve PSP (Gate 0)
+    PSP->>REPO: Write docs/psp/ or PSP.md
+  end
+
+  alt Missing verify-<app> + User-POV Feature Map
+    JM->>VER: Run CREATE-HARNESS mode
+    VER->>REPO: Interview codebase -> generate verify-<app>/SKILL.md + features/README.md
+    VER->>REPO: Prove cold-start (Launch -> Doctor -> Drive -> Cleanup -> Evidence)
+    Note over VER,REPO: Empty greenfield repos defer verify-<app> strictly to Slice 0 scaffold
+  end
+
+  JM->>ATL: Run CONTEXT-MAP + BRIEF + VISUAL-EXPLAINER
+  ATL->>REPO: Write docs/system-context.md, docs/code-map.md, docs/factory-cockpit.html
+  JM->>REPO: Write concise AGENTS.md (always-use-jstack) + PR cockpit CI workflow
+  JM-->>Op: Bootstrap Exit Gate passed -> ready for jstack playbooks
+```
+
+---
+
+### 3.2 Feature & Single-HTML Prototype Delivery (`feature.md` + `prototype.md` + `opening-a-pr.md`)
+
+Default serial main-agent loop with Gate 0 prerequisite check, single-HTML 3-variant prototyping for UI/UX forks, Gate 1 Pre-Implementation Approval, live verification, and mandatory PR cockpit refresh.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Op as Operator
+  participant JM as Main Agent (jstack-mode)
+  participant SPEC as architect / spec-prd / prototype
+  participant IMP as implement + ux-design
+  participant QA as verify + unslop + security-auditor
+  participant ATL as system-atlas + GitHub PR
+
+  Op->>JM: Request new feature or UI workflow
+  JM->>JM: Gate 0 Check (PSP + verify-<app> + context/code maps present)
+  JM->>SPEC: Check PSP Anti-Goals; read target files directly via code-map.md
+  alt UI or interactive product fork
+    SPEC->>Op: Deliver single file:// HTML mockup (>=3 variants, localStorage + Reset)
+  else Non-UI feature or architecture change
+    SPEC->>Op: Deliver vertical-slice PRD/spec + Mermaid Execution DAG + proof plan
+  end
+  Op-->>JM: Gate 1 Approval (pick variant / approve spec & serial vs SWARM)
+
+  JM->>IMP: Build directly (Work -> Right -> Fast + OTel/Sentry instrumentation)
+  JM->>QA: Run verify-<app> live proof, unslop (CODE/UI/NO-COMMENTS), security-auditor
+  QA-->>JM: Proof receipts pass (or shift-left defect via compound)
+  JM->>ATL: Update docs/factory-cockpit.html + generate .audit/pr-review.html
+  JM->>ATL: Push branch & open PR (<=40-line briefing + CI validate)
+  ATL-->>Op: Green CI + Review Surface -> Gate 2 Human Merge Approval
+```
+
+---
+
+### 3.3 AI-Native Shift-Left Feature (`ai-shift-left.md`)
+
+Starts every AI-enabled feature on the lowest sufficient compute tier (`L0` deterministic code → `L4` agentic loop), builds golden evals first, wires I/O + confidence logging, and distills proven trajectories left into cheaper code/ML.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Op as Operator
+  participant JM as Main Agent (ai-shift-left)
+  participant LLM as llm-agent-architect
+  participant EVAL as verify (Golden Evals)
+  participant IMP as implement + operate
+  participant CMP as compound (SHIFT-LEFT)
+
+  Op->>JM: Build AI-powered workflow or classifier
+  JM->>LLM: Classify on Compute Ladder (L0 Code -> L1 Rules -> L2 ML -> L3 Prompt -> L4 Agent)
+  JM->>EVAL: Build golden eval dataset + deterministic graders BEFORE writing prompts/code
+  JM->>Op: Present Compute Tier choice, eval harness & latency/cost budget (Gate 1)
+  Op-->>JM: Approve design & eval threshold
+  JM->>IMP: Implement behind gateway + schema validation + confidence/I/O OTel logging
+  IMP->>EVAL: Run eval suite (pass^k consistency + cost/p95 gates)
+  Note over IMP,CMP: Production trajectories accumulate high-confidence labeled data
+  IMP->>CMP: Distill repeated L4/L3 trajectories left into L2 classifier or L0 deterministic rules
+  CMP-->>Op: Lower token cost/latency proven against same golden eval suite
+```
+
+---
+
+### 3.4 Autonomous Software Factory Run with Opt-In `SWARM` (`factory-run.md` + `orchestrate`)
+
+Shows how `jstack` executes multi-slice work safely: blocking contracts land serially in the main agent first, parallel `ROLE: SLICE-OWNER` writers activate *only* on explicit user opt-in over disjoint files, and non-author `ROLE: SCOUT` verifiers grade holdout scenarios independently.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Op as Operator
+  participant MAIN as Main Agent (Coordinator)
+  participant S1 as SLICE-OWNER A (Worktree/CDE)
+  participant S2 as SLICE-OWNER B (Worktree/CDE)
+  participant QA as Non-Author ROLE: SCOUT
+  participant CI as GitHub CI & Cockpit
+
+  Op->>MAIN: Approve PRD, Execution DAG & opt-in Writer SWARM lanes (Gate 1)
+  MAIN->>MAIN: Gate 0 check + verify merge/deploy locks (CAS, SHA fence)
+  MAIN->>MAIN: C1/C2 Serial: freeze DB schemas, types & API contracts
+
+  par Disjoint Parallel Lanes (Zero Nested Writers)
+    MAIN->>S1: Kickoff (worker.md + ROLE: SLICE-OWNER + Owns/Do-Not-Touch)
+    S1->>S1: implement + verify-<app> + unslop (max 2 fix rounds)
+    S1-->>MAIN: Committed branch + TSV trail log
+  and
+    MAIN->>S2: Kickoff (worker.md + ROLE: SLICE-OWNER + Owns/Do-Not-Touch)
+    S2->>S2: implement + verify-<app> + unslop (max 2 fix rounds)
+    S2-->>MAIN: Committed branch + TSV trail log
+  end
+
+  MAIN->>MAIN: Join Barrier: integrate branches + git range-diff conflict check
+  MAIN->>QA: Spawn fresh ROLE: SCOUT (zero main-repo writes)
+  QA->>QA: Run HOLDOUT-SCENARIOS + INTERROGATE + security-auditor on live app
+  QA-->>MAIN: Independent verdict + satisfaction score
+  MAIN->>CI: Update docs/factory-cockpit.html + PR Review HTML + destroy CDEs
+  MAIN-->>Op: Deliver CATCH-UP brief & PRs -> Gate 2 Human Merge Approval
+```
+
+---
+
+### 3.5 Production Incident Response & Bug Fix (`incident-response.md` + `bug-fix.md`)
+
+Connects live production telemetry (`operate`) to rapid stabilization (Gate 3), scientific root-cause reproduction (`Root cause: X because Y`), failing-test-first TDD, and permanent `compound` shift-left immunity.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Op as Operator
+  participant OPS as operate (MONITOR / TRIAGE)
+  participant JM as Main Agent (bug-fix)
+  participant VER as verify (TDD / Repro)
+  participant CMP as compound (SHIFT-LEFT)
+
+  Op->>OPS: Poll production telemetry (Sentry / CloudWatch / GCP / Datadog)
+  OPS-->>Op: Structured INC-NNN Report (blast radius, GIT_SHA, redacted traces)
+  Op-->>OPS: Gate 3 Approval: rollback immutable digest or flip flag kill switch
+  OPS->>OPS: Stabilize production & verify /ready + error rate drop
+
+  JM->>VER: Reproduce defect on real surface -> prove "Root cause: X because Y"
+  VER->>VER: Write smallest failing behavior test (confirm fails for exact reason)
+  JM->>JM: Implement smallest root-cause fix across all instances (Gate 1 if multi-file)
+  VER-->>JM: Before/after proof passes on same surface + unslop clean
+  JM->>OPS: Write blameless postmortem linked to INC-NNN
+  JM->>CMP: Encode failure class as permanent lint, type, CI check, or burn-rate alert
+  CMP-->>Op: PR with cockpit update + permanent regression immunity -> Gate 2
+```
+
+---
+
+### 3.6 Progressive-Disclosure Security Audit (`security-auditor`)
+
+Loads only the relevant security reference modules after Phase 1 reconnaissance so context stays lean while covering OWASP 2025, RSC, APIs, LLM/Agentic ASI01–10, MCP, supply chain, and IaC/CI.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Op as Operator
+  participant SEC as security-auditor (SKILL.md)
+  participant REFS as references/*.md (On-Demand)
+  participant TOOLS as Scanners (gitleaks / osv / trivy / semgrep)
+  participant CMP as compound (SHIFT-LEFT)
+
+  Op->>SEC: "Security audit" / pre-PR or pre-release security sweep
+  SEC->>SEC: Phase 1 Recon: map stack, entry points & trust boundaries
+  SEC->>REFS: Always load secrets-and-scanners.md (Phase 2)
+  SEC->>TOOLS: Scan working tree + git history for exposed keys/credentials
+
+  par Load Only Matching Stack References
+    SEC->>REFS: Frontend/RSC present? -> frontend-and-rsc.md (Phase 3)
+    SEC->>REFS: Backend/API present? -> backend-and-api.md (Phase 4)
+    SEC->>REFS: LLM/Agent/MCP present? -> ai-llm-and-mcp.md (Phase 5)
+    SEC->>REFS: Deps/Docker/CI/IaC present? -> supply-chain-and-infra.md (Phases 6-7)
+  end
+
+  SEC->>REFS: Load reporting-and-triage.md (Phase 8: CVSS v4.0 + CISA KEV + EPSS)
+  SEC-->>Op: Executive summary, prioritized findings + positive security findings
+  Op-->>CMP: Convert recurring vuln classes into permanent CI/AST lints
+```
+
+---
+
+## 4. Related Architecture & Reference Docs
+
+- **Interactive Visual Map & Sequence Diagrams:** [`docs/jstack-visual-explainer.html`](jstack-visual-explainer.html) *(zero-server single HTML)*
+- **Live Repo Factory Cockpit:** [`docs/factory-cockpit.html`](factory-cockpit.html) *(updated on every PR)*
+- **Runtime Profile & Invariants:** [`docs/system-context.md`](system-context.md)
+- **Auto-Generated Module & Symbol Map:** [`docs/code-map.md`](code-map.md)
+- **Multi-ADE Capability Matrix:** [`docs/harness/README.md`](harness/README.md)
+- **Product Strategy Philosophy:** [`PSP.md`](../PSP.md)
