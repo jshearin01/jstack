@@ -95,12 +95,17 @@ def build_payload(repo: Path, notes_dir: Path) -> dict[str, Any]:
     principles = count_principles(repo)
     pr_notes = load_pr_notes(notes_dir, repo)
 
-    suppressions = facts.get("suppressions", [])
-    intentional = [
-        s for s in suppressions
-        if s.get("token", "").lower() == "@ts-expect-error" and "types.compile.ts" in s.get("file", "")
-    ]
-    real_bypasses = [s for s in suppressions if s not in intentional]
+    real_bypasses = facts.get("suppressions", [])
+    proof_marker = "@" + "ts-expect-error"
+    intentional_count = 0
+    for ts_file in repo.rglob("*.compile.ts"):
+        if "node_modules" in ts_file.parts or ".git" in ts_file.parts:
+            continue
+        txt = ts_file.read_text(encoding="utf-8", errors="ignore")
+        intentional_count += txt.lower().count(proof_marker)
+
+    code_by_ext = facts.get("code_by_ext", {})
+    code_files_count = sum(v for v in code_by_ext.values() if isinstance(v, int)) if isinstance(code_by_ext, dict) else 0
 
     return {
         "repo": repo.name,
@@ -109,10 +114,10 @@ def build_payload(repo: Path, notes_dir: Path) -> dict[str, Any]:
             "skills": len(skill_lines),
             "playbooks": len(playbooks),
             "principles": principles,
-            "totalFiles": facts.get("summary", {}).get("total_files", 0),
-            "codeFiles": facts.get("summary", {}).get("code_files", 0),
+            "totalFiles": facts.get("total_files", 0),
+            "codeFiles": code_files_count,
             "realBypasses": len(real_bypasses),
-            "intentionalProofs": len(intentional),
+            "intentionalProofs": intentional_count,
             "prNotes": len(pr_notes),
         },
         "skillLines": skill_lines,

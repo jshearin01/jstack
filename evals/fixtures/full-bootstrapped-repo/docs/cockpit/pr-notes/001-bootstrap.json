@@ -1,0 +1,10 @@
+{
+  "pr": "#1",
+  "title": "Bootstrap demo-full Gate 0 Full",
+  "date": "2026-12-31",
+  "strategy": "Aligned",
+  "changed": "PSP.md, AGENTS.md, docs/factory-cockpit.html",
+  "checks": "doctor.sh PASS",
+  "sandbox": "Local CLI",
+  "skills": "jstack-mode, system-atlas"
+}
