@@ -26,24 +26,26 @@ HTML outputs (`BRIEF`, `PR-REVIEW`, and `VISUAL-EXPLAINER`) follow [`references/
 
 ---
 
-## Mode 1: BRIEF (Unified Variant B Factory Cockpit + Conflict-Free PR Notes)
+## Mode 1: BRIEF (Target-Repo Factory Cockpit + Conflict-Free PR Notes)
+
+> **Target-Repo-Only Invariant (Non-Negotiable):** Every diagram, runtime layer, sequence flow, statechart, metric, and module inside `docs/factory-cockpit.html` MUST describe **the target repository's own software system**. **NEVER** copy `jstack`'s own 4-layer skill control plane, 7-stage factory loop, 6 `jstack` playbook sequences, Execution-DAG Gantt simulator, or 23-skill constellation into a consumer repository's cockpit (those views belong exclusively inside `jshearin01/jstack` itself because `jstack` *is* the product in that repo).
 
 1. **For regular PRs (conflict-free fast path):**
    - Append one small JSON note under `docs/cockpit/pr-notes/<NNN>-<slug>.json` (`pr`, `title`, `date`, `strategy`, `changed`, `checks`, `sandbox`, `skills`).
-   - Run `python3 -B skills/system-atlas/scripts/build_cockpit.py --repo .` locally when you want the embedded JSON refreshed immediately, or let post-merge trunk CI (`.github/workflows/refresh-cockpit.yml`) refresh `docs/code-map.md` and `docs/factory-cockpit.html` automatically with zero parallel PR HTML merge conflicts.
+   - Run `python3 -B <path-to-jstack>/skills/system-atlas/scripts/build_cockpit.py --repo .` locally when you want the embedded JSON refreshed immediately, or let post-merge trunk CI (`.github/workflows/refresh-cockpit.yml`) refresh `docs/code-map.md` and `docs/factory-cockpit.html` automatically with zero parallel PR HTML merge conflicts.
 2. **When authoring or structurally updating `docs/factory-cockpit.html`:**
-   - Run `python3 -B scripts/gather_facts.py --repo . --mode repo` and read `docs/system-context.md`, `docs/code-map.md`, `docs/psp/` (`PSP.md`), `verify-*/`, and recent PR notes.
+   - Run `python3 -B <path-to-jstack>/skills/system-atlas/scripts/gather_facts.py --repo . --mode repo` and read **the target repo's** `docs/system-context.md`, `docs/code-map.md`, `PSP.md` (`docs/psp/`), `verify-<app>/`, entry points, schemas/APIs, CI configs, and recent PR notes.
    - Follow [`references/html-design-system.md`](references/html-design-system.md) and [`references/visual-explainer.md`](references/visual-explainer.md):
      - **Plain English + Interactive `?` Tooltips (Zero Em-Dashes):** Attach hover + mobile-tap `?` tooltips to every metric and concept; avoid em-dashes in UI copy.
-     - **Unified Variant B 6-Tab Deck + Embedded Live Data (`<script id="jstack-cockpit-data" type="application/json">`):** Slim 30-second health pulse bar + collapsible Latest-PR Command Deck above an always-visible 6-tab bar combining live cockpit views and interactive system explainers in one file:
-       1. **`Factory Status`:** Live metrics hydrated from `build_cockpit.py`, Product Strategy (`PSP.md`) alignment, Latest PR summary, and PR Notes Ledger.
-       2. **`Architecture` (`id="dep-explorer"`):** Sub-pills for **Live Repo Topology** (pinned minimap + pan/zoom infra-typed SVG + PR delta highlights) and **4-Layer Control Plane & 6 Playbook Sequences**.
-       3. **`Factory Loop`:** Sub-pills for **Animated 7-Stage Loop**, **Concurrency & Live Gantt Simulator**, and **Four Prod Lifecycles**.
-       4. **`Checks & Lints`:** Active automated checks, past bugs converted into permanent lints, linter bypass audit, and interactive Suggested Next Checks with accessible `role="dialog"` plan modals (`localStorage` + Reset).
-       5. **`Skills & Ops`:** Sub-pills for **Interactive Skill & Playbook Constellation** (displaying live `SKILL.md` line counts) and **Repo Tree, Active Tasks & File Footprint**.
-       6. **`Prototypes`:** Toggleable `<iframe srcdoc>` preview + Download HTML archive for recent single-HTML prototypes.
-     - **Omit fabricated data completely:** Map the repository's actual runtimes honestly.
-3. **Verify the HTML:** Confirm `build_cockpit.py --repo . --check` passes, zero inline JavaScript syntax errors, zero em-dashes, `design_audit.py --strict` passes, `css-audit.js` reports 0 issues, and both desktop (`1280px`) and mobile (`390px`) layouts render cleanly.
+     - **Unified Target-Repo 6-Tab Deck + Embedded Live Data (`<script id="jstack-cockpit-data" type="application/json">`):** Slim 30-second health pulse bar + collapsible Latest-PR Command Deck above an always-visible tab bar describing **this repository**:
+       1. **`Factory Status`:** Target repo's live metrics (`totalFiles`, `codeFiles`, `modules`, `circularDeps`, `realBypasses`, `prNotes`), target repo's `PSP.md` alignment, Latest PR summary, and PR Notes Ledger.
+       2. **`Architecture` (`id="dep-explorer"`):** Sub-pills for **Live Runtime Topology** (this app's actual deployment layers, services, DBs, queues, external APIs + PR delta highlights) and **System Layers & Key End-to-End Sequences** (2–6 concrete request/data/auth/worker flows of *this application*).
+       3. **`Flows & State`:** This app's core state machines (compiled via `formal-verification` `scripts/statechart` or extracted from real code transitions) and real data/API/release lifecycles (omit any view that does not apply to this repo).
+       4. **`Checks & Lints`:** This repo's CI workflows, test suites, linters, `verify-<app>` feature maps, real linter bypass audit, and interactive Suggested Next Checks with accessible `role="dialog"` plan modals (`localStorage` + Reset).
+       5. **`Modules & Infra`:** This repo's interactive module/dependency map (hydrated from `data.modules` & `data.internalEdges`), repo/`infra/cde/` tree, and active specs/tasks.
+       6. **`Prototypes`:** Toggleable `<iframe srcdoc>` preview + Download HTML archive for this repo's single-HTML prototypes (omit cleanly when none exist yet).
+     - **Omit fabricated data completely:** Map the target repository's actual runtimes honestly.
+3. **Verify the HTML:** Confirm `build_cockpit.py --repo . --check` passes, zero inline JavaScript syntax errors, zero em-dashes, zero leaked `jstack` meta-architecture copy in non-`jstack` repos, `design_audit.py --strict` passes, `css-audit.js` reports 0 issues, and desktop (`1280px`) + mobile (`390px`) layouts render cleanly.
 
 ---
 

@@ -20,6 +20,7 @@ All notable changes to `jshearin01/jstack` follow [Semantic Versioning](https://
 - **Structural Repository Validator (`scripts/validate-jstack.mjs`):** Replaced prose-phrase checks in §4 with structural contracts (`SKILL.md <= 180L`, full 3-manifest parity, live cross-doc count parity, unified cockpit JSON + `pr-notes/*.json` schema validation, and `package.json` vendor-leak scanning).
 
 ### Fixed
+- Isolated target-repository Factory Cockpits from `jstack`'s own meta-diagrams: added the Target-Repo-Only Invariant to `system-atlas` (`SKILL.md` + `html-design-system.md`) and `setup.md`, made `build_cockpit.py` and `init-repo.mjs` emit universal target-app metrics/modules (`repoKind: "application"`) without `jstack`-meta fields, and added an end-to-end target-app regression test in `scripts/test-tooling.mjs`.
 - Renamed `@cursor-skill/statechart` to `@jstack/statechart` in `skills/formal-verification/scripts/package.json`.
 - Harmonized `plugin.json` description with `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`.
 - Fixed `build_cockpit.py` metric extraction to read `gather_facts.py` top-level `total_files` and `code_by_ext` keys (caught by `scripts/test-tooling.mjs`).

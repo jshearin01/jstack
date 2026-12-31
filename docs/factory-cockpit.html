@@ -386,69 +386,571 @@ th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--c
 <script id="jstack-cockpit-data" type="application/json">
 {
   "repo": "jstack",
+  "repoKind": "jstack-meta",
   "version": "1.1.0",
   "counts": {
-    "skills": 23,
-    "playbooks": 24,
-    "principles": 31,
-    "totalFiles": 750,
+    "totalFiles": 751,
     "codeFiles": 133,
+    "modules": 35,
+    "circularDeps": 6,
+    "externalDeps": 2,
+    "ciWorkflows": 3,
     "realBypasses": 0,
     "intentionalProofs": 4,
-    "prNotes": 7
+    "prNotes": 8,
+    "skills": 23,
+    "playbooks": 24,
+    "principles": 31
   },
-  "skillLines": {
-    "ai-native-organization": 79,
-    "architect": 109,
-    "chrome-developer": 60,
-    "cloud-dev-env": 68,
-    "communicate": 87,
-    "compound": 109,
-    "formal-verification": 89,
-    "implement": 124,
-    "investigate": 106,
-    "jstack-mode": 144,
-    "llm-agent-architect": 173,
-    "machine-learning-engineer": 73,
-    "operate": 102,
-    "orchestrate": 115,
-    "product-strategy-philosophy": 59,
-    "prompt-engineering": 80,
-    "security-auditor": 102,
-    "spec-prd": 179,
-    "system-atlas": 101,
-    "task-as-code": 75,
-    "unslop": 117,
-    "ux-design": 163,
-    "verify": 160
-  },
-  "playbooks": [
-    "ai-shift-left.md",
-    "bug-fix.md",
-    "custom-workflow.md",
-    "db-migration.md",
-    "factory-run.md",
-    "feature.md",
-    "incident-response.md",
-    "investigation.md",
-    "multi-phase-plan.md",
-    "opening-a-pr.md",
-    "performance.md",
-    "pr-delivery.md",
-    "product-discovery.md",
-    "product-drift-audit.md",
-    "product-strategy.md",
-    "product-triage.md",
-    "prototype.md",
-    "refactoring.md",
-    "release.md",
-    "repo-hardening.md",
-    "session-handoff.md",
-    "skill-and-eval.md",
-    "spec-and-scenarios.md",
-    "visual-parity.md"
+  "modules": [
+    {
+      "name": "skills/formal-verification",
+      "files": 498,
+      "codeFiles": 80,
+      "loc": 19272,
+      "entryFiles": [
+        "skills/formal-verification/SKILL.md"
+      ],
+      "keySymbols": [
+        "Value",
+        "Vars",
+        "Rule",
+        "PastState",
+        "State",
+        "Step"
+      ]
+    },
+    {
+      "name": "skills/jstack-mode",
+      "files": 49,
+      "codeFiles": 12,
+      "loc": 5096,
+      "entryFiles": [
+        "skills/jstack-mode/SKILL.md"
+      ],
+      "keySymbols": [
+        "ensureDependenciesInstalled",
+        "CliOptions",
+        "parseArgs",
+        "CliRuntime",
+        "main",
+        "FakeReaderOptions"
+      ]
+    },
+    {
+      "name": "skills/chrome-developer",
+      "files": 18,
+      "codeFiles": 8,
+      "loc": 5464,
+      "entryFiles": [
+        "skills/chrome-developer/SKILL.md"
+      ],
+      "keySymbols": [
+        "MODELS",
+        "detectGPUCapabilities",
+        "selectBestModel",
+        "TransformersBackend",
+        "WebLLMBackend",
+        "SmartLLM"
+      ]
+    },
+    {
+      "name": "evals",
+      "files": 19,
+      "codeFiles": 7,
+      "loc": 354,
+      "entryFiles": [
+        "evals/fixtures/full-bootstrapped-repo/AGENTS.md",
+        "evals/fixtures/full-bootstrapped-repo/PSP.md",
+        "evals/fixtures/full-bootstrapped-repo/.agents/skills/verify-demo-full/SKILL.md",
+        "evals/fixtures/lite-bootstrapped-repo/AGENTS.md"
+      ],
+      "keySymbols": [
+        "gradeCase",
+        "calculatePlanTotal",
+        "renderBillingBadge",
+        "totalCents",
+        "greet"
+      ]
+    },
+    {
+      "name": "skills/unslop",
+      "files": 10,
+      "codeFiles": 5,
+      "loc": 4108,
+      "entryFiles": [
+        "skills/unslop/SKILL.md"
+      ],
+      "keySymbols": [
+        "Finding",
+        "ReviewResult",
+        "check_secrets",
+        "check_error_handling",
+        "check_logging",
+        "check_todos"
+      ]
+    },
+    {
+      "name": "skills/machine-learning-engineer",
+      "files": 10,
+      "codeFiles": 4,
+      "loc": 4171,
+      "entryFiles": [
+        "skills/machine-learning-engineer/SKILL.md"
+      ],
+      "keySymbols": [
+        "get_git_hash",
+        "get_dvc_hash",
+        "load_params",
+        "compute_metrics",
+        "train_and_log",
+        "hyperparameter_search"
+      ]
+    },
+    {
+      "name": "scripts",
+      "files": 5,
+      "codeFiles": 5,
+      "loc": 1804,
+      "entryFiles": [
+        "scripts/audit-pipeline-locks.mjs"
+      ],
+      "keySymbols": [
+        "auditRepo",
+        "initRepo"
+      ]
+    },
+    {
+      "name": "skills/task-as-code",
+      "files": 8,
+      "codeFiles": 3,
+      "loc": 3918,
+      "entryFiles": [
+        "skills/task-as-code/SKILL.md"
+      ],
+      "keySymbols": [
+        "FunctionInfo",
+        "ModuleInfo",
+        "detect_package_name",
+        "extract_module_info",
+        "generate_skill_md",
+        "scaffold"
+      ]
+    },
+    {
+      "name": "skills/ux-design",
+      "files": 7,
+      "codeFiles": 3,
+      "loc": 4452,
+      "entryFiles": [
+        "skills/ux-design/SKILL.md"
+      ],
+      "keySymbols": [
+        "scaffold_button",
+        "scaffold_input",
+        "scaffold_form_field",
+        "scaffold_stat_card",
+        "scaffold_data_table",
+        "scaffold_empty_state"
+      ]
+    },
+    {
+      "name": "skills/architect",
+      "files": 12,
+      "codeFiles": 1,
+      "loc": 2764,
+      "entryFiles": [
+        "skills/architect/SKILL.md"
+      ],
+      "keySymbols": [
+        "find_next_adr_number",
+        "slugify",
+        "generate_adr_content",
+        "update_index",
+        "interactive_mode"
+      ]
+    },
+    {
+      "name": "skills/system-atlas",
+      "files": 6,
+      "codeFiles": 2,
+      "loc": 1206,
+      "entryFiles": [
+        "skills/system-atlas/SKILL.md"
+      ],
+      "keySymbols": [
+        "is_jstack_meta_repo",
+        "count_skill_lines",
+        "count_playbooks",
+        "count_principles",
+        "read_repo_version",
+        "load_pr_notes"
+      ]
+    },
+    {
+      "name": ".agents",
+      "files": 8,
+      "codeFiles": 1,
+      "loc": 358,
+      "entryFiles": [
+        ".agents/skills/verify-jstack/SKILL.md"
+      ],
+      "keySymbols": []
+    },
+    {
+      "name": "skills/product-strategy-philosophy",
+      "files": 9,
+      "codeFiles": 0,
+      "loc": 1518,
+      "entryFiles": [
+        "skills/product-strategy-philosophy/SKILL.md"
+      ],
+      "keySymbols": []
+    },
+    {
+      "name": "skills/ai-native-organization",
+      "files": 9,
+      "codeFiles": 0,
+      "loc": 1256,
+      "entryFiles": [
+        "skills/ai-native-organization/SKILL.md"
+      ],
+      "keySymbols": []
+    },
+    {
+      "name": "skills/cloud-dev-env",
+      "files": 6,
+      "codeFiles": 1,
+      "loc": 983,
+      "entryFiles": [
+        "skills/cloud-dev-env/SKILL.md"
+      ],
+      "keySymbols": [
+        "write_file",
+        "render_root_variables",
+        "render_root_main",
+        "render_root_outputs",
+        "render_provider_stub",
+        "render_env_cli"
+      ]
+    },
+    {
+      "name": "(root)",
+      "files": 8,
+      "codeFiles": 0,
+      "loc": 282,
+      "entryFiles": [
+        "AGENTS.md",
+        "PSP.md"
+      ],
+      "keySymbols": []
+    },
+    {
+      "name": "docs/cockpit",
+      "files": 8,
+      "codeFiles": 0,
+      "loc": 0,
+      "entryFiles": [],
+      "keySymbols": []
+    },
+    {
+      "name": "skills/llm-agent-architect",
+      "files": 7,
+      "codeFiles": 0,
+      "loc": 2128,
+      "entryFiles": [
+        "skills/llm-agent-architect/SKILL.md"
+      ],
+      "keySymbols": []
+    },
+    {
+      "name": "skills/spec-prd",
+      "files": 7,
+      "codeFiles": 0,
+      "loc": 1422,
+      "entryFiles": [
+        "skills/spec-prd/SKILL.md"
+      ],
+      "keySymbols": []
+    },
+    {
+      "name": "skills/implement",
+      "files": 7,
+      "codeFiles": 0,
+      "loc": 808,
+      "entryFiles": [
+        "skills/implement/SKILL.md"
+      ],
+      "keySymbols": []
+    },
+    {
+      "name": "skills/security-auditor",
+      "files": 7,
+      "codeFiles": 0,
+      "loc": 744,
+      "entryFiles": [
+        "skills/security-auditor/SKILL.md"
+      ],
+      "keySymbols": []
+    },
+    {
+      "name": "skills/communicate",
+      "files": 4,
+      "codeFiles": 1,
+      "loc": 182,
+      "entryFiles": [
+        "skills/communicate/SKILL.md"
+      ],
+      "keySymbols": []
+    },
+    {
+      "name": "skills/verify",
+      "files": 5,
+      "codeFiles": 0,
+      "loc": 451,
+      "entryFiles": [
+        "skills/verify/SKILL.md"
+      ],
+      "keySymbols": []
+    },
+    {
+      "name": "skills/prompt-engineering",
+      "files": 4,
+      "codeFiles": 0,
+      "loc": 703,
+      "entryFiles": [
+        "skills/prompt-engineering/SKILL.md"
+      ],
+      "keySymbols": []
+    },
+    {
+      "name": "docs",
+      "files": 4,
+      "codeFiles": 0,
+      "loc": 408,
+      "entryFiles": [],
+      "keySymbols": []
+    }
+  ],
+  "internalEdges": [
+    {
+      "from": "(root)",
+      "to": "skills/jstack-mode",
+      "weight": 28
+    },
+    {
+      "from": ".agents",
+      "to": "agents",
+      "weight": 13
+    },
+    {
+      "from": "skills/jstack-mode",
+      "to": "skills/operate",
+      "weight": 9
+    },
+    {
+      "from": "skills/jstack-mode",
+      "to": "skills/implement",
+      "weight": 7
+    },
+    {
+      "from": "skills/system-atlas",
+      "to": "skills/formal-verification",
+      "weight": 6
+    },
+    {
+      "from": "(root)",
+      "to": "docs",
+      "weight": 5
+    },
+    {
+      "from": "(root)",
+      "to": "skills/system-atlas",
+      "weight": 5
+    },
+    {
+      "from": "docs",
+      "to": "scripts",
+      "weight": 5
+    },
+    {
+      "from": "skills/jstack-mode",
+      "to": "skills/product-strategy-philosophy",
+      "weight": 5
+    },
+    {
+      "from": "skills/jstack-mode",
+      "to": "skills/verify",
+      "weight": 5
+    },
+    {
+      "from": ".agents",
+      "to": "skills/jstack-mode",
+      "weight": 4
+    },
+    {
+      "from": "docs",
+      "to": "skills/jstack-mode",
+      "weight": 4
+    },
+    {
+      "from": "skills/implement",
+      "to": "skills/architect",
+      "weight": 4
+    },
+    {
+      "from": "skills/jstack-mode",
+      "to": "skills/compound",
+      "weight": 4
+    },
+    {
+      "from": "skills/jstack-mode",
+      "to": "skills/system-atlas",
+      "weight": 4
+    },
+    {
+      "from": ".agents",
+      "to": "skills/formal-verification",
+      "weight": 3
+    },
+    {
+      "from": "docs",
+      "to": "(root)",
+      "weight": 3
+    },
+    {
+      "from": "skills/implement",
+      "to": "skills/jstack-mode",
+      "weight": 3
+    },
+    {
+      "from": "skills/implement",
+      "to": "skills/operate",
+      "weight": 3
+    },
+    {
+      "from": "skills/jstack-mode",
+      "to": "skills/architect",
+      "weight": 3
+    },
+    {
+      "from": "skills/jstack-mode",
+      "to": "skills/security-auditor",
+      "weight": 3
+    },
+    {
+      "from": "skills/jstack-mode",
+      "to": "skills/spec-prd",
+      "weight": 3
+    },
+    {
+      "from": "skills/jstack-mode",
+      "to": "skills/ux-design",
+      "weight": 3
+    },
+    {
+      "from": "(root)",
+      "to": "skills/formal-verification",
+      "weight": 2
+    },
+    {
+      "from": "(root)",
+      "to": "skills/unslop",
+      "weight": 2
+    },
+    {
+      "from": ".agents",
+      "to": "skills/system-atlas",
+      "weight": 2
+    },
+    {
+      "from": "docs",
+      "to": "docs/harness",
+      "weight": 2
+    },
+    {
+      "from": "skills/compound",
+      "to": "skills/implement",
+      "weight": 2
+    },
+    {
+      "from": "skills/implement",
+      "to": "skills/formal-verification",
+      "weight": 2
+    },
+    {
+      "from": "skills/implement",
+      "to": "skills/unslop",
+      "weight": 2
+    },
+    {
+      "from": "skills/implement",
+      "to": "skills/verify",
+      "weight": 2
+    },
+    {
+      "from": "skills/investigate",
+      "to": "skills/formal-verification",
+      "weight": 2
+    },
+    {
+      "from": "skills/jstack-mode",
+      "to": "docs/harness",
+      "weight": 2
+    },
+    {
+      "from": "skills/jstack-mode",
+      "to": "skills/unslop",
+      "weight": 2
+    },
+    {
+      "from": "skills/operate",
+      "to": "skills/compound",
+      "weight": 2
+    },
+    {
+      "from": "skills/operate",
+      "to": "skills/jstack-mode",
+      "weight": 2
+    },
+    {
+      "from": "skills/operate",
+      "to": "skills/task-as-code",
+      "weight": 2
+    },
+    {
+      "from": "skills/system-atlas",
+      "to": "skills/task-as-code",
+      "weight": 2
+    },
+    {
+      "from": "skills/unslop",
+      "to": "skills/architect",
+      "weight": 2
+    },
+    {
+      "from": "skills/verify",
+      "to": "skills/cloud-dev-env",
+      "weight": 2
+    }
+  ],
+  "ciWorkflows": [
+    ".github/workflows/refresh-cockpit.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/validate.yml"
   ],
   "prNotes": [
+    {
+      "pr": "#25",
+      "title": "Isolate target-repo Factory Cockpits from jstack meta-diagrams",
+      "date": "2026-12-31",
+      "strategy": "Aligned",
+      "changed": "skills/system-atlas/SKILL.md, skills/system-atlas/references/html-design-system.md, skills/system-atlas/scripts/build_cockpit.py, scripts/init-repo.mjs, skills/jstack-mode/references/setup.md, scripts/test-tooling.mjs",
+      "checks": "6/6 test-tooling.mjs (including demo-shop target-app isolation, design_audit --strict, css-audit, build_cockpit --check), validate-jstack.mjs, 8/8 evals",
+      "sandbox": "Local CLI + Headless Chrome + CI",
+      "skills": "jstack-mode, system-atlas, compound",
+      "file": "docs/cockpit/pr-notes/025-target-repo-cockpit.json"
+    },
     {
       "pr": "#24",
       "title": "Behavioral evals harness, formal/tooling CI tests & v1.1.0 release prep",
@@ -526,6 +1028,57 @@ th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--c
       "skills": "jstack-mode, llm-agent-architect, operate, implement",
       "file": "docs/cockpit/pr-notes/017-ai-shift-left.json"
     }
+  ],
+  "skillLines": {
+    "ai-native-organization": 79,
+    "architect": 109,
+    "chrome-developer": 60,
+    "cloud-dev-env": 68,
+    "communicate": 87,
+    "compound": 109,
+    "formal-verification": 89,
+    "implement": 124,
+    "investigate": 106,
+    "jstack-mode": 144,
+    "llm-agent-architect": 173,
+    "machine-learning-engineer": 73,
+    "operate": 102,
+    "orchestrate": 115,
+    "product-strategy-philosophy": 59,
+    "prompt-engineering": 80,
+    "security-auditor": 102,
+    "spec-prd": 179,
+    "system-atlas": 103,
+    "task-as-code": 75,
+    "unslop": 117,
+    "ux-design": 163,
+    "verify": 160
+  },
+  "playbooks": [
+    "ai-shift-left.md",
+    "bug-fix.md",
+    "custom-workflow.md",
+    "db-migration.md",
+    "factory-run.md",
+    "feature.md",
+    "incident-response.md",
+    "investigation.md",
+    "multi-phase-plan.md",
+    "opening-a-pr.md",
+    "performance.md",
+    "pr-delivery.md",
+    "product-discovery.md",
+    "product-drift-audit.md",
+    "product-strategy.md",
+    "product-triage.md",
+    "prototype.md",
+    "refactoring.md",
+    "release.md",
+    "repo-hardening.md",
+    "session-handoff.md",
+    "skill-and-eval.md",
+    "spec-and-scenarios.md",
+    "visual-parity.md"
   ]
 }
 </script>

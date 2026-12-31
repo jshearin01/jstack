@@ -57,22 +57,20 @@ test("gather_facts.py --mode repo & codemap detect import cycles deterministical
   }
 });
 
-test("build_cockpit.py injects PR notes & live counts and --check catches stale JSON", () => {
+test("build_cockpit.py injects repo-generic PR notes & counts and --check catches stale JSON", () => {
   const tmp = makeTmp("jstack-cockpit-");
   try {
     mkdirSync(join(tmp, "docs", "cockpit", "pr-notes"), { recursive: true });
-    mkdirSync(join(tmp, "skills", "demo-skill"), { recursive: true });
     mkdirSync(join(tmp, "src"), { recursive: true });
     writeFileSync(join(tmp, "src", "index.js"), "export const ok = true;\n");
-    writeFileSync(join(tmp, "plugin.json"), JSON.stringify({ name: "demo", version: "1.2.3" }));
-    writeFileSync(join(tmp, "skills", "demo-skill", "SKILL.md"), "---\nname: demo-skill\ndescription: demo\n---\n# Demo\n");
+    writeFileSync(join(tmp, "package.json"), JSON.stringify({ name: "demo-app", version: "1.2.3" }));
     writeFileSync(
       join(tmp, "docs", "cockpit", "pr-notes", "001-first.json"),
-      JSON.stringify({ pr: "#1", title: "First PR", date: "2026-12-30", strategy: "Aligned", changed: "a", checks: "ok", skills: "demo-skill" })
+      JSON.stringify({ pr: "#1", title: "First PR", date: "2026-12-30", strategy: "Aligned", changed: "a", checks: "ok", skills: "implement" })
     );
     writeFileSync(
       join(tmp, "docs", "cockpit", "pr-notes", "002-second.json"),
-      JSON.stringify({ pr: "#2", title: "Second PR", date: "2026-12-31", strategy: "Aligned", changed: "b", checks: "ok", skills: "demo-skill" })
+      JSON.stringify({ pr: "#2", title: "Second PR", date: "2026-12-31", strategy: "Aligned", changed: "b", checks: "ok", skills: "implement" })
     );
     const cockpitHtml = join(tmp, "docs", "factory-cockpit.html");
     writeFileSync(
@@ -90,10 +88,14 @@ test("build_cockpit.py injects PR notes & live counts and --check catches stale 
     const match = injected.match(/<script id="jstack-cockpit-data" type="application\/json">([\s\S]*?)<\/script>/);
     assert.ok(match, "embedded JSON script tag should exist");
     const payload = JSON.parse(match[1]);
+    assert.equal(payload.repoKind, "application");
     assert.equal(payload.version, "1.2.3");
-    assert.equal(payload.counts.skills, 1);
-    assert.ok(payload.counts.totalFiles >= 6, "totalFiles must reflect real files");
+    assert.equal("skills" in payload.counts, false, "target app repo must not emit jstack skills count");
+    assert.equal("playbooks" in payload.counts, false, "target app repo must not emit jstack playbooks count");
+    assert.equal("principles" in payload.counts, false, "target app repo must not emit jstack principles count");
+    assert.ok(payload.counts.totalFiles >= 5, "totalFiles must reflect real files");
     assert.equal(payload.counts.codeFiles, 1, "codeFiles must count src/index.js");
+    assert.ok(payload.counts.modules >= 1, "modules must include src");
     assert.equal(payload.counts.prNotes, 2);
     assert.equal(payload.prNotes[0].pr, "#2", "newest PR note should sort first");
 
@@ -171,4 +173,54 @@ test("init-repo.mjs and audit-pipeline-locks.mjs self-tests pass cleanly", () =>
   const lockRes = spawnSync("node", [join(ROOT, "scripts", "audit-pipeline-locks.mjs"), "--self-test"], { encoding: "utf8" });
   assert.equal(lockRes.status, 0, lockRes.stdout + lockRes.stderr);
   assert.match(lockRes.stdout, /SELF-TEST PASS/);
+});
+
+test("init-repo.mjs --mode full on a target app repo emits app-only cockpit with zero jstack meta-diagrams", () => {
+  const tmp = makeTmp("jstack-target-app-");
+  try {
+    mkdirSync(join(tmp, "src", "billing"), { recursive: true });
+    mkdirSync(join(tmp, "src", "web"), { recursive: true });
+    mkdirSync(join(tmp, ".github", "workflows"), { recursive: true });
+    writeFileSync(join(tmp, "package.json"), JSON.stringify({ name: "demo-shop", version: "2.4.0" }));
+    writeFileSync(join(tmp, "src", "billing", "checkout.js"), "export function chargeOrder(cents) { return cents; }\n");
+    writeFileSync(join(tmp, "src", "web", "cart.js"), "import { chargeOrder } from '../billing/checkout.js';\nexport const run = () => chargeOrder(500);\n");
+    writeFileSync(join(tmp, ".github", "workflows", "ci.yml"), "name: CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo ok\n");
+
+    const initRes = spawnSync("node", [join(ROOT, "scripts", "init-repo.mjs"), "--repo", tmp, "--mode", "full", "--name", "demo-shop"], {
+      encoding: "utf8",
+    });
+    assert.equal(initRes.status, 0, initRes.stdout + initRes.stderr);
+
+    const cockpitPath = join(tmp, "docs", "factory-cockpit.html");
+    const html = readFileSync(cockpitPath, "utf8");
+    const match = html.match(/<script id="jstack-cockpit-data" type="application\/json">([\s\S]*?)<\/script>/);
+    assert.ok(match, "starter cockpit must include embedded JSON data");
+    const payload = JSON.parse(match[1]);
+
+    assert.equal(payload.repoKind, "application");
+    assert.equal(payload.version, "2.4.0");
+    assert.ok(payload.counts.codeFiles >= 2, "must count demo-shop source files");
+    assert.ok(payload.counts.modules >= 2, "must discover demo-shop modules");
+    assert.equal("skills" in payload.counts, false, "must not include jstack skills count");
+    assert.equal("playbooks" in payload.counts, false, "must not include jstack playbooks count");
+    assert.equal("principles" in payload.counts, false, "must not include jstack principles count");
+    assert.doesNotMatch(html, /4-Layer Control Plane|Playbook Sequences|23-Skill|7-Stage Loop/i);
+
+    const checkRes = spawnSync("python3", ["-B", "-W", "error", join(ROOT, "skills", "system-atlas", "scripts", "build_cockpit.py"), "--repo", tmp, "--check"], {
+      encoding: "utf8",
+    });
+    assert.equal(checkRes.status, 0, checkRes.stdout + checkRes.stderr);
+
+    const uiAudit = spawnSync("python3", ["-B", join(ROOT, "skills", "ux-design", "scripts", "design_audit.py"), cockpitPath, "--strict"], {
+      encoding: "utf8",
+    });
+    assert.equal(uiAudit.status, 0, uiAudit.stdout + uiAudit.stderr);
+
+    const cssAudit = spawnSync("node", [join(ROOT, "skills", "unslop", "scripts", "css-audit.js"), cockpitPath], {
+      encoding: "utf8",
+    });
+    assert.equal(cssAudit.status, 0, cssAudit.stdout + cssAudit.stderr);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
 });

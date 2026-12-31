@@ -7,7 +7,7 @@
 
 ## 1. Repository Snapshot
 
-- **Files scanned:** 750
+- **Files scanned:** 751
 - **Code files by extension:** `.ts` (81), `.py` (16), `.mjs` (15), `.js` (15), `.sh` (5), `.java` (1)
 - **Root agent docs:** `AGENTS.md`
 - **Linters & validators:** `scripts/validate-jstack.mjs`, `skills/formal-verification/scripts/tsconfig.json`, `skills/jstack-mode/scripts/watch-pr/tsconfig.json`
@@ -29,7 +29,7 @@
 | `agents` | 1 (0/1) | - | - | - | `.agents` |
 | `assets` | 1 (0/0) | - | - | - | - |
 | `docs` | 4 (0/3) | - | - | `scripts`, `skills/jstack-mode`, `(root)`, `docs/harness`, +1 | `(root)` |
-| `docs/cockpit` | 7 (0/0) | - | - | - | - |
+| `docs/cockpit` | 8 (0/0) | - | - | - | - |
 | `docs/harness` | 1 (0/1) | - | - | `skills/jstack-mode` | `docs`, `skills/jstack-mode`, `(root)` |
 | `evals` | 19 (7/10) | `evals/fixtures/full-bootstrapped-repo/AGENTS.md`, `evals/fixtures/full-bootstrapped-repo/PSP.md`, `evals/fixtures/full-bootstrapped-repo/.agents/skills/verify-demo-full/SKILL.md`, +3 | `gradeCase`, `calculatePlanTotal`, `renderBillingBadge`, `totalCents`, `greet` | - | - |
 | `scripts` | 5 (5/0) | `scripts/audit-pipeline-locks.mjs`, `scripts/init-repo.mjs`, `scripts/smoke-html-surfaces.mjs`, +2 | `auditRepo`, `initRepo` | - | `docs`, `(root)`, `skills/jstack-mode` |
@@ -51,7 +51,7 @@
 | `skills/prompt-engineering` | 4 (0/4) | `skills/prompt-engineering/SKILL.md` | - | - | `(root)` |
 | `skills/security-auditor` | 7 (0/7) | `skills/security-auditor/SKILL.md` | - | - | `skills/jstack-mode`, `(root)` |
 | `skills/spec-prd` | 7 (0/7) | `skills/spec-prd/SKILL.md` | - | - | `skills/jstack-mode`, `(root)` |
-| `skills/system-atlas` | 6 (2/4) | `skills/system-atlas/SKILL.md`, `skills/system-atlas/scripts/build_cockpit.py`, `skills/system-atlas/scripts/gather_facts.py` | `count_skill_lines`, `count_playbooks`, `count_principles`, `read_manifest_version`, `load_pr_notes` | `skills/formal-verification`, `skills/task-as-code`, `skills/investigate` | `(root)`, `skills/jstack-mode`, `.agents`, `docs`, +1 |
+| `skills/system-atlas` | 6 (2/4) | `skills/system-atlas/SKILL.md`, `skills/system-atlas/scripts/build_cockpit.py`, `skills/system-atlas/scripts/gather_facts.py` | `is_jstack_meta_repo`, `count_skill_lines`, `count_playbooks`, `count_principles`, `read_repo_version` | `skills/formal-verification`, `skills/task-as-code`, `skills/investigate` | `(root)`, `skills/jstack-mode`, `.agents`, `docs`, +1 |
 | `skills/task-as-code` | 8 (3/5) | `skills/task-as-code/SKILL.md`, `skills/task-as-code/scripts/gen_consumer_skill.py`, `skills/task-as-code/scripts/scaffold_sdk.py`, +1 | `FunctionInfo`, `ModuleInfo`, `detect_package_name`, `extract_module_info`, `generate_skill_md` | - | `skills/operate`, `skills/system-atlas`, `(root)` |
 | `skills/unslop` | 10 (5/5) | `skills/unslop/SKILL.md`, `skills/unslop/scripts/code-review.js`, `skills/unslop/scripts/code_review_checklist.py`, +3 | `Finding`, `ReviewResult`, `check_secrets`, `check_error_handling`, `check_logging` | `skills/architect` | `(root)`, `skills/implement`, `skills/jstack-mode`, `.agents` |
 | `skills/ux-design` | 7 (3/4) | `skills/ux-design/SKILL.md`, `skills/ux-design/scripts/component_scaffold.py`, `skills/ux-design/scripts/design_audit.py`, +1 | `scaffold_button`, `scaffold_input`, `scaffold_form_field`, `scaffold_stat_card`, `scaffold_data_table` | - | `skills/jstack-mode`, `(root)` |

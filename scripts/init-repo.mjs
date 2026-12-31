@@ -23,6 +23,7 @@ import { fileURLToPath } from "node:url";
 
 const JSTACK_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const GATHER_FACTS = join(JSTACK_ROOT, "skills", "system-atlas", "scripts", "gather_facts.py");
+const BUILD_COCKPIT = join(JSTACK_ROOT, "skills", "system-atlas", "scripts", "build_cockpit.py");
 const CONTEXT_TEMPLATE = join(JSTACK_ROOT, "skills", "system-atlas", "templates", "system-context-template.md");
 
 const USAGE = `init-repo.mjs — Deterministic jstack Gate 0 repo scaffolder
@@ -241,12 +242,26 @@ function buildBootstrapPrNote(slug, todayIso) {
 function buildStarterCockpitHtml(slug, todayIso) {
   const payload = {
     repo: slug,
-    generatedBy: "init-repo.mjs",
-    counts: { skills: 0, playbooks: 0, principles: 0 },
+    repoKind: "application",
+    version: "0.0.0",
+    counts: {
+      totalFiles: 0,
+      codeFiles: 0,
+      modules: 0,
+      circularDeps: 0,
+      externalDeps: 0,
+      ciWorkflows: 0,
+      realBypasses: 0,
+      intentionalProofs: 0,
+      prNotes: 1,
+    },
+    modules: [],
+    internalEdges: [],
+    ciWorkflows: [],
     prNotes: [
       {
         pr: "Bootstrap",
-        title: `Initialize ${slug} with jstack Full Factory bootstrap`,
+        title: `Initialize ${slug} with Gate 0 Full bootstrap`,
         date: todayIso,
         strategy: "Aligned",
       },
@@ -257,45 +272,106 @@ function buildStarterCockpitHtml(slug, todayIso) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${slug} : Factory Cockpit</title>
+<title>${slug} : Architecture &amp; Factory Cockpit</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-:root { --bg: #f6f6f3; --surface: #ffffff; --text: #181816; --muted: #5a5a54; --border: #e0e0d8; --accent: #1d5bbf; }
+:root { --bg: #f6f6f3; --surface: #ffffff; --text: #181816; --muted: #5a5a54; --border: #e0e0d8; --accent: #1d5bbf; --good: #1a6b3a; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif; font-size: 14px; line-height: 1.5; }
-.wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 20px 16px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-button { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.stat { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--bg); }
+.stat strong { display: block; font-size: 18px; }
+.muted { color: var(--muted); font-size: 12.5px; }
+button { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-weight: 600; }
+button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+ul { margin: 8px 0 0; padding-left: 18px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="card top">
-    <strong>${slug} Factory Cockpit</strong>
+  <header class="card top">
+    <div><strong>${slug} Architecture &amp; Factory Cockpit</strong> <span class="muted" id="repo-ver"></span></div>
     <button type="button" id="btn-reset">Reset / Clear State</button>
-  </div>
-  <main id="dep-explorer" class="card">
-    <svg viewBox="0 0 420 72" width="420" height="72" role="img" aria-label="${slug} starter topology">
-      <rect x="8" y="12" width="180" height="48" rx="8" fill="#e8f0fc" stroke="#1d5bbf" stroke-width="1.6"/>
-      <text x="98" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#181816">${slug}</text>
-      <rect x="228" y="12" width="180" height="48" rx="8" fill="#e6f4eb" stroke="#1a6b3a" stroke-width="1.6"/>
-      <text x="318" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#181816">verify-${slug}</text>
-    </svg>
-    <div id="notes-list"></div>
-  </main>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="${slug} Cockpit Sections">
+    <button type="button" role="tab" data-tab="status" aria-selected="true">Factory Status</button>
+    <button type="button" role="tab" data-tab="arch" aria-selected="false">Architecture</button>
+    <button type="button" role="tab" data-tab="flows" aria-selected="false">Flows &amp; State</button>
+    <button type="button" role="tab" data-tab="checks" aria-selected="false">Checks &amp; Lints</button>
+    <button type="button" role="tab" data-tab="modules" aria-selected="false">Modules &amp; Infra</button>
+  </nav>
+  <main id="dep-explorer" class="card"></main>
 </div>
 <div role="dialog" hidden aria-label="Check Specification"><button type="button">Copy Agent Prompt</button></div>
 <script id="jstack-cockpit-data" type="application/json">${JSON.stringify(payload)}</script>
 <script>
 const KEY = "jstack-brief:${slug}:v1";
-const data = JSON.parse(document.getElementById("jstack-cockpit-data").textContent);
-document.getElementById("notes-list").textContent = "Loaded " + data.prNotes.length + " PR note(s).";
-try { window.localStorage.setItem(KEY, JSON.stringify({ visited: true })); } catch (_) {}
+const data = JSON.parse(document.getElementById("jstack-cockpit-data").textContent || "{}");
+const counts = data.counts || {};
+const modules = Array.isArray(data.modules) ? data.modules : [];
+const prNotes = Array.isArray(data.prNotes) ? data.prNotes : [];
+let activeTab = "status";
+try { const saved = JSON.parse(window.localStorage.getItem(KEY) || "{}"); if (saved.tab) activeTab = saved.tab; } catch (_) {}
+
+function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function render() {
+  document.getElementById("repo-ver").textContent = "v" + (data.version || "0.0.0");
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === activeTab)));
+  const el = document.getElementById("dep-explorer");
+  if (activeTab === "status") {
+    el.innerHTML =
+      '<h1>' + esc(data.repo || "${slug}") + ' Status</h1>' +
+      '<div class="grid">' +
+        '<div class="stat"><span class="muted">Modules</span><strong>' + esc(counts.modules || 0) + '</strong></div>' +
+        '<div class="stat"><span class="muted">Code Files</span><strong>' + esc(counts.codeFiles || 0) + '</strong></div>' +
+        '<div class="stat"><span class="muted">Real Bypasses</span><strong>' + esc(counts.realBypasses || 0) + '</strong></div>' +
+        '<div class="stat"><span class="muted">PR Notes</span><strong>' + esc(prNotes.length) + '</strong></div>' +
+      '</div>' +
+      '<p class="muted">Run system-atlas (BRIEF mode) to enrich this starter cockpit with ' + esc(data.repo || "${slug}") + ' runtime layers, request sequences, and state diagrams.</p>' +
+      '<ul>' + prNotes.map(n => '<li><strong>' + esc(n.pr) + '</strong>: ' + esc(n.title) + ' (' + esc(n.date || "") + ')</li>').join("") + '</ul>';
+  } else if (activeTab === "arch") {
+    el.innerHTML =
+      '<h1>' + esc(data.repo || "${slug}") + ' Runtime Topology &amp; Key Sequences</h1>' +
+      '<svg viewBox="0 0 560 90" width="100%" height="90" role="img" aria-label="${slug} starter topology">' +
+        '<rect x="10" y="16" width="240" height="56" rx="10" fill="#e8f0fc" stroke="#1d5bbf" stroke-width="1.6"/>' +
+        '<text x="130" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#181816">' + esc(data.repo || "${slug}") + ' (' + esc(counts.modules || 0) + ' modules)</text>' +
+        '<rect x="300" y="16" width="240" height="56" rx="10" fill="#e6f4eb" stroke="#1a6b3a" stroke-width="1.6"/>' +
+        '<text x="420" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#181816">verify-${slug}</text>' +
+      '</svg>' +
+      '<p class="muted">Replace this starter diagram with ' + esc(data.repo || "${slug}") + ' services, storage, external APIs, and end-to-end request sequences.</p>';
+  } else if (activeTab === "flows") {
+    el.innerHTML =
+      '<h1>' + esc(data.repo || "${slug}") + ' Core Flows &amp; State Machines</h1>' +
+      '<p class="muted">Document ' + esc(data.repo || "${slug}") + ' domain state transitions, async pipelines, and migration/rollout lifecycles here.</p>';
+  } else if (activeTab === "checks") {
+    el.innerHTML =
+      '<h1>' + esc(data.repo || "${slug}") + ' Automated Checks &amp; Lints</h1>' +
+      '<p class="muted">CI workflows detected: ' + esc(counts.ciWorkflows || 0) + '. Cold-start check: <code>bash .agents/skills/verify-${slug}/scripts/doctor.sh</code>.</p>';
+  } else {
+    el.innerHTML =
+      '<h1>' + esc(data.repo || "${slug}") + ' Modules &amp; Infrastructure</h1>' +
+      (modules.length
+        ? '<ul>' + modules.map(m => '<li><code>' + esc(m.name) + '</code>: ' + esc(m.codeFiles) + ' code files (' + esc(m.loc) + ' LOC)</li>').join("") + '</ul>'
+        : '<p class="muted">No code modules detected yet. Add source files and rerun build_cockpit.py.</p>');
+  }
+}
+
+document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => {
+  activeTab = btn.dataset.tab;
+  try { window.localStorage.setItem(KEY, JSON.stringify({ tab: activeTab })); } catch (_) {}
+  render();
+}));
 document.getElementById("btn-reset").addEventListener("click", () => {
+  activeTab = "status";
   try { window.localStorage.removeItem(KEY); } catch (_) {}
-  document.getElementById("notes-list").textContent = "State cleared. Loaded " + data.prNotes.length + " PR note(s).";
+  render();
 });
+render();
 </script>
 </body>
 </html>
@@ -310,8 +386,9 @@ on:
     branches: [main]
     paths:
       - 'docs/cockpit/pr-notes/**'
-      - 'skills/**'
       - 'src/**'
+      - 'app/**'
+      - 'services/**'
       - 'scripts/**'
       - 'PSP.md'
 
@@ -393,6 +470,10 @@ export function initRepo({ repoDir, mode = "lite", name = "", dryRun = false, fo
       }
     } else {
       log.push({ action: "skip", path: codemapPath });
+    }
+
+    if (!dryRun && existsSync(BUILD_COCKPIT) && existsSync(join(absRepo, "docs", "factory-cockpit.html"))) {
+      execFileSync("python3", ["-B", BUILD_COCKPIT, "--repo", absRepo], { stdio: "pipe" });
     }
   }
 

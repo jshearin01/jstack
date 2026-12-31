@@ -1,0 +1,10 @@
+{
+  "pr": "#25",
+  "title": "Isolate target-repo Factory Cockpits from jstack meta-diagrams",
+  "date": "2026-12-31",
+  "strategy": "Aligned",
+  "changed": "skills/system-atlas/SKILL.md, skills/system-atlas/references/html-design-system.md, skills/system-atlas/scripts/build_cockpit.py, scripts/init-repo.mjs, skills/jstack-mode/references/setup.md, scripts/test-tooling.mjs",
+  "checks": "6/6 test-tooling.mjs (including demo-shop target-app isolation, design_audit --strict, css-audit, build_cockpit --check), validate-jstack.mjs, 8/8 evals",
+  "sandbox": "Local CLI + Headless Chrome + CI",
+  "skills": "jstack-mode, system-atlas, compound"
+}
