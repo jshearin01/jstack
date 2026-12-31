@@ -14,7 +14,8 @@ Declare both delivery gate and concurrency mode upfront:
 
 ## Steps
 
-1. **Operator Gates, Approved Execution DAG & Mechanical Merge/Deploy Locks:**
+1. **First-Use Bootstrap, Operator Gates, Approved Execution DAG & Mechanical Merge/Deploy Locks:**
+   - Confirm the repository completed First-Use Bootstrap: PSP (`docs/psp/INDEX.md` or `PSP.md`), cold-start proven verification harness + user-POV feature map (`verify-*/SKILL.md` + `verify-*/features/README.md`), `docs/system-context.md`, `docs/code-map.md`, `docs/factory-cockpit.html`, and bootstrapped `AGENTS.md`. **If PSP or `verify-*` is missing, STOP and run [`../references/setup.md`](../references/setup.md) first.**
    - Confirm the approved spec (`docs/specs/<slug>-prd.md` + `feature_list.json`), **Execution-DAG plan** (`docs/specs/<slug>-plan.md` showing serial vs. explicitly approved `SWARM` lanes and Join Barriers), PSP alignment (`docs/psp/INDEX.md`), holdout scenarios (`scenarios/<slug>.md`), and explicit list of authorized queue items.
    - Any item not in the authorized queue (or touching security, billing, migrations, or customer messaging) automatically stops at merge-ready.
    - Before running `factory-full` or parallel Writer `SWARM`, verify mechanical merge/deploy locks per [`../references/merge-and-deploy-safety.md`](../references/merge-and-deploy-safety.md): trunk branch protection (`strict: true` / GitHub Merge Queue), CAS `--match-head-commit` landing, trunk-only serialized CI deploys (`cancel-in-progress: false`), monotonic SHA fencing, and remote IaC state locking.

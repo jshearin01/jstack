@@ -22,14 +22,14 @@ Use the matrix below to install `jstack` into your coding agent / ADE and map ne
 
 ## Universal Installation Patterns (Single `skills/` Folder)
 
-### Option 1: Per-Project Symlink or Submodule (Works in Every ADE)
+### Option 1: Per-Project Symlinks or Submodule (Works in Every ADE)
 ```bash
 # Clone jstack once anywhere (e.g. ~/src/jstack)
 git clone https://github.com/jshearin01/jstack.git ~/src/jstack
 
-# Link into any project's open .agents/skills/ directory
-mkdir -p .agents
-ln -s ~/src/jstack/skills .agents/skills
+# Link each jstack skill into .agents/skills/ so project-local skills like verify-<app>/ live cleanly in git
+mkdir -p .agents/skills
+ln -s ~/src/jstack/skills/* .agents/skills/
 ```
 
 ### Option 2: User-Global Install

@@ -24,14 +24,30 @@ All 23 skills live in one flat [`skills/`](./skills/) directory following the Op
 ```bash
 git clone https://github.com/jshearin01/jstack.git ~/src/jstack
 
-# Project-local install (universal open standard)
-mkdir -p .agents && ln -s ~/src/jstack/skills .agents/skills
-
-# Or user-global install
+# User-global install (recommended — keeps project .agents/skills/ free for verify-<app>)
 mkdir -p ~/.agents && ln -s ~/src/jstack/skills ~/.agents/skills
+
+# Or project-local install (links each skill so repo-local verify-<app>/ commits cleanly)
+mkdir -p .agents/skills && ln -s ~/src/jstack/skills/* .agents/skills/
 ```
 
 Both [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) and [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) point directly at `./skills/` and `./agents/`. See [`docs/harness/README.md`](./docs/harness/README.md) for per-ADE capability mappings and multi-model panel setup.
+
+---
+
+## First-Use Bootstrap (Required Before Using `jstack`)
+
+The first time you use `jstack` in any repository — whether you explicitly ask to **`"install jstack"`**, **`"init jstack"`**, **`"bootstrap jstack"`**, **`"start jstack"`**, or **`"setup jstack"`**, or jump straight into a feature/spec/factory task on an unbootstrapped repo — `jstack-mode` runs [`skills/jstack-mode/references/setup.md`](./skills/jstack-mode/references/setup.md) first and **blocks regular delivery work until mandatory prerequisites exist**:
+
+| Step | Artifact Created | Skill Used | Required? |
+|---|---|---|---|
+| **1. ADE & Model Tiers** | `~/.config/jstack/models.yaml` | `jstack-mode` (`setup.md`) | Yes (once per user) |
+| **2. Product Strategy (PSP)** | `docs/psp/` or `PSP.md` | [`product-strategy-philosophy`](./skills/product-strategy-philosophy/SKILL.md) (`CREATE`) | **Mandatory — blocks `jstack` use if missing** |
+| **3. Verification Harness & Feature Map** | `verify-<app>/SKILL.md` + `verify-<app>/features/README.md` (+ 3–5 core feature files, proven cold-start) | [`verify`](./skills/verify/SKILL.md) (`CREATE-HARNESS`) | **Mandatory — blocks `jstack` use if missing** *(greenfield empty repos build it in Slice 0)* |
+| **4. Context Map, Code Map & Factory Cockpit** | `docs/system-context.md`, `docs/code-map.md`, `docs/factory-cockpit.html` | [`system-atlas`](./skills/system-atlas/SKILL.md) (`CONTEXT-MAP` + `BRIEF` + `VISUAL-EXPLAINER`) | **Mandatory (bootstrap core)** |
+| **5. Repo Map & CI Gate** | Concise `AGENTS.md` (default-`jstack` + PR cockpit gate in `.github/workflows/`) | `jstack-mode` (`setup.md`) | **Mandatory (bootstrap core)** |
+
+> **No PSP or `verify-<app>` = Bootstrap first.** Already-present files are skipped idempotently. Pure read-only `"jstack help"` or `investigation` questions still answer immediately while flagging missing bootstrap items.
 
 ---
 
@@ -40,16 +56,16 @@ Both [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) and [`.cursor-
 Instead of noisy auto-generated file-count dumps or empty tables, [`system-atlas`](./skills/system-atlas/SKILL.md) pairs a read-only fact collector (`gather_facts.py`) with **agent-authored editorial single-HTML briefs**:
 
 - **Interactive Visual System Map ([`docs/jstack-visual-explainer.html`](./docs/jstack-visual-explainer.html)):** Zero-server, offline-ready visual explainer of `jstack` as a whole (animated 7-stage factory loop with Play/Pause tour, live Execution-DAG Concurrency & Gantt Simulator, 4 visual lifecycle blueprints for Prod Ops/DB/API/Release, and an interactive 23-skill constellation graph).
-- **Per-Repo Architecture & Factory Brief (`docs/factory-cockpit.html`):** See the live brief for this repo at [`docs/factory-cockpit.html`](./docs/factory-cockpit.html). Open directly via `file://` to inspect how the system actually works (real flow diagrams & trade-offs), plain-English recent updates, active lints/suppressions & honest gaps, a 1-click Skill & Playbook Launcher, and a `localStorage`-persisted **2 AM Ownership Audit** with Reset/Clear. Updated only on meaningful architectural, functional, or guardrail PRs.
+- **Per-Repo Architecture & Factory Brief (`docs/factory-cockpit.html`):** See the live brief for this repo at [`docs/factory-cockpit.html`](./docs/factory-cockpit.html). Open directly via `file://` to inspect how the system actually works (real flow diagrams & trade-offs), plain-English recent updates, active lints/suppressions & honest gaps, a 1-click Skill & Playbook Launcher, and a `localStorage`-persisted **2 AM Ownership Audit** with Reset/Clear. Updated on every PR (enforced in CI).
 - **Per-PR Interactive Review Surface (`.audit/pr-<slug>-review.html`, gitignored):** Replaces line-by-line boilerplate diff skimming with touched boundaries, executed proofs, screenshots, and `Accept / Shift Left / Block` assumption triage with 1-click verdict export.
 
 ---
 
 ## Quick Start
 
-1. **Configure (optional):** Ask your agent to run `jstack-mode` setup (`skills/jstack-mode/references/setup.md`) to map capability tiers in `~/.config/jstack/models.yaml` and check what factory primitives your repo already has.
+1. **Bootstrap on first use (required):** Say *"Init jstack"*, *"Bootstrap jstack"*, *"Start jstack"*, or *"Install jstack"* in your repo. `jstack-mode` audits what exists, configures `~/.config/jstack/models.yaml`, and creates any missing mandatory artifacts (**PSP**, **`verify-<app>` + user-POV feature map**, `docs/system-context.md`, `docs/code-map.md`, `docs/factory-cockpit.html`, and `AGENTS.md` + CI PR gate) before regular delivery starts.
 2. **Start any non-trivial task with [`jstack-mode`](./skills/jstack-mode/SKILL.md):**
-   - Product strategy: *"Use `jstack-mode` to create a Product Strategy Philosophy for this repo."*
+   - Product strategy: *"Use `jstack-mode` to create or evolve our Product Strategy Philosophy."*
    - Feature triage: *"Use `jstack-mode` to triage this customer request against our PSP (including Tech Credit)."*
    - Legacy repo hardening: *"Use `jstack-mode` (`repo-hardening`) to harden this repo and author `docs/factory-cockpit.html`."*
    - Prototype a fork: *"Use `jstack-mode` to prototype 3+ onboarding layouts as a single self-contained HTML file with persistent state."*
@@ -66,7 +82,7 @@ Instead of noisy auto-generated file-count dumps or empty tables, [`system-atlas
 
 | Skill | Purpose & Modes |
 |---|---|
-| [`jstack-mode`](./skills/jstack-mode/SKILL.md) | Unified PM + Architecture + Engineering + DevOps + Production Ops + Factory router, **PSP-first gate**, Main-Agent-First Execution-DAG concurrency rules, 31 principles (`principles/`), 24 playbooks (`playbooks/`), setup & help. |
+| [`jstack-mode`](./skills/jstack-mode/SKILL.md) | Unified PM + Architecture + Engineering + DevOps + Production Ops + Factory router, **First-Use Bootstrap & PSP/Verify Prerequisite Gate**, Main-Agent-First Execution-DAG concurrency rules, 31 principles (`principles/`), 24 playbooks (`playbooks/`), setup & help. |
 | [`product-strategy-philosophy`](./skills/product-strategy-philosophy/SKILL.md) | `CREATE`, `APPLY` (L0→L3 Abstraction Laddering, 5-way Verdict + Tech Credit), and `EVOLVE & AUDIT` (PDRs, Assumptions Register, Codebase Drift Audit). |
 | [`spec-prd`](./skills/spec-prd/SKILL.md) | `REFRAME` (domain vocabulary), `SHARPEN` (prompt deepening), `SPEC` (PSP-aligned vertical-slice SDD PRD, `feature_list.json`, independent Holdout Scenarios), and `PLAN` (visual Mermaid Execution DAG + Concurrency Table). |
 | [`ai-native-organization`](./skills/ai-native-organization/SKILL.md) | 5-Step AI Maturity Ladder, 11 Swappable Software Factory Primitives, Process Power redesign, system-layer security, bifurcated FinOps, and 25 company case studies. |
@@ -97,10 +113,10 @@ Instead of noisy auto-generated file-count dumps or empty tables, [`system-atlas
 
 ---
 
-## The 23 Playbooks (`skills/jstack-mode/playbooks/`)
+## The 24 Playbooks (`skills/jstack-mode/playbooks/`)
 
 - **Product Management & Strategy (5):** [`product-strategy`](./skills/jstack-mode/playbooks/product-strategy.md) · [`product-triage`](./skills/jstack-mode/playbooks/product-triage.md) · [`product-discovery`](./skills/jstack-mode/playbooks/product-discovery.md) · [`spec-and-scenarios`](./skills/jstack-mode/playbooks/spec-and-scenarios.md) · [`product-drift-audit`](./skills/jstack-mode/playbooks/product-drift-audit.md)
-- **Engineering & Architecture (10):** [`repo-hardening`](./skills/jstack-mode/playbooks/repo-hardening.md) · [`investigation`](./skills/jstack-mode/playbooks/investigation.md) · [`feature`](./skills/jstack-mode/playbooks/feature.md) · [`bug-fix`](./skills/jstack-mode/playbooks/bug-fix.md) · [`refactoring`](./skills/jstack-mode/playbooks/refactoring.md) · [`db-migration`](./skills/jstack-mode/playbooks/db-migration.md) · [`prototype`](./skills/jstack-mode/playbooks/prototype.md) *(single self-contained `.html` file, zero local server, CDNs allowed, ≥3 distinct variants, `localStorage`/`IndexedDB` + Reset)* · [`performance`](./skills/jstack-mode/playbooks/performance.md) · [`visual-parity`](./skills/jstack-mode/playbooks/visual-parity.md) · [`multi-phase-plan`](./skills/jstack-mode/playbooks/multi-phase-plan.md)
+- **Engineering & Architecture (11):** [`ai-shift-left`](./skills/jstack-mode/playbooks/ai-shift-left.md) · [`repo-hardening`](./skills/jstack-mode/playbooks/repo-hardening.md) · [`investigation`](./skills/jstack-mode/playbooks/investigation.md) · [`feature`](./skills/jstack-mode/playbooks/feature.md) · [`bug-fix`](./skills/jstack-mode/playbooks/bug-fix.md) · [`refactoring`](./skills/jstack-mode/playbooks/refactoring.md) · [`db-migration`](./skills/jstack-mode/playbooks/db-migration.md) · [`prototype`](./skills/jstack-mode/playbooks/prototype.md) *(single self-contained `.html` file, zero local server, CDNs allowed, ≥3 distinct variants, `localStorage`/`IndexedDB` + Reset)* · [`performance`](./skills/jstack-mode/playbooks/performance.md) · [`visual-parity`](./skills/jstack-mode/playbooks/visual-parity.md) · [`multi-phase-plan`](./skills/jstack-mode/playbooks/multi-phase-plan.md)
 - **Delivery, Ops & Factory (8):** [`opening-a-pr`](./skills/jstack-mode/playbooks/opening-a-pr.md) · [`pr-delivery`](./skills/jstack-mode/playbooks/pr-delivery.md) · [`release`](./skills/jstack-mode/playbooks/release.md) · [`incident-response`](./skills/jstack-mode/playbooks/incident-response.md) · [`factory-run`](./skills/jstack-mode/playbooks/factory-run.md) · [`session-handoff`](./skills/jstack-mode/playbooks/session-handoff.md) · [`custom-workflow`](./skills/jstack-mode/playbooks/custom-workflow.md) · [`skill-and-eval`](./skills/jstack-mode/playbooks/skill-and-eval.md)
 
 ---

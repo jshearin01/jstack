@@ -21,7 +21,7 @@
 
 | Module | Files (Code/Doc) | Entry Files & Scripts | Key Symbols / Routes | Depends On | Used By |
 |---|---|---|---|---|---|
-| `(root)` | 6 (0/3) | `AGENTS.md`, `PSP.md` | - | `skills/jstack-mode`, `docs`, `skills/system-atlas`, `docs/harness`, +22 | `docs` |
+| `(root)` | 6 (0/3) | `AGENTS.md`, `PSP.md` | - | `skills/jstack-mode`, `docs`, `skills/system-atlas`, `skills/product-strategy-philosophy`, +22 | `docs` |
 | `.claude-plugin` | 1 (0/0) | - | - | - | - |
 | `.cursor-plugin` | 1 (0/0) | - | - | - | - |
 | `.github` | 1 (0/0) | - | - | - | - |
@@ -39,7 +39,7 @@
 | `skills/formal-verification` | 498 (80/45) | `skills/formal-verification/SKILL.md`, `skills/formal-verification/scripts/ir.ts`, `skills/formal-verification/scripts/janitor.ts`, +13 | `Value`, `Vars`, `Rule`, `PastState`, `State` | - | `skills/system-atlas`, `skills/implement`, `skills/investigate`, `(root)` |
 | `skills/implement` | 7 (0/7) | `skills/implement/SKILL.md` | - | `skills/architect`, `skills/jstack-mode`, `skills/operate`, `skills/formal-verification`, +2 | `skills/jstack-mode`, `skills/compound`, `(root)` |
 | `skills/investigate` | 2 (0/2) | `skills/investigate/SKILL.md` | - | `skills/formal-verification`, `skills/system-atlas` | `(root)`, `skills/jstack-mode`, `skills/system-atlas` |
-| `skills/jstack-mode` | 49 (12/33) | `skills/jstack-mode/SKILL.md`, `skills/jstack-mode/scripts/bootstrap.ts`, `skills/jstack-mode/scripts/worktree-audit.sh`, +7 | `ensureDependenciesInstalled`, `CliOptions`, `parseArgs`, `CliRuntime`, `main` | `skills/operate`, `skills/implement`, `skills/compound`, `skills/system-atlas`, +12 | `(root)`, `skills/implement`, `skills/operate`, `docs/harness`, +1 |
+| `skills/jstack-mode` | 49 (12/33) | `skills/jstack-mode/SKILL.md`, `skills/jstack-mode/scripts/bootstrap.ts`, `skills/jstack-mode/scripts/worktree-audit.sh`, +7 | `ensureDependenciesInstalled`, `CliOptions`, `parseArgs`, `CliRuntime`, `main` | `skills/operate`, `skills/implement`, `skills/system-atlas`, `skills/product-strategy-philosophy`, +12 | `(root)`, `skills/implement`, `skills/operate`, `docs/harness`, +1 |
 | `skills/llm-agent-architect` | 7 (0/7) | `skills/llm-agent-architect/SKILL.md` | - | - | `(root)`, `skills/jstack-mode`, `skills/operate` |
 | `skills/machine-learning-engineer` | 9 (4/5) | `skills/machine-learning-engineer/SKILL.md`, `skills/machine-learning-engineer/scripts/experiment_tracking.py`, `skills/machine-learning-engineer/scripts/feature_pipeline.py`, +2 | `get_git_hash`, `get_dvc_hash`, `load_params`, `compute_metrics`, `train_and_log` | - | `(root)` |
 | `skills/operate` | 4 (0/4) | `skills/operate/SKILL.md` | - | `skills/compound`, `skills/jstack-mode`, `skills/task-as-code`, `skills/llm-agent-architect` | `skills/jstack-mode`, `skills/implement`, `(root)` |
@@ -52,7 +52,7 @@
 | `skills/task-as-code` | 7 (3/4) | `skills/task-as-code/SKILL.md`, `skills/task-as-code/scripts/gen_consumer_skill.py`, `skills/task-as-code/scripts/scaffold_sdk.py`, +1 | `FunctionInfo`, `ModuleInfo`, `detect_package_name`, `extract_module_info`, `generate_skill_md` | - | `skills/operate`, `skills/system-atlas`, `(root)` |
 | `skills/unslop` | 10 (5/5) | `skills/unslop/SKILL.md`, `skills/unslop/scripts/code-review.js`, `skills/unslop/scripts/code_review_checklist.py`, +3 | `Finding`, `ReviewResult`, `check_secrets`, `check_error_handling`, `check_logging` | `skills/architect` | `skills/implement`, `skills/jstack-mode`, `(root)` |
 | `skills/ux-design` | 7 (3/4) | `skills/ux-design/SKILL.md`, `skills/ux-design/scripts/component_scaffold.py`, `skills/ux-design/scripts/design_audit.py`, +1 | `scaffold_button`, `scaffold_input`, `scaffold_form_field`, `scaffold_stat_card`, `scaffold_data_table` | - | `skills/jstack-mode`, `(root)` |
-| `skills/verify` | 5 (0/5) | `skills/verify/SKILL.md` | - | `skills/cloud-dev-env`, `skills/jstack-mode` | `skills/implement`, `skills/jstack-mode`, `(root)` |
+| `skills/verify` | 5 (0/5) | `skills/verify/SKILL.md` | - | `skills/cloud-dev-env`, `skills/jstack-mode` | `skills/jstack-mode`, `(root)`, `skills/implement` |
 
 ## 3. Factory & Verification Surfaces
 

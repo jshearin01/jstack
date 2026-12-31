@@ -35,6 +35,7 @@ python3 -B -W error skills/system-atlas/scripts/gather_facts.py --repo . --mode 
 | All internal relative markdown links resolve | `scripts/validate-jstack.mjs` (§3) |
 | All playbooks & principles indexed in `jstack-mode/SKILL.md` | `scripts/validate-jstack.mjs` (§4) |
 | Pre-Implementation Approval Gate (final prototype or design/spec approved before coding) | `scripts/validate-jstack.mjs` (§4) |
+| First-Use Bootstrap & PSP/Verify Prerequisite Gate (triggers on install/init/bootstrap/start; requires PSP, `verify-<app>` + feature map, context/code maps & cockpit before using `jstack`) | `scripts/validate-jstack.mjs` (§4) |
 | Bootstrap always-use-`jstack` & mandatory PR cockpit update rules | `scripts/validate-jstack.mjs` (§4) + `.github/workflows/validate.yml` |
 | Prototype & cockpit contract (single HTML, zero local server, ≥3 variants, persistence + Reset, zero em-dashes) | `scripts/validate-jstack.mjs` (§4) |
 | Zero `pstack`/`poteto`/Cursor-only leaks in `skills/` & `agents/` | `scripts/validate-jstack.mjs` (§5) |
