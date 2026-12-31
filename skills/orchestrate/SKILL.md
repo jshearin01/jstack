@@ -30,7 +30,7 @@ Treat agent concurrency like **performance engineering in Python**: default to t
 
 ## Portable 3-Tier Multi-Model Dispatch
 
-Never hardcode editor-specific model slugs. Resolve worker and judge models from the user's `jstack` config (`~/.config/jstack/models.yaml` or ADE rule configured by `jstack-mode` Setup) using this 3-tier fallback:
+Never hardcode editor-specific model slugs. Default to `inherit` (or resolve optional overrides from `.jstack/models.yaml` / `JSTACK_MODEL_*` env vars) using this 3-tier fallback:
 
 1. **Tier 1 — Native Multi-Model Subagents (Preferred when supported by ADE):**
    - Spawn parallel subagents directly on distinct configured capability tiers / vendors (e.g., Frontier Reasoning A, Frontier Reasoning B, Fast Verification).

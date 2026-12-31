@@ -34,7 +34,7 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 
 ## Features
 
-- [Repo validation and pipeline lock audit](./repo-validation.md) covers structural skill/manifest/link/anchor validation, pipeline lock linting, and prose-slop scanning.
-- [Code map and Factory Cockpit](./codemap-and-cockpit.md) covers grounded fact collection, deterministic code map freshness, and strict Factory Cockpit UI/CSS audits.
-- [Visual System Explainer](./visual-explainer.md) covers strict accessibility/UI grading, CSS anti-slop scanning, and inline script compilation for the standalone explainer HTML.
+- [Repo validation and pipeline lock audit](./repo-validation.md) covers structural skill/manifest/link/anchor validation, pipeline lock linting, and allowlist prose-slop scanning.
+- [Code map and unified Factory Cockpit](./codemap-and-cockpit.md) covers grounded fact collection, deterministic code map freshness, `build_cockpit.py --check`, and strict UI/CSS/JS audits for `docs/factory-cockpit.html`.
+- [Tiered Gate 0 bootstrap CLI (`init-repo`)](./bootstrap-cli.md) covers zero-dep `lite` / `full` repository scaffolding, `--dry-run` previews, idempotency, and conflict-free PR note validation.
 - [PR watcher CLI (`watch-pr`)](./watch-pr-cli.md) covers TypeScript typechecking, unit tests, and CLI invocation checks for the `watch-pr` automation tool.

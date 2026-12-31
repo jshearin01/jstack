@@ -1,140 +1,106 @@
 # First-Use Bootstrap & Setup (`jstack-mode` Setup)
 
-Run this procedure automatically whenever the user asks to **install, init, bootstrap, start, set up, or configure `jstack`** (`"install jstack"`, `"init jstack"`, `"bootstrap"`, `"bootstrap jstack"`, `"start jstack"`, `"setup jstack"`) **OR** whenever `jstack` is invoked on a repository missing its mandatory prerequisites (**PSP**, **`verify-<app>` harness + user-POV feature map**, **Context/Code Maps**, **Factory Cockpit**, or bootstrapped **`AGENTS.md`**).
-
-**Hard Prerequisite Rule:** Do not run `jstack` feature, triage, spec, refactor, or factory playbooks on a repository until **both PSP and `verify-<app>` (+ user-POV feature map)** and the bootstrap artifacts below are complete (skip any item that already exists and passes validation; see the Greenfield Exception in Step 3.2 for empty repos with zero runnable code yet).
+Run this procedure whenever the user asks to **install, init, bootstrap, start, set up, or configure `jstack`** (`"install jstack"`, `"init jstack"`, `"bootstrap"`, `"start jstack"`, `"setup jstack"`) **OR** whenever `jstack` is invoked on a repository missing its **Gate 0 Lite** prerequisites (**PSP**, **`AGENTS.md`**, and smoke **`verify-<app>`**).
 
 ---
 
-## 0. Audit Workspace State First (Idempotent Checklist)
+## 0. Tiered Gate 0: Lite vs. Full Factory (Pick the Right Tier)
 
-Inspect the active repository and report a crisp `Present / Missing` status table before acting, then execute every missing mandatory step in order:
+Start with **Gate 0 Lite (~2 minutes)** so any repo can adopt `jstack` immediately without ceremony. Upgrade to **Gate 0 Full** before running autonomous `factory-run` workflows or multi-PR swarms.
 
-| Prerequisite | Required Path(s) | Mandatory? |
+| Tier | Required Artifacts | Blocks What? |
 |---|---|---|
-| **ADE & Model Tiers** | `~/.config/jstack/models.yaml` + `jstack` skills discoverable | Yes (user-level, once) |
-| **Product Strategy Philosophy (PSP)** | `docs/psp/INDEX.md` or `PSP.md` | **Yes (blocks `jstack` use)** |
-| **Verification Harness & Feature Map** | `verify-<app>/SKILL.md` + `verify-<app>/features/README.md` (+ 3-5 core feature files) | **Yes (blocks `jstack` use)** |
-| **Context Map & Code Map** | `docs/system-context.md` + `docs/code-map.md` | **Yes (bootstrap core)** |
-| **Factory Cockpit** | `docs/factory-cockpit.html` | **Yes (bootstrap core)** |
-| **Repo Map & PR Cockpit CI Gate** | `AGENTS.md` + PR cockpit check in `.github/workflows/` | **Yes (bootstrap core)** |
+| **Gate 0 Lite (Minimum Mandatory)** | `PSP.md` (or `docs/psp/INDEX.md`), `AGENTS.md`, `.agents/skills/verify-<app>/` (`SKILL.md`, `doctor.sh`, 1-2 smoke feature maps) | Blocks regular `jstack` feature, triage, spec, and refactor playbooks (empty greenfield repos defer `verify-<app>` to Slice 0) |
+| **Gate 0 Full (Full Factory)** | Everything in Lite + 3-5 feature maps, `docs/system-context.md`, `docs/code-map.md`, `docs/cockpit/pr-notes/`, unified `docs/factory-cockpit.html`, and trunk refresh CI | Required before autonomous `factory-run` and recommended for mature multi-PR repos |
 
 ---
 
-## 1. Detect Active ADE, Skill Install & Available Models
+## 1. Run the Deterministic Scaffolder First (`<1s`, Zero Boilerplate Tokens)
 
-1. Identify the active coding agent / ADE (Antigravity, Claude Code, Cursor, Codex, OpenCode, Gemini CLI, Windsurf) and check [`../../../docs/harness/README.md`](../../../docs/harness/README.md) for its native capability mapping.
-2. Verify `jstack` skills are installed and discoverable. If the user asked to `"install jstack"` for a repository, prefer **user-global install** (`mkdir -p ~/.agents && ln -s ~/src/jstack/skills ~/.agents/skills`) or **per-skill symlinks** inside `.agents/skills/` rather than symlinking the entire `.agents/skills` directory to `~/src/jstack/skills`. Keeping `.agents/skills/` as a real project directory lets project-local skills like `.agents/skills/verify-<app>/` live cleanly in git without writing into the `jstack` clone.
-3. Enumerate the model identifiers available to subagents in this session. Never write a model ID you have not confirmed exists; `inherit` is always valid.
-4. Optionally detect secondary headless CLIs on `PATH` (`claude`, `codex`, `gemini`, `opencode`, `cursor-agent`) or an AI Gateway (`LITELLM_BASE_URL` / `OPENROUTER_API_KEY`) for Tier-2 cross-vendor judges and adversaries.
+Never hand-type starter boilerplate when a deterministic script generates it cleanly and idempotently (existing files are skipped unless `--force` is passed):
 
----
+```bash
+# Minimum mandatory Gate 0 Lite (~2 min total after confirming PSP)
+node <path-to-jstack>/scripts/init-repo.mjs --repo . --mode lite
 
-## 2. Choose Reasoning Budget & Capability Tiers
-
-If `~/.config/jstack/models.yaml` already exists and the user did not ask to reconfigure models, skip silently. Otherwise ask the user to pick a starting budget:
-- **`large`** — Frontier deep reasoning for design/code/judgment, high-speed frontier for swarm/verify, full 3-seat cross-vendor panels.
-- **`medium`** — Standard high reasoning for design/code, fast model for swarm/verify, 2-seat panels.
-- **`small`** — Fast/economical defaults across roles, single independent fresh-context reviewer.
-
-Map each abstract capability tier to the active ADE's real model IDs (or `inherit`):
-
-```yaml
-# ~/.config/jstack/models.yaml
-# Portable jstack capability-tier configuration (read by jstack-mode & orchestrate)
-budget: large
-tiers:
-  frontier-deep: inherit        # Architecture, specs, complex code, bug root-cause, judgment
-  frontier-fast: inherit        # Routine edits, swarm workers, verification, exploration
-  cross-vendor-panel:           # Used by orchestrate (ARENA & INTERROGATE)
-    - inherit
-  cross-vendor-judge: inherit   # Distinct vendor from coordinator when available
-cli_bridges:                    # Optional Tier-2 headless CLIs for single-vendor ADEs
-  claude: false
-  codex: false
-  gemini: false
-  opencode: false
-transcript_dir: auto            # Override only if your ADE stores session logs elsewhere
+# Or full factory bootstrap (adds context map, code map, pr-notes, starter cockpit, trunk CI)
+node <path-to-jstack>/scripts/init-repo.mjs --repo . --mode full
 ```
 
-Write `~/.config/jstack/models.yaml` idempotently (and mirror a short summary into the active ADE's native user rules file only if the ADE supports auto-loaded user rules — see `docs/harness/`). Never pollute a project's `AGENTS.md` with personal model choices.
+Pass `--dry-run` first to preview files before writing.
+
+Verify `jstack` skills are discoverable in the active ADE (`Antigravity`, `Claude Code`, `Cursor`, `Codex`, `OpenCode`, `Gemini CLI`, `Windsurf`; see [`../../../docs/harness/README.md`](../../../docs/harness/README.md)). Prefer **user-global install** (`mkdir -p ~/.agents && ln -s ~/src/jstack/skills ~/.agents/skills`) or per-skill symlinks inside `.agents/skills/` so project-local skills like `.agents/skills/verify-<app>/` live cleanly in git.
 
 ---
 
-## 3. Mandatory Repo Bootstrap (Must Complete Before Using `jstack`)
+## 2. Complete the High-Judgment Steps (Never Auto-Generated)
 
-Execute every missing item below in order. **Never skip Step 3.1 (PSP) or Step 3.2 (`verify-<app>` + Feature Map) silently** — if either is missing, complete it before proceeding to any regular `jstack` playbook:
+### 2.1 Product Strategy Philosophy (`PSP.md` or `docs/psp/INDEX.md`) — Mandatory (Lite & Full)
+- Run [`../../product-strategy-philosophy/SKILL.md`](../../product-strategy-philosophy/SKILL.md) (`CREATE` mode) to replace starter `TODO`s with real North Star, Target Users & Anti-Personas, Anti-Goals, Even-Over trade-offs, and Executable Taste bars.
+- Pause for operator confirmation on the PSP before moving to feature work.
 
-### 3.1 Product Strategy Philosophy (`docs/psp/` or `PSP.md`) — Mandatory
-- If neither `docs/psp/INDEX.md` nor `PSP.md` exists, immediately run [`../../product-strategy-philosophy/SKILL.md`](../../product-strategy-philosophy/SKILL.md) (`CREATE` mode) to define the repo's North Star, Target Users & Anti-Personas, Anti-Goals, Even-Over trade-offs, and Executable Taste bars.
-- Pause for operator confirmation on the PSP before moving on to feature work.
+### 2.2 App Verification Harness & User-POV Feature Map (`verify-<app>/`) — Mandatory (Lite & Full)
+- Run [`../../verify/SKILL.md`](../../verify/SKILL.md) (`CREATE-HARNESS` mode) to refine `verify-<app>/SKILL.md`, `scripts/doctor.sh`, and user-POV feature maps (`1-2` smoke recipes for **Lite**, `3-5` core feature maps for **Full**, modeled on [`../../verify/references/feature-map-example/`](../../verify/references/feature-map-example/)).
+- Prove cold-start end-to-end (`Launch -> Doctor -> Drive 1 mapped feature -> Capture evidence -> Cleanup -> Confirm evidence survived`).
+- **Greenfield / Empty Repo Exception:** If the repo has zero runnable code yet, finish `PSP.md` + `AGENTS.md` now and mark `verify-<app>` as a mandatory deliverable of **Slice 0 (first runnable scaffold)**.
 
-### 3.2 App Verification Harness & User-POV Feature Map (`verify-<app>/`) — Mandatory
-- Check for an existing `verify-*/SKILL.md` paired with `verify-*/features/README.md` (in `.agents/skills/verify-<app>/`, `.claude/skills/verify-<app>/`, `.cursor/skills/verify-<app>/`, or the repo's configured skill directory).
-- If missing, immediately run [`../../verify/SKILL.md`](../../verify/SKILL.md) (`CREATE-HARNESS` mode) to:
-  1. Inspect the codebase for startup, driving surface, observation artifacts, and isolation.
-  2. Generate `verify-<app>/SKILL.md` (Launch, Doctor, Drive, Evidence, Cleanup, Helpers).
-  3. Create the **User-POV Feature Map** (`verify-<app>/features/README.md` + 3-5 core feature files modeled on [`../../verify/references/feature-map-example/`](../../verify/references/feature-map-example/)).
-  4. Prove the harness cold-start end-to-end (`Launch -> Doctor -> Drive 1 mapped feature -> Capture evidence -> Cleanup -> Confirm evidence survived`).
-- **Greenfield / Empty Repo Exception:** If the repository currently has zero runnable application, CLI, API, or script code to drive yet, complete Steps 3.1, 3.3, and 3.4 now, record `verify-<app>` + user-POV feature map as a mandatory deliverable of **Slice 0 (first runnable scaffold)** in `docs/system-context.md` and `AGENTS.md`, and block any subsequent `jstack` feature or `factory-run` until `verify-<app>` + feature map exist and pass cold-start.
-
-### 3.3 Agent Context Map, Code Map & Factory Cockpit (`system-atlas`) — Mandatory
-- Run [`../../system-atlas/SKILL.md`](../../system-atlas/SKILL.md) (`CONTEXT-MAP`, `BRIEF`, and `VISUAL-EXPLAINER` modes):
-  1. Author concise, human-owned `docs/system-context.md` (~60-80 lines: stage, load, runtime topology, worker/replica counts, invariants — honest about CLI/library/non-server repos).
-  2. Generate deterministic `docs/code-map.md`:
-     ```bash
-     python3 -B <path-to-jstack>/skills/system-atlas/scripts/gather_facts.py --repo . --mode codemap --out docs/code-map.md
-     ```
-  3. Gather repo facts (`gather_facts.py --repo . --mode repo`) and author zero-server `docs/factory-cockpit.html` (inline SVG architecture, `localStorage` + Reset/Clear, zero em-dashes, passing `design_audit.py --strict` and `css-audit.js`).
-
-### 3.4 Concise `AGENTS.md` (~80 Lines) & PR Cockpit CI Gate — Mandatory
-- Create or update root `AGENTS.md` containing the repo map, cold-start verification commands, pointers to `PSP.md`/`docs/psp/`, `docs/system-context.md`, `docs/code-map.md`, `docs/factory-cockpit.html`, and `verify-<app>/`, plus all directives in Section 4 below.
-- Wire the drop-in GitHub Actions PR cockpit gate from Section 4 into `.github/workflows/` (when the repo uses GitHub Actions, or the equivalent CI check for the repo's forge).
+### 2.3 Full Factory Upgrade (`system-atlas` + Conflict-Free PR Notes) — Full Mode Only
+When upgrading from Lite to Full (or running `--mode full`):
+1. Refine `docs/system-context.md` (~60-80 lines: stage, load, runtime topology, invariants; be honest about CLI/library/non-server repos).
+2. Regenerate `docs/code-map.md` deterministically:
+   ```bash
+   python3 -B <path-to-jstack>/skills/system-atlas/scripts/gather_facts.py --repo . --mode codemap --out docs/code-map.md
+   ```
+3. Author/refresh unified `docs/factory-cockpit.html` (`system-atlas` `BRIEF` + `VISUAL-EXPLAINER`) backed by append-only `docs/cockpit/pr-notes/*.json` and post-merge trunk refresh (`skills/system-atlas/scripts/build_cockpit.py`), so concurrent PRs and `SLICE-OWNER` swarms never merge-conflict on a monolithic HTML file.
 
 ---
 
-## 4. Required Directives in Every Bootstrapped `AGENTS.md`
+## 3. Required Directives in Every Bootstrapped `AGENTS.md`
 
-Whenever bootstrapping a repository's `AGENTS.md`, always include these three non-negotiable directives (and wire the matching CI check into `.github/workflows/`):
+Ensure root `AGENTS.md` includes:
 
 ```markdown
 ## Default Operating Mode (`jstack`)
 - **Always use `jstack` (`jstack-mode`) by default on every task in this repository unless the user explicitly says not to.**
-- **Enforce First-Use Bootstrap Prerequisites (PSP + `verify-<app>` + Feature Map + Cockpit):** Keep `docs/psp/` (or `PSP.md`), `verify-<app>/SKILL.md` + `verify-<app>/features/README.md`, `docs/system-context.md`, `docs/code-map.md`, and `docs/factory-cockpit.html` present and up to date; if PSP or `verify-<app>` is missing, run `jstack-mode` bootstrap (`references/setup.md`) before starting feature or delivery work.
-- **Enforce `docs/factory-cockpit.html` on every PR:** Every pull request MUST update `docs/factory-cockpit.html` (`system-atlas` `BRIEF` + `VISUAL-EXPLAINER`) before opening/merging; CI fails any PR that does not modify `docs/factory-cockpit.html`.
+- **Gate 0 (Bootstrap):** Keep `PSP.md` (or `docs/psp/`), `AGENTS.md`, and `.agents/skills/verify-<app>/` passing cold-start checks; upgrade to Full Factory mode (`init-repo.mjs --mode full`) for context/code maps and unified cockpit.
+- **Conflict-Free PR Notes (Full Mode):** Non-trivial PRs append one tiny JSON file under `docs/cockpit/pr-notes/<slug>.json`; serialized post-merge trunk CI (`cancel-in-progress: false`) refreshes `docs/factory-cockpit.html` and `docs/code-map.md` without PR merge conflicts.
 ```
 
-Drop-in GitHub Actions PR gate (add to the repo's PR validation workflow):
+---
 
+## 4. Optional Model Tier Overrides (Zero Mandatory Config)
+
+`jstack` defaults everywhere to **`inherit`** (zero mandatory `~/.config/jstack/models.yaml` file required, making remote sandboxes and ephemeral VMs zero-config). Only if you want explicit per-tier overrides, set optional environment variables or add a gitignored/repo-local `.jstack/models.yaml`:
+
+```bash
+# Optional environment overrides (all default to inherit)
+export JSTACK_MODEL_DEEP=inherit
+export JSTACK_MODEL_FAST=inherit
+export JSTACK_MODEL_JUDGE=inherit
+```
+
+Optional `.jstack/models.yaml` schema:
 ```yaml
-      - name: Enforce docs/factory-cockpit.html update on every PR
-        if: github.event_name == 'pull_request'
-        run: |
-          git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qx "docs/factory-cockpit.html" || {
-            echo "::error::Every PR must update docs/factory-cockpit.html (system-atlas BRIEF + VISUAL-EXPLAINER)."
-            exit 1
-          }
+tiers:
+  frontier-deep: inherit
+  frontier-fast: inherit
+  cross-vendor-panel: [inherit]
+  cross-vendor-judge: inherit
 ```
 
 ---
 
 ## 5. Optional Factory Extensions (Ask Once Only When Relevant)
 
-After all mandatory Section 3 items are complete, offer only extensions that fit this repo (never block bootstrap on them):
-
-1. **Ephemeral Cloud Dev Environment (`infra/cde/`):**
-   *"Want to scaffold a cloud-agnostic Terraform/OpenTofu CDE using `cloud-dev-env` so agents can boot and verify the full stack remotely?"*
-2. **Formal Verification (only for concurrency/state-machine/protocol repos):**
-   *"Want to formally verify a critical invariant using `formal-verification`?"*
+1. **Ephemeral Cloud Dev Environment (`infra/cde/`):** Scaffold cloud-agnostic OpenTofu/Terraform sandboxes via `cloud-dev-env`.
+2. **Formal Verification:** Verify critical concurrency/protocol invariants via `formal-verification`.
 
 ---
 
-## 6. Bootstrap Exit Gate (Before Using `jstack`)
+## 6. Bootstrap Exit Gate
 
-Before handing off to the user's requested playbook (or finishing a standalone `"install/init/bootstrap/start jstack"` run), confirm and report exact file paths + verification status for:
-1. `~/.config/jstack/models.yaml`
-2. `docs/psp/INDEX.md` or `PSP.md` (operator-approved)
-3. `verify-<app>/SKILL.md` + `verify-<app>/features/README.md` (cold-start proven, or explicitly deferred to Slice 0 for a greenfield empty repo)
-4. `docs/system-context.md`, `docs/code-map.md`, and `docs/factory-cockpit.html`
-5. `AGENTS.md` + PR cockpit CI gate
-
+Report exact file paths + verification status for:
+1. `PSP.md` or `docs/psp/INDEX.md` (operator-approved)
+2. `.agents/skills/verify-<app>/SKILL.md` + `scripts/doctor.sh` + `features/README.md` (cold-start proven, or deferred to Slice 0 for empty greenfield repos)
+3. `AGENTS.md` (default-on `jstack` directive + cold-start verify command)
+4. *(Full mode only)* `docs/system-context.md`, `docs/code-map.md`, `docs/cockpit/pr-notes/`, unified `docs/factory-cockpit.html`, and trunk refresh workflow

@@ -12,22 +12,26 @@
  */
 
 const fs = require('fs');
+const path = require('path');
 
 const USAGE = `text-scanner.js — AI Slop Text Scanner
 
 Usage:
-  node text-scanner.js <file.txt|.md> [more-files...]
-  echo "some text" | node text-scanner.js
-  node text-scanner.js --json <file.txt> [more-files...]
+  node text-scanner.js [options] <file.txt|.md> [more-files...]
+  echo "some text" | node text-scanner.js [options]
   node text-scanner.js --help | -h
 
 Options:
-  --json    Output structured JSON report
-  --help    Show this help message and exit 0
+  --json                       Output structured JSON report
+  --allow <w1,w2,...>          Comma-separated domain words to exempt from Tier 1/2/3 lists
+  --allowlist <file>           Path to newline-delimited allowlist file (default: auto-loads .unslop-allowlist)
+  --no-allowlist               Disable automatic loading of .unslop-allowlist
+  --max-density <low|medium|high>  Maximum passing density (default: medium)
+  --help                       Show this help message and exit 0
 
 Exit codes:
-  0  Low or Medium slop density
-  1  High or Severe slop density`;
+  0  All files at or below --max-density
+  1  One or more files exceed --max-density (or CLI error)`;
 
 // Inflection-aware Tier 1 words (synced with references/text-slop.md)
 const TIER1 = [
@@ -105,7 +109,21 @@ const PHRASES = [
   { re: /\b(?:here['’]s the kicker|short answer:|let['’]s break (?:this|it) down)\b/gi, name: '2025–2026 AI hook cliché ("Here\'s the kicker / Short answer")', tier: 2 },
 ];
 
-function scanText(text) {
+const DENSITY_RANK = { Low: 0, Medium: 1, High: 2, Severe: 3 };
+
+function loadAllowlistFile(filePath) {
+  const words = new Set();
+  if (!filePath || !fs.existsSync(filePath)) return words;
+  const raw = fs.readFileSync(filePath, 'utf8');
+  for (const line of raw.split(/\r?\n/)) {
+    const cleaned = line.replace(/#.*$/, '').trim().toLowerCase();
+    if (cleaned) words.add(cleaned);
+  }
+  return words;
+}
+
+function scanText(text, options = {}) {
+  const allow = options.allow instanceof Set ? options.allow : new Set();
   const words = text.trim().split(/\W+/).filter(Boolean);
   const wordCount = words.length;
   const results = { tier1: [], tier2: [], tier3: [], phrases: [], structural: [], score: 0 };
@@ -115,14 +133,17 @@ function scanText(text) {
   }
 
   for (const { word, re } of TIER1) {
+    if (allow.has(word)) continue;
     const m = text.match(re) || [];
     if (m.length) { results.tier1.push({ word, count: m.length }); results.score += m.length * 3; }
   }
   for (const { word, re } of TIER2) {
+    if (allow.has(word)) continue;
     const m = text.match(re) || [];
     if (m.length) { results.tier2.push({ word, count: m.length }); results.score += m.length * 2; }
   }
   for (const { word, re } of TIER3) {
+    if (allow.has(word)) continue;
     const m = text.match(re) || [];
     if (m.length > 1) { results.tier3.push({ word, count: m.length }); results.score += m.length; }
   }
@@ -233,14 +254,47 @@ function report(r) {
   return o;
 }
 
-async function main() {
-  const args = process.argv.slice(2);
-  if (args.includes('--help') || args.includes('-h')) {
-    console.log(USAGE);
-    process.exit(0);
+function parseArgs(argv) {
+  const opts = { json: false, allow: new Set(), allowlistPath: null, noAllowlist: false, maxDensity: 'Medium', files: [] };
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i];
+    if (a === '--help' || a === '-h') { console.log(USAGE); process.exit(0); }
+    else if (a === '--json') opts.json = true;
+    else if (a === '--no-allowlist') opts.noAllowlist = true;
+    else if (a === '--allow') {
+      const val = argv[++i];
+      if (!val) { console.error('Missing value for --allow'); process.exit(1); }
+      for (const w of val.split(',')) { const c = w.trim().toLowerCase(); if (c) opts.allow.add(c); }
+    } else if (a === '--allowlist') {
+      const val = argv[++i];
+      if (!val) { console.error('Missing value for --allowlist'); process.exit(1); }
+      opts.allowlistPath = val;
+    } else if (a === '--max-density') {
+      const val = (argv[++i] || '').trim().toLowerCase();
+      const map = { low: 'Low', medium: 'Medium', high: 'High' };
+      if (!map[val]) { console.error(`Invalid --max-density: ${val} (expected low|medium|high)`); process.exit(1); }
+      opts.maxDensity = map[val];
+    } else if (a.startsWith('-')) {
+      console.error(`Unknown option: ${a}`);
+      process.exit(1);
+    } else {
+      opts.files.push(a);
+    }
   }
-  const json = args.includes('--json');
-  const files = args.filter(a => !a.startsWith('-'));
+  if (!opts.noAllowlist) {
+    const candidate = opts.allowlistPath || path.join(process.cwd(), '.unslop-allowlist');
+    for (const w of loadAllowlistFile(candidate)) opts.allow.add(w);
+  }
+  return opts;
+}
+
+function exceedsMaxDensity(density, maxDensity) {
+  return (DENSITY_RANK[density] ?? 0) > (DENSITY_RANK[maxDensity] ?? 1);
+}
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  const { json, files, allow, maxDensity } = opts;
 
   if (files.length > 1) {
     const reports = [];
@@ -248,14 +302,15 @@ async function main() {
     for (const file of files) {
       let text = '';
       try { text = fs.readFileSync(file, 'utf8'); } catch (e) { console.error(e.message); process.exit(1); }
-      const r = scanText(text);
-      if (['High', 'Severe'].includes(r.density)) failed = true;
+      const r = scanText(text, { allow });
+      if (exceedsMaxDensity(r.density, maxDensity)) failed = true;
       reports.push({ file, ...r });
-      if (!json) {
+      if (!json && exceedsMaxDensity(r.density, maxDensity)) {
         console.log(`\n── ${file} ──${report(r)}`);
       }
     }
     if (json) console.log(JSON.stringify(reports, null, 2));
+    else if (!failed) console.log(`PASS: ${files.length} prose file(s) at or below ${maxDensity} density.`);
     process.exit(failed ? 1 : 0);
   }
 
@@ -272,9 +327,13 @@ async function main() {
     console.error(USAGE);
     process.exit(1);
   }
-  const r = scanText(text);
+  const r = scanText(text, { allow });
   json ? console.log(JSON.stringify(r, null, 2)) : console.log(report(r));
-  process.exit(['High', 'Severe'].includes(r.density) ? 1 : 0);
+  process.exit(exceedsMaxDensity(r.density, maxDensity) ? 1 : 0);
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+if (require.main === module) {
+  main().catch(e => { console.error(e); process.exit(1); });
+}
+
+module.exports = { scanText, loadAllowlistFile, exceedsMaxDensity };

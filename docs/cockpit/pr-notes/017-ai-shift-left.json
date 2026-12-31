@@ -1,0 +1,10 @@
+{
+  "pr": "#17",
+  "title": "AI-Native Shift-Left Architecture, Eval-First Contracts & Guardrail Templates",
+  "date": "2026-12-30",
+  "strategy": "Aligned",
+  "changed": "ai-shift-left.md, shift-left-and-distillation.md, custom-linters.md, operate, ai-native-org",
+  "checks": "Principle #31, Playbook #24, TS/Py gateway + eval linters",
+  "sandbox": "Local CLI + CI",
+  "skills": "jstack-mode, llm-agent-architect, operate, implement"
+}
