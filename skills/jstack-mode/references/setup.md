@@ -51,7 +51,7 @@ When upgrading from Lite to Full (or running `--mode full`):
    ```bash
    python3 -B <path-to-jstack>/skills/system-atlas/scripts/gather_facts.py --repo . --mode codemap --out docs/code-map.md
    ```
-3. Author/refresh unified `docs/factory-cockpit.html` (`system-atlas` `BRIEF` + `VISUAL-EXPLAINER`) backed by append-only `docs/cockpit/pr-notes/*.json` and post-merge trunk refresh (`skills/system-atlas/scripts/build_cockpit.py`), so concurrent PRs and `SLICE-OWNER` swarms never merge-conflict on a monolithic HTML file.
+3. Author/refresh unified `docs/factory-cockpit.html` (`system-atlas` `BRIEF` + `VISUAL-EXPLAINER`) describing **this target repository's own architecture, request/domain sequences, state machines, checks, and modules** (never copy `jstack`'s own 4-layer skill control plane, 7-stage loop, or 23-skill constellation into a consumer repo), backed by append-only `docs/cockpit/pr-notes/*.json` and `skills/system-atlas/scripts/build_cockpit.py`.
 
 ---
 

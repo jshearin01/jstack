@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Deterministic trunk cockpit data builder and injector for system-atlas.
 
-Reads live repo metrics via gather_facts.py, exact skill/playbook/principle counts,
-and conflict-free append-only PR notes under docs/cockpit/pr-notes/*.json, then
-injects the JSON payload into <script id="jstack-cockpit-data" type="application/json">
-inside docs/factory-cockpit.html (single zero-server file:// surface).
+Reads live repo metrics via gather_facts.py and conflict-free append-only PR
+notes under docs/cockpit/pr-notes/*.json, then injects the JSON payload into
+<script id="jstack-cockpit-data" type="application/json"> inside
+docs/factory-cockpit.html (single zero-server file:// surface).
+
+Target application repos receive universal software metrics (modules, internal
+edges, files, CI workflows, bypasses, PR notes) with zero jstack-meta fields.
+Only the jstack meta-repo itself (detected via skills/jstack-mode/SKILL.md)
+adds skill, playbook, and principle counts.
 
 Zero external dependencies (Python 3.10+ stdlib only).
 """
@@ -27,6 +32,11 @@ import gather_facts
 DATA_TAG_RE = re.compile(
     r'(<script\s+id="jstack-cockpit-data"\s+type="application/json">)([\s\S]*?)(</script>)'
 )
+PYPROJECT_VER_RE = re.compile(r'^\s*version\s*=\s*["\']([^"\']+)["\']', re.M)
+
+
+def is_jstack_meta_repo(repo: Path) -> bool:
+    return (repo / "skills" / "jstack-mode" / "SKILL.md").is_file()
 
 
 def count_skill_lines(repo: Path) -> dict[str, int]:
@@ -38,8 +48,7 @@ def count_skill_lines(repo: Path) -> dict[str, int]:
         skill_md = child / "SKILL.md"
         if child.is_dir() and skill_md.is_file():
             text = skill_md.read_text(encoding="utf-8", errors="ignore")
-            lines = text.splitlines()
-            out[child.name] = len(lines)
+            out[child.name] = len(text.splitlines())
     return out
 
 
@@ -62,15 +71,21 @@ def count_principles(repo: Path) -> int:
     return total
 
 
-def read_manifest_version(repo: Path) -> str:
-    manifest = repo / "plugin.json"
-    if manifest.is_file():
-        try:
-            data = json.loads(manifest.read_text(encoding="utf-8"))
-            if isinstance(data.get("version"), str):
-                return data["version"]
-        except Exception:
-            pass
+def read_repo_version(repo: Path) -> str:
+    for rel in ("plugin.json", "package.json"):
+        manifest = repo / rel
+        if manifest.is_file():
+            try:
+                data = json.loads(manifest.read_text(encoding="utf-8"))
+                if isinstance(data.get("version"), str) and data["version"].strip():
+                    return data["version"].strip()
+            except Exception:
+                pass
+    pyproject = repo / "pyproject.toml"
+    if pyproject.is_file():
+        m = PYPROJECT_VER_RE.search(pyproject.read_text(encoding="utf-8", errors="ignore"))
+        if m:
+            return m.group(1).strip()
     return "0.0.0"
 
 
@@ -90,9 +105,6 @@ def load_pr_notes(notes_dir: Path, repo: Path) -> list[dict[str, Any]]:
 
 def build_payload(repo: Path, notes_dir: Path) -> dict[str, Any]:
     facts = gather_facts.gather_repo_facts(repo, max_modules=40, skip_ephemeral=True)
-    skill_lines = count_skill_lines(repo)
-    playbooks = count_playbooks(repo)
-    principles = count_principles(repo)
     pr_notes = load_pr_notes(notes_dir, repo)
 
     real_bypasses = facts.get("suppressions", [])
@@ -106,29 +118,61 @@ def build_payload(repo: Path, notes_dir: Path) -> dict[str, Any]:
 
     code_by_ext = facts.get("code_by_ext", {})
     code_files_count = sum(v for v in code_by_ext.values() if isinstance(v, int)) if isinstance(code_by_ext, dict) else 0
+    modules = facts.get("modules", [])
+    internal_edges = facts.get("internal_edges", [])
+    circular_deps = facts.get("circular_dependencies", [])
+    external_deps = facts.get("external_dependencies", [])
+    ci_workflows = facts.get("ci_workflows", [])
 
-    return {
+    meta = is_jstack_meta_repo(repo)
+    counts: dict[str, int] = {
+        "totalFiles": facts.get("total_files", 0),
+        "codeFiles": code_files_count,
+        "modules": len(modules),
+        "circularDeps": len(circular_deps),
+        "externalDeps": len(external_deps),
+        "ciWorkflows": len(ci_workflows),
+        "realBypasses": len(real_bypasses),
+        "intentionalProofs": intentional_count,
+        "prNotes": len(pr_notes),
+    }
+
+    payload: dict[str, Any] = {
         "repo": repo.name,
-        "version": read_manifest_version(repo),
-        "counts": {
-            "skills": len(skill_lines),
-            "playbooks": len(playbooks),
-            "principles": principles,
-            "totalFiles": facts.get("total_files", 0),
-            "codeFiles": code_files_count,
-            "realBypasses": len(real_bypasses),
-            "intentionalProofs": intentional_count,
-            "prNotes": len(pr_notes),
-        },
-        "skillLines": skill_lines,
-        "playbooks": playbooks,
+        "repoKind": "jstack-meta" if meta else "application",
+        "version": read_repo_version(repo),
+        "counts": counts,
+        "modules": [
+            {
+                "name": m.get("name", ""),
+                "files": m.get("files", 0),
+                "codeFiles": m.get("code_files", 0),
+                "loc": m.get("loc", 0),
+                "entryFiles": m.get("entry_files", [])[:4],
+                "keySymbols": m.get("key_symbols", [])[:6],
+            }
+            for m in modules[:25]
+        ],
+        "internalEdges": internal_edges[:40],
+        "ciWorkflows": ci_workflows,
         "prNotes": pr_notes,
     }
+
+    if meta:
+        skill_lines = count_skill_lines(repo)
+        playbooks = count_playbooks(repo)
+        principles = count_principles(repo)
+        counts["skills"] = len(skill_lines)
+        counts["playbooks"] = len(playbooks)
+        counts["principles"] = principles
+        payload["skillLines"] = skill_lines
+        payload["playbooks"] = playbooks
+
+    return payload
 
 
 def inject_payload(html: str, payload: dict[str, Any]) -> str:
     serialized = json.dumps(payload, indent=2, ensure_ascii=False)
-    # Prevent closing script tags inside serialized JSON
     serialized = serialized.replace("</", "<\\/")
     if not DATA_TAG_RE.search(html):
         raise ValueError('Target HTML is missing <script id="jstack-cockpit-data" type="application/json">...</script>')
@@ -161,6 +205,7 @@ def main() -> int:
 
     original = cockpit_path.read_text(encoding="utf-8")
     updated = inject_payload(original, payload)
+    counts = payload["counts"]
 
     if args.check:
         if original != updated:
@@ -170,16 +215,22 @@ def main() -> int:
                 file=sys.stderr,
             )
             return 1
-        print(
-            f"PASS: {cockpit_path.relative_to(repo)} synced "
-            f"({payload['counts']['skills']} skills, {payload['counts']['playbooks']} playbooks, "
-            f"{payload['counts']['principles']} principles, {payload['counts']['prNotes']} PR notes)."
-        )
+        if payload["repoKind"] == "jstack-meta":
+            summary = (
+                f"{counts['skills']} skills, {counts['playbooks']} playbooks, "
+                f"{counts['principles']} principles, {counts['prNotes']} PR notes"
+            )
+        else:
+            summary = (
+                f"{counts['modules']} modules, {counts['codeFiles']} code files, "
+                f"{counts['realBypasses']} real bypasses, {counts['prNotes']} PR notes"
+            )
+        print(f"PASS: {cockpit_path.relative_to(repo)} synced ({summary}).")
         return 0
 
     if original != updated:
         gather_facts.write_text_atomic(cockpit_path, updated)
-        print(f"UPDATED: {cockpit_path.relative_to(repo)} ({payload['counts']['prNotes']} PR notes embedded).")
+        print(f"UPDATED: {cockpit_path.relative_to(repo)} ({counts['prNotes']} PR notes embedded).")
     else:
         print(f"UNCHANGED: {cockpit_path.relative_to(repo)} already in sync.")
     return 0
